@@ -1,0 +1,18 @@
+<section id="wi-terminals">
+<p class="eyebrow">A4 · Work items, terminal by terminal</p>
+<h2 class="title">Each terminal adds only the work items it has the information for</h2>
+<table class="stable rise" style="--i:1; font-size:24px">
+<tr><th style="width:14%">Terminal</th><th style="width:52%">The agent suggests</th><th style="width:34%">People decide</th></tr>
+<tr><td>T0 Intake</td><td>The Epic; a Discovery Feature and spikes if the case is new or complex</td><td>Business owner</td></tr>
+<tr><td>T1 Requirements</td><td>Delivery Features and their Stories, derived from the requirements</td><td>Product and business owners</td></tr>
+<tr><td>T2 Design</td><td>Design links for every Story, enabler Stories, design spikes</td><td>Architect and security officer</td></tr>
+<tr><td>T3 Build</td><td>Tasks with dependencies, dev provisioning, technical Stories</td><td>Engineering lead; architect if deviating</td></tr>
+<tr><td>T4 Evaluation</td><td>Evaluation Tasks; defects become Bugs linked to Stories</td><td>QA lead and product owner</td></tr>
+<tr><td>T5 Assurance</td><td>Assurance Tasks; unmitigated findings become Bugs</td><td>Security, privacy, risk by tier</td></tr>
+<tr><td>T6 Readiness</td><td>Release Tasks; evidence gaps become Tasks for their owner</td><td>Release, service and business owners</td></tr>
+<tr><td>T7 Deployment</td><td>Rollout and handover Tasks; hypercare incidents become Bugs</td><td>Release manager and service owner</td></tr>
+<tr><td>T8 Operations</td><td>Incidents as Bugs, change candidates, investigation spikes</td><td>Service owner at each review</td></tr>
+<tr><td>T9 Evolve</td><td>One change Feature per accepted change, filled at re-entry</td><td>Product owner; three owners to retire</td></tr>
+</table>
+<aside>Phase 1 design. Read the table top to bottom as the life of the plan. T0 to T2 shape it: T0 decides whether discovery is needed, T1 turns requirements into Features and Stories and signs the plan off with the requirements, and T2 adds the technical work no single Story owns. T3 breaks Stories into Tasks. From T4 to T7 nothing new is in scope, because those terminals verify and release one fixed build: their work items are Tasks and Bugs, and fixes always go back through rework to T3. After go-live, T8 records incidents and change candidates, and T9 turns each accepted change into a new change Feature that the re-entry terminal fills, so every later release has its own traceable identity. The deciders are the sign-off roles each terminal already has; nothing new is added to the approval chain.</aside>
+</section>

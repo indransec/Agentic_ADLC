@@ -1,25 +1,25 @@
 <section id="t1-pass" class="story" data-transition="fade">
-<div class="story-head"><div><p class="eyebrow">T1 · Requirements · Week 2 · Run 2 · Pass</p><h2 class="story-title">Run 2 brings measured baselines, and both owners approve</h2></div><p class="badge b-pass">Passed · 2 of 2</p></div>
+<div class="story-head"><div><p class="eyebrow">T1 · Requirements · Week 2 · Run 2 · Pass</p><h2 class="story-title">Run 2 brings measured baselines and a Feature plan, signed off together</h2></div><p class="badge b-pass">Passed · 2 of 2</p></div>
 <div class="cols">
 <div><p class="colhead">The story</p>
 <div class="who-row"><div class="avatar"><p class="ai">RA</p></div><div><p class="pn">Ravi and Priya</p><p class="pr">Product and business owners</p></div></div>
-<p class="story-text">The agent rewrites the KPIs with baselines measured from real tickets, and answers Ravi’s comment point by point. This time the requirements need two signatures: Ravi’s and Priya’s. Both pass.</p></div>
+<p class="story-text">The data owner closes SPK-1, so the baselines are measured. The agent groups the requirements into two Features and 14 Stories, and proposes two TriageBot evals beyond the enterprise set. Ravi splits one Story and rejects one; Sana approves the evals. Ravi and Priya sign off the requirements and the plan together.</p></div>
 <div><p class="colhead">On screen</p>
-<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">Run · T1 · run 2</p></div>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">Run · T1 · run 2 · plan</p></div>
 <div class="sbody">
-<div class="srow"><p class="k">Baselines</p><p class="v">Measured ✓</p></div>
-<div class="srow"><p class="k">Owner comment</p><p class="v">Addressed ✓</p></div>
-<div class="srow"><p class="k">KPIs with targets</p><p class="v">Each has a metric ✓</p></div>
+<div class="srow"><p class="k">SPK-1 and baselines</p><p class="v">Closed · measured ✓</p></div>
+<div class="srow"><p class="k">Use-case evals</p><p class="v">2 · Sana ✓</p></div>
+<div class="srow"><p class="k">Features</p><p class="v">2 · 14 Stories</p></div>
+<div class="srow"><p class="k">Plan edits</p><p class="v">1 split · 1 rejected</p></div>
 <div class="srow key"><p class="k">Approvals</p><p class="v">Ravi ✓ · Priya ✓</p></div>
-<div class="srow"><p class="k">Outcome</p><p class="v">Pass → T2</p></div>
 </div></div></div>
 <div class="hood fragment"><p class="colhead hood-h">Under the hood</p>
-<div class="tag"><p class="tn">sign_off: min_approvers 2</p><p class="td">The run waits until both roles named in the T1 spec approve</p></div>
-<div class="tag"><p class="tn">Profile version 2</p><p class="td">Metrics, thresholds and KPIs become the use case’s own targets</p></div>
-<div class="tag"><p class="tn">T1.pass</p><p class="td">The outcome model routes the pass to T2, which opens run 1</p></div>
+<div class="tag"><p class="tn">Plan is an artifact</p><p class="td">One sign-off covers the requirements and the plan</p></div>
+<div class="tag"><p class="tn">Profile version 2</p><p class="td">Enterprise guardrails plus the two use-case evals become targets</p></div>
+<div class="tag"><p class="tn">Discovery closed</p><p class="td">The Discovery Feature closes once its spikes are resolved</p></div>
 </div>
 </div>
 <div class="path"><p class="pl">Run 2</p><p class="st" style="--i:0">opened</p><p class="ar" style="--i:1">→</p><p class="st" style="--i:1">building</p><p class="ar" style="--i:2">→</p><p class="st" style="--i:2">checking</p><p class="ar" style="--i:3">→</p><p class="st" style="--i:3">reviewing</p><p class="ar" style="--i:4">→</p><p class="st hu" style="--i:4">sign-off</p><p class="ar" style="--i:5">→</p><p class="st o pass" style="--i:5">closed · pass</p></div>
 <div class="track"><p class="lbl">Journey</p><p class="t done">T0</p><p class="t on">T1</p><p class="t">T2</p><p class="t">T3</p><p class="t">T4</p><p class="t">T5</p><p class="t">T6</p><p class="t">T7</p><p class="t">T8</p><p class="t">T9</p><p class="lap">Lap 1</p></div>
-<aside>The same terminal, a second run. The targets agreed here become the use case profile: terminal specs say what must be measured, the profile holds this use case’s values. Later, T4 and T8 judge TriageBot against exactly these numbers.</aside>
+<aside>The work-item part is the Phase 1 design. The Feature plan comes out of the same build that derives the requirements: FEAT-1 suggests category and priority (read-only, six Stories) and FEAT-2 routes to the resolver group (writes to ITSM behind a human approval step, eight Stories). Each Story carries its acceptance criteria and test scenarios from the T1 artifacts. The two use-case evals are measures no enterprise catalogue would hold: P1 under-call rate at most 1% (a real P1 marked lower) and resolver-group routing accuracy at least 90%. They add to the enterprise guardrails and can never relax them; the QA lead approves them, and the RAI officer would too for a safety or RAI eval. Ravi’s split and rejection are artifact edits: a new version, the controls run again, and the reason is kept. User scope is fixed from here; later terminals add only technical work, and a missing requirement comes back to T1 as rework. The targets agreed here become the use case profile that T4 and T8 judge TriageBot against.</aside>
 </section>

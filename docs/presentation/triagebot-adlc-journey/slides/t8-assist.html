@@ -1,0 +1,24 @@
+<section id="t8-assist" class="story" data-transition="fade">
+<div class="story-head"><div><p class="eyebrow">T8 · Operations · Month 5 · ADLC assistant</p><h2 class="story-title">Priya asks the ADLC assistant what the drift means for her use case</h2></div><p class="badge b-run">Answered</p></div>
+<div class="cols">
+<div><p class="colhead">The story</p>
+<div class="who-row"><div class="avatar"><p class="ai">PR</p></div><div><p class="pn">Priya</p><p class="pr">Business owner</p></div></div>
+<p class="story-text">Priya sees the drift alert and asks the assistant in plain words. It answers only from the platform’s records: where TriageBot is, what the monitor saw, what happens next and who decides. Every point links to its source. It sees only what Priya’s role may see, and it changes nothing.</p></div>
+<div><p class="colhead">On screen</p>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">ADLC assistant</p></div>
+<div class="sbody">
+<p class="note">Priya: “Is TriageBot healthy, and what happens now?”</p>
+<div class="botrow"><div class="bot"><svg aria-label="ADLC assistant bot" width="36" height="36" viewBox="0 0 36 36"><line x1="18" y1="3" x2="18" y2="8" stroke="#F6F5F0" stroke-width="2"/><circle cx="18" cy="3" r="2.5" fill="#F6F5F0"/><rect x="3" y="14" width="3" height="7" rx="1.5" fill="#F6F5F0"/><rect x="30" y="14" width="3" height="7" rx="1.5" fill="#F6F5F0"/><rect x="6" y="8" width="24" height="19" rx="5" fill="#F6F5F0"/><circle cx="13" cy="16.5" r="2.5" fill="#2B6CB0"/><circle cx="23" cy="16.5" r="2.5" fill="#2B6CB0"/><rect x="13" y="21" width="10" height="2.5" rx="1.25" fill="#2B6CB0"/></svg></div><p class="botlabel">ADLC assistant · 4 records cited</p></div>
+<div class="srow"><p class="k">Stage</p><p class="v">T8 · live · drift event</p></div>
+<div class="srow"><p class="k">Routing accuracy</p><p class="v">Below target, 3 days</p></div>
+<div class="srow"><p class="k">Next step</p><p class="v">T9 change decision</p></div>
+<div class="srow key"><p class="k">Who decides</p><p class="v">Ravi · product owner</p></div></div></div></div>
+<div class="hood fragment"><p class="colhead hood-h">Under the hood</p>
+<div class="tag"><p class="tn">Read-only tools</p><p class="td">Status, health, KPI and portfolio queries over the API</p></div>
+<div class="tag"><p class="tn">Your session, your role</p><p class="td">The API filters the data before the model sees it</p></div>
+<div class="tag"><p class="tn">Cited or not said</p><p class="td">Each answer links to runs, events or KPI definitions</p></div>
+</div>
+</div>
+<div class="track"><p class="lbl">Journey</p><p class="t done">T0</p><p class="t done">T1</p><p class="t done">T2</p><p class="t done">T3</p><p class="t done">T4</p><p class="t done">T5</p><p class="t done">T6</p><p class="t done">T7</p><p class="t on">T8</p><p class="t">T9</p><p class="lap">Lap 1</p></div>
+<aside>Phase 1 design. The ADLC assistant is a chat panel in the web app for anyone who works with the platform. It does not search documents: it calls read-only tools over the platform’s own API, using Priya’s session, so the API filters what it can see before the model sees anything. That is why it can never reveal more than Priya could open herself. It cites the run, the drift event, the monitor reading and the T9 route behind each point, and when data is missing or not visible it says so instead of guessing. Phase 1 is read-only; acting on Priya’s behalf, for example answering a clarification, could come later through the same commands the web app sends, with a confirmation. Visibility is by role until named people are tied to each use case’s RACI.</aside>
+</section>

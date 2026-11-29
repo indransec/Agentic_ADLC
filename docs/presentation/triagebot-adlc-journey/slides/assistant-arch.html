@@ -1,0 +1,15 @@
+<section id="assistant-arch">
+<p class="eyebrow">A10 · ADLC assistant</p>
+<h2 class="title">The assistant answers through the person’s own access, from platform records only</h2>
+<div class="flowline fadein" style="--i:1; margin-top:44px">
+<p class="fl">Question</p><p class="fa">→</p><p class="fl">Assistant agent</p><p class="fa">→</p><p class="fl">Read-only tools</p><p class="fa">→</p><p class="fl hu">Platform API, person’s session</p><p class="fa">→</p><p class="fl">Answer with sources</p>
+</div>
+<div class="grid4">
+<div class="comp rise" style="--i:2"><h3 class="cn">Tools, not search</h3><p class="cs mono">read-only</p><p class="cd">Status, health, portfolio, KPIs, journey and work items, over the existing API.</p></div>
+<div class="comp hu rise" style="--i:3"><h3 class="cn">Access in the API</h3><p class="cs mono">session · role</p><p class="cd">Data is filtered before the model sees it, never by the prompt.</p></div>
+<div class="comp rise" style="--i:4"><h3 class="cn">Cited or not said</h3><p class="cs mono">sources</p><p class="cd">Answers link to runs, ledger keys and KPI definitions, or say the data is not there.</p></div>
+<div class="comp rise" style="--i:5"><h3 class="cn">Governed like any agent</h3><p class="cs mono">its own use case</p><p class="cd">Logged, evaluated for groundedness and refusals, and taken through the ADLC.</p></div>
+</div>
+<p class="lede rise" style="--i:6">Phase 1 is read-only. Visibility is by role until named people are tied to each use case’s RACI; actions through the same commands as the web app can follow later.</p>
+<aside>Engineering slide, Phase 1 design. The assistant reuses what the platform already has: the model gateway, the existing read API and KPI service, and the session and role checks every endpoint already applies. Its tools are thin, read-only wrappers over that API, so there is no second data path and nothing to keep in sync. Because the person’s session is used, the API’s own authorization decides what is visible, and the model only ever receives filtered results. Questions, tool calls, answers and refusals are recorded. The dependency to note: per-use-case visibility (“only the use cases I work on”) needs named people in each use case’s RACI, which is on the roadmap; until then the assistant scopes answers by role.</aside>
+</section>

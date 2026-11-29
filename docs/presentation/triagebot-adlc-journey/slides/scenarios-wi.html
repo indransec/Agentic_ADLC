@@ -1,0 +1,17 @@
+<section id="scenarios-wi">
+<p class="eyebrow">A7 · Work-item scenarios</p>
+<h2 class="title">Nine work-item paths, handled by the same run states</h2>
+<table class="stable rise" style="--i:1; font-size:24px">
+<tr><th style="width:31%">Scenario</th><th style="width:14%">Where</th><th style="width:29%">Run states</th><th style="width:26%">Result</th></tr>
+<tr><td>Spike accepted and rolled over</td><td>T0 → T1</td><td>sign-off → closed, pass</td><td>Open spike carried to T1</td></tr>
+<tr><td>Spike rejected</td><td>T0</td><td>sign-off: edit, controls re-run</td><td>Removed, reason recorded</td></tr>
+<tr><td>Rolled-over spike holds up the work</td><td>T1</td><td>sign-off → closed, rework</td><td>Close the spike, then run 2</td></tr>
+<tr><td>Feature plan edited</td><td>T1</td><td>sign-off: edit, controls re-run</td><td>Story split, one rejected</td></tr>
+<tr><td>Enabler Stories and a design spike</td><td>T2</td><td>building → sign-off</td><td>Technical work only</td></tr>
+<tr><td>Agent waits on a person’s Task</td><td>T3</td><td>building → clarification → building</td><td>SRE finishes; agent resumes</td></tr>
+<tr><td>Story added that changes the design</td><td>T3</td><td>sign-off, plus the architect</td><td>Both approve the amendment</td></tr>
+<tr><td>Evaluation defect becomes a Bug</td><td>T4 → T3</td><td>closed, rework → T3</td><td>Bug linked to Story; new hash</td></tr>
+<tr><td>Drift becomes a change Feature</td><td>T8 → T9 → T2</td><td>event → re-entry</td><td>T2 fills the change Feature</td></tr>
+</table>
+<aside>Phase 1 design: these are the paths the work-item additions must handle, and each appears in the TriageBot story. None needs a new run state; they reuse sign-off with edits, rework, clarification and re-entry, which the platform already runs today. Two further paths are designed but not in the story: an emergency fix, which T9 sends down the fast path with retrospective evaluation and assurance Tasks due within five days, and retirement, which becomes a retirement Feature with one Task per step of the retirement procedure and closes the Epic.</aside>
+</section>

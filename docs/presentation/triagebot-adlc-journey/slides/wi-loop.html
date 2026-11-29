@@ -1,0 +1,19 @@
+<section id="wi-loop">
+<p class="eyebrow">A5 · Work items inside a run</p>
+<h2 class="title">One loop in every terminal: the agent suggests and acts, people decide</h2>
+<div class="grid6">
+<div class="comp rise" style="--i:0"><h3 class="cn">Suggest</h3><p class="cs mono">building</p><p class="cd">The agent drafts artifacts and proposes items, each with a reason and its dependencies.</p></div>
+<div class="comp rise" style="--i:1"><h3 class="cn">Act</h3><p class="cs mono">building</p><p class="cd">It works the approved items, within the tools its terminal allows.</p></div>
+<div class="comp hu rise" style="--i:2"><h3 class="cn">Ask</h3><p class="cs mono">clarification</p><p class="cd">It asks a named role, or waits on a person’s Task, then resumes.</p></div>
+<div class="comp rise" style="--i:3"><h3 class="cn">Check</h3><p class="cs mono">checking</p><p class="cd">Only a missing critical artifact blocks the run.</p></div>
+<div class="comp rise" style="--i:4"><h3 class="cn">Review</h3><p class="cs mono">reviewing</p><p class="cd">The reviewer checks gaps, duplicates and roll-overs, and recommends.</p></div>
+<div class="comp hu rise" style="--i:5"><h3 class="cn">Decide</h3><p class="cs mono">sign-off</p><p class="cd">People approve, edit or reject items. An edit re-runs the controls.</p></div>
+</div>
+<div class="rule-row fadein" style="--i:7">
+<p class="rr">No new run states</p>
+<p class="rr">Only critical artifacts block</p>
+<p class="rr">Playbook guidance, not hard rules</p>
+</div>
+<p class="lede rise" style="--i:8">What an agent cannot do is escalated to a person, with the reason. We start with few rules, measure what people accept, and add rules only where the data shows a need.</p>
+<aside>Phase 1 design. This is the run model from the earlier slide, with work items added; the state machine itself does not change. The plan is treated as one more artifact: the agent builds it, the controls check it, the reviewer reviews it and the sign-off roles approve it together with the rest of the terminal’s evidence. Deliberately, spike counts, caps and linking rules are checklist items and playbook guidance, not blocking controls: the only hard stop is the existing rule that every required artifact is present. That keeps the agents free to use judgement, keeps the system simple, and lets us see from real data where a rule is actually needed. Constitution III holds throughout: agents propose and execute, only people approve plans and gates.</aside>
+</section>

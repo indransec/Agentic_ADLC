@@ -1,0 +1,31 @@
+<section id="assistant" class="dash" data-transition="fade">
+<div class="dhead"><div><p class="eyebrow">ADLC assistant · Phase 1</p><h2 class="dtitle">One assistant, three roles, three different answers</h2></div><p class="illus">Illustrative</p></div>
+<div class="panels3" style="margin-top:48px">
+<div class="panel" style="--i:0"><p class="pht">Priya · business owner</p><p class="phs">“Where is TriageBot, and is it on track?”</p>
+<div class="botrow"><div class="bot"><svg aria-label="ADLC assistant bot" width="36" height="36" viewBox="0 0 36 36"><line x1="18" y1="3" x2="18" y2="8" stroke="#F6F5F0" stroke-width="2"/><circle cx="18" cy="3" r="2.5" fill="#F6F5F0"/><rect x="3" y="14" width="3" height="7" rx="1.5" fill="#F6F5F0"/><rect x="30" y="14" width="3" height="7" rx="1.5" fill="#F6F5F0"/><rect x="6" y="8" width="24" height="19" rx="5" fill="#F6F5F0"/><circle cx="13" cy="16.5" r="2.5" fill="#2B6CB0"/><circle cx="23" cy="16.5" r="2.5" fill="#2B6CB0"/><rect x="13" y="21" width="10" height="2.5" rx="1.25" fill="#2B6CB0"/></svg></div><p class="botlabel">ADLC assistant</p></div>
+<div class="mon">
+<div class="mrow"><p class="mk">Stage</p><p class="mv">T8 · live</p></div>
+<div class="mrow"><p class="mk">Health</p><p class="mv">Drift event open</p></div>
+<div class="mrow"><p class="mk">Next</p><p class="mv">T9 decision, Ravi</p></div>
+<div class="mrow"><p class="mk">Sources</p><p class="mv">Run, event, monitor</p></div>
+</div></div>
+<div class="panel" style="--i:1"><p class="pht">CoE lead</p><p class="phs">“How is the portfolio doing this quarter?”</p>
+<div class="botrow"><div class="bot"><svg aria-label="ADLC assistant bot" width="36" height="36" viewBox="0 0 36 36"><line x1="18" y1="3" x2="18" y2="8" stroke="#F6F5F0" stroke-width="2"/><circle cx="18" cy="3" r="2.5" fill="#F6F5F0"/><rect x="3" y="14" width="3" height="7" rx="1.5" fill="#F6F5F0"/><rect x="30" y="14" width="3" height="7" rx="1.5" fill="#F6F5F0"/><rect x="6" y="8" width="24" height="19" rx="5" fill="#F6F5F0"/><circle cx="13" cy="16.5" r="2.5" fill="#2B6CB0"/><circle cx="23" cy="16.5" r="2.5" fill="#2B6CB0"/><rect x="13" y="21" width="10" height="2.5" rx="1.25" fill="#2B6CB0"/></svg></div><p class="botlabel">ADLC assistant</p></div>
+<div class="mon">
+<div class="mrow"><p class="mk">Live agents</p><p class="mv">8 of 20</p></div>
+<div class="mrow"><p class="mk">Most reworks</p><p class="mv">T1 · requirement</p></div>
+<div class="mrow"><p class="mk">Open waivers</p><p class="mv">3, one expiring</p></div>
+<div class="mrow"><p class="mk">KPI definitions</p><p class="mv">Linked</p></div>
+</div></div>
+<div class="panel" style="--i:2"><p class="pht">Ravi · product owner</p><p class="phs">“Show me the claims bot’s red-team findings.”</p>
+<div class="botrow"><div class="bot"><svg aria-label="ADLC assistant bot" width="36" height="36" viewBox="0 0 36 36"><line x1="18" y1="3" x2="18" y2="8" stroke="#F6F5F0" stroke-width="2"/><circle cx="18" cy="3" r="2.5" fill="#F6F5F0"/><rect x="3" y="14" width="3" height="7" rx="1.5" fill="#F6F5F0"/><rect x="30" y="14" width="3" height="7" rx="1.5" fill="#F6F5F0"/><rect x="6" y="8" width="24" height="19" rx="5" fill="#F6F5F0"/><circle cx="13" cy="16.5" r="2.5" fill="#2B6CB0"/><circle cx="23" cy="16.5" r="2.5" fill="#2B6CB0"/><rect x="13" y="21" width="10" height="2.5" rx="1.25" fill="#2B6CB0"/></svg></div><p class="botlabel">ADLC assistant</p></div>
+<div class="mon">
+<div class="mrow"><p class="mk">Answer</p><p class="mv">Not visible to you</p></div>
+<div class="mrow"><p class="mk">Why</p><p class="mv">Security roles only</p></div>
+<div class="mrow"><p class="mk">Offered</p><p class="mv">Assurance status</p></div>
+<div class="mrow"><p class="mk">Logged</p><p class="mv">Question and refusal</p></div>
+</div></div>
+</div>
+<p class="dfoot">Every answer comes from platform records the person can already open; the assistant never sees more than the person asking.</p>
+<aside>Phase 1 design, figures illustrative. The same assistant serves every role, and the answers differ because the data it can reach differs: the business owner gets her use case’s status and health, the CoE lead gets portfolio and platform KPIs with their definitions, and the product owner is told politely that security findings are for security roles, with what he can see offered instead. Platform KPIs come from the same KPI service as the dashboards, so the assistant and the dashboard never disagree. Every question, tool call and refusal is logged. The assistant itself is an agent, so we take it through the ADLC as its own use case: evaluated for groundedness and refusal behaviour before it goes live.</aside>
+</section>

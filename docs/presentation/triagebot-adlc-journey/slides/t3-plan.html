@@ -1,0 +1,25 @@
+<section id="t3-plan" class="story" data-transition="fade">
+<div class="story-head"><div><p class="eyebrow">T3 · Build · Week 3 · Run 1 · Planning</p><h2 class="story-title">The build agent plans the Tasks and provisions its own dev environment</h2></div><p class="badge b-run">Building</p></div>
+<div class="cols">
+<div><p class="colhead">The story</p>
+<div class="who-row"><div class="avatar"><p class="ai">AR</p></div><div><p class="pn">Arjun</p><p class="pr">Engineering lead</p></div></div>
+<p class="story-text">The agent breaks each Story into Tasks with dependencies, and Arjun approves them. Task one builds dev from the pinned template: the agent opens an infrastructure pull request, Arjun merges it, the pipeline applies it and the agent verifies it. The tests need an ITSM service account the agent may not create, so it waits for Lin.</p></div>
+<div><p class="colhead">On screen</p>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">Plan · T3 · Tasks</p></div>
+<div class="sbody">
+<div class="srow"><p class="k">Tasks proposed</p><p class="v">31 · in order ✓</p></div>
+<div class="srow"><p class="k">Dev environment</p><p class="v">Built · verified ✓</p></div>
+<div class="srow"><p class="k">Infra pull request</p><p class="v">Merged by Arjun</p></div>
+<div class="srow key"><p class="k">Waiting on</p><p class="v">Lin · service account</p></div>
+<div class="srow"><p class="k">SPK-3 ITSM write</p><p class="v">Closed · 1 new Story</p></div>
+</div></div></div>
+<div class="hood fragment"><p class="colhead hood-h">Under the hood</p>
+<div class="tag"><p class="tn">Landing zone ready</p><p class="td">The prerequisite now; dev itself is the first Task</p></div>
+<div class="tag"><p class="tn">pilot_env: dev only</p><p class="td">The tool reaches dev and nothing else; no cloud keys</p></div>
+<div class="tag"><p class="tn">Waits as a clarification</p><p class="td">When Lin is done, the same run resumes building</p></div>
+</div>
+</div>
+<div class="path"><p class="pl">Run 1</p><p class="st" style="--i:0">opened</p><p class="ar" style="--i:1">→</p><p class="st" style="--i:1">building</p><p class="ar" style="--i:2">→</p><p class="st hu" style="--i:2">waits · Lin’s Task</p><p class="ar" style="--i:3">→</p><p class="st" style="--i:3">building · Tasks</p></div>
+<div class="track"><p class="lbl">Journey</p><p class="t done">T0</p><p class="t done">T1</p><p class="t done">T2</p><p class="t on">T3</p><p class="t">T4</p><p class="t">T5</p><p class="t">T6</p><p class="t">T7</p><p class="t">T8</p><p class="t">T9</p><p class="lap">Lap 1</p></div>
+<aside>Phase 1 design, with two changes from today. First, the T3 prerequisite becomes “landing zone ready”: the subscription, network, identity, budget and guardrails the platform team owns once. Provisioning the use case’s own dev environment becomes the agent’s first Task, through the infrastructure tool and a pull request a person merges, so the agent never holds cloud credentials and can only reach dev. Second, Tasks have dependencies: the integration tests depend on Lin’s service account, so the run pauses as a clarification and resumes when her Task is done, with no new run state. SPK-3’s finding, that routing fields need a separate API, becomes an added technical Story, “routing API adapter”. It changes the design, so Meera must approve it at sign-off, as the next slide shows.</aside>
+</section>

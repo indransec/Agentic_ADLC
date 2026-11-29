@@ -1,0 +1,16 @@
+<section id="arch-workitems">
+<p class="eyebrow">A8 · Work items in the backend</p>
+<h2 class="title">Work items reuse the run model: configuration first, two projection tables</h2>
+<table class="btable rise" style="--i:1; font-size:24px">
+<tr><th style="width:36%">Need</th><th style="width:30%">Reused today</th><th style="width:34%">Added in Phase 1</th></tr>
+<tr><td>Proposals, edits and who made them</td><td><span class="mono">artifact_version</span></td><td>Nothing</td></tr>
+<tr><td>Decisions with the terminal</td><td><span class="mono">sign_off</span></td><td>Nothing</td></tr>
+<tr><td>Questions, and waits on people</td><td>Clarification rounds</td><td>Waits counted separately</td></tr>
+<tr><td>Escalations and activity</td><td><span class="mono">run_activity</span></td><td>Nothing</td></tr>
+<tr><td>Work items, spikes, dependencies</td><td>Terminal artifacts</td><td>Columns, checklists, playbooks</td></tr>
+<tr><td>Items that span terminals</td><td>None</td><td><span class="mono">work_item, work_item_link</span></td></tr>
+<tr><td>Work boards, later</td><td><span class="mono">outbox_event, processed_event</span></td><td><span class="mono">board_link</span>, sync watermark</td></tr>
+</table>
+<p class="lede rise" style="--i:2">Run states, the ledger, sign-off and artifact versioning stay as they are. The projection tables are rebuilt from the evidence and never become a second source of truth.</p>
+<aside>Engineering slide. Because the work plan is treated as evidence, most of Phase 1 is configuration in the terminal specs (adlc-specs): new artifacts or columns for the spike register, the Feature plan, Story links and Tasks, plus checklist items and playbook guidance. Nothing terminal-specific goes into code. The only schema additions are two projection tables that let the web app show a backlog across terminals without scanning every run’s artifacts; they can be dropped and rebuilt. Two T3 spec changes come with it: the dev-provisioned prerequisite becomes landing zone ready, and the template pin is read from the T2 design decision. The board tables are listed for completeness and belong to the later adapter feature.</aside>
+</section>

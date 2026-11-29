@@ -1,0 +1,15 @@
+<section id="wi-deps">
+<p class="eyebrow">A6 · Dependencies between work items</p>
+<h2 class="title">Agents propose the dependencies too, and people confirm them</h2>
+<div class="grid4">
+<div class="comp rise" style="--i:0"><h3 class="cn">Hierarchy</h3><p class="cs mono">parent · child</p><p class="cd">Epic, Feature, Story, Task. A parent is done when its children are.</p></div>
+<div class="comp rise" style="--i:1"><h3 class="cn">Order</h3><p class="cs mono">depends_on</p><p class="cd">Work runs in order: an enabler before its Story, dev before the tests.</p></div>
+<div class="comp rise" style="--i:2"><h3 class="cn">Trace</h3><p class="cs mono">links</p><p class="cd">Story to requirement and design decision, Bug to Story. Never blocks.</p></div>
+<div class="comp bug rise" style="--i:3"><h3 class="cn">Defect</h3><p class="cs mono">blocks</p><p class="cd">Only a critical Bug blocks, through the controls that exist today.</p></div>
+</div>
+<div class="flowline fadein" style="--i:6">
+<p class="fk">T3 example</p><p class="fl">Provision dev env</p><p class="fa">→</p><p class="fl hu">Lin: service account</p><p class="fa">→</p><p class="fl">Integration tests</p><p class="fa">→</p><p class="fl">Routing adapter</p>
+</div>
+<p class="lede rise" style="--i:7">Each dependency comes with a reason, and people confirm, edit or remove it with the plan. When an agent’s Task waits on a person’s Task, the run pauses as a clarification and resumes when the person is done.</p>
+<aside>Phase 1 design. Dependencies are recorded links between work items, proposed by the agent as part of its plan and approved like the rest of it; one discovered later is proposed the same way. They drive the run through mechanisms that already exist: the agent works in dependency order while building, a person finishing a Task re-runs the controls, and a Bug’s root cause routes the rework. The one real gap was an agent Task waiting on a human Task in the middle of a build; we reuse the clarification pause for it, with its own count and SLA, instead of adding a state. If the data later shows it happens often, a dedicated state can follow. Cycles, orphans and stale links are reviewer checklist items, not blocking rules.</aside>
+</section>

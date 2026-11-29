@@ -1,0 +1,18 @@
+<section id="evals-layers">
+<p class="eyebrow">A9 · Use-case evals</p>
+<h2 class="title">Use-case evals sit on top of the enterprise guardrails, never instead of them</h2>
+<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:24px; margin-top:40px">
+<div class="comp rise" style="--i:0"><h3 class="cn">Enterprise guardrails</h3><p class="cs mono">guardrails.yaml · by tier</p><p class="cd">Injection, jailbreak, PII and judge agreement. A use case may only tighten them.</p></div>
+<div class="comp rise" style="--i:1"><h3 class="cn">Shared metric catalogue</h3><p class="cs mono">metrics.yaml</p><p class="cd">Quality, safety, cost and latency measures; T1 picks them and sets targets.</p></div>
+<div class="comp hu rise" style="--i:2"><h3 class="cn">Use-case evals</h3><p class="cs mono">usecase_evals · T1</p><p class="cd">Domain measures the agent proposes from the requirements and failure boundaries.</p></div>
+</div>
+<table class="btable rise" style="--i:3; font-size:24px">
+<tr><th style="width:52%">Step</th><th style="width:16%">Where</th><th style="width:32%">Who</th></tr>
+<tr><td>Proposed with a method, threshold, scorer and requirement</td><td>T1</td><td>T1 agent</td></tr>
+<tr><td>Approved with the T1 sign-off</td><td>T1</td><td>Product owner, QA lead, RAI officer if safety</td></tr>
+<tr><td>Cases added to the golden dataset; judges calibrated</td><td>T4</td><td>Evaluation agent, data owner</td></tr>
+<tr><td>Run beside enterprise metrics, same pass and rework rules</td><td>T4 · T8 · T9</td><td>Platform</td></tr>
+<tr><td>Promoted to the shared catalogue when reused</td><td>CoE review</td><td>ADLC CoE</td></tr>
+</table>
+<aside>Phase 1 design. Three layers, read left to right. Enterprise guardrails are set per risk tier and are tighten-only; relaxing one still needs an exception with a waiver. The shared catalogue gives every use case the same definitions for common measures. Use-case evals cover what only this use case cares about: for TriageBot, P1 under-call rate and resolver-group routing accuracy. The code change is generic: a use-case scope on metrics, and checks that evaluate the metrics a profile defines; the evals themselves are configuration in the use case’s T1 artifacts, never code. When the same use-case eval keeps appearing, the CoE can promote it to the shared catalogue so other teams reuse it.</aside>
+</section>

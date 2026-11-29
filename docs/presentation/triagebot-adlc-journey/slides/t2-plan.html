@@ -1,0 +1,25 @@
+<section id="t2-plan" class="story" data-transition="fade">
+<div class="story-head"><div><p class="eyebrow">T2 · Design · Week 3 · Same run, at sign-off</p><h2 class="story-title">Design links every Story and adds the technical work no Story owns</h2></div><p class="badge b-pass">Passed · edited</p></div>
+<div class="cols">
+<div><p class="colhead">The story</p>
+<div class="who-row"><div class="avatar"><p class="ai">ME</p></div><div><p class="pn">Meera and Vikram</p><p class="pr">Architect and security officer</p></div></div>
+<p class="story-text">The architect agent links each Story to its design decisions and proposes three enabler Stories: a new ITSM tool, ticket-history retrieval, and the kill switch with metrics. It pins the golden template and raises SPK-3: can the ITSM API write routing fields? Vikram narrows the tool’s write scope; Meera rolls SPK-3 to T3.</p></div>
+<div><p class="colhead">On screen</p>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">Plan · T2 · Incident Triage</p></div>
+<div class="sbody">
+<div class="srow"><p class="k">Stories linked</p><p class="v">14 of 14 ✓</p></div>
+<div class="srow"><p class="k">Enabler Stories</p><p class="v">3 proposed · 3 kept</p></div>
+<div class="srow"><p class="k">Golden template</p><p class="v mono">agent-template 1.4.2</p></div>
+<div class="srow"><p class="k">SPK-3 ITSM write</p><p class="v">Rolled over to T3</p></div>
+<div class="srow key"><p class="k">Security edit</p><p class="v">Write scope narrowed</p></div>
+</div></div></div>
+<div class="hood fragment"><p class="colhead hood-h">Under the hood</p>
+<div class="tag"><p class="tn">Enabler Stories</p><p class="td">Technical work, linked to the Stories it enables</p></div>
+<div class="tag"><p class="tn">Template pin</p><p class="td">A design decision here; T3 checks it before building</p></div>
+<div class="tag"><p class="tn">No new user scope</p><p class="td">A missing requirement goes back to T1 as rework</p></div>
+</div>
+</div>
+<div class="path"><p class="pl">Run 1</p><p class="st" style="--i:0">reviewing</p><p class="ar" style="--i:1">→</p><p class="st hu" style="--i:1">sign-off</p><p class="ar" style="--i:2">→</p><p class="st hu" style="--i:2">edit · recheck</p><p class="ar" style="--i:3">→</p><p class="st hu" style="--i:3">sign-off</p><p class="ar" style="--i:4">→</p><p class="st o pass" style="--i:4">closed · pass</p></div>
+<div class="track"><p class="lbl">Journey</p><p class="t done">T0</p><p class="t done">T1</p><p class="t on">T2</p><p class="t">T3</p><p class="t">T4</p><p class="t">T5</p><p class="t">T6</p><p class="t">T7</p><p class="t">T8</p><p class="t">T9</p><p class="lap">Lap 1</p></div>
+<aside>Phase 1 design, zooming into the sign-off of the T2 run on the previous slide. The agent may re-order Features for technical reasons, here moving ticket-history retrieval into FEAT-1 because both Features need it, but it cannot add user scope. Vikram’s edit is an artifact edit: a new version, the controls run again, then both sign. The ITSM tool is flagged as new because it is not yet in the approved MCP registry, which is exactly what an enabler Story is for. The template version is now chosen in design rather than read from the environment, so T3’s prerequisite checks a human decision that has already been made. SPK-3 can wait for T3 because no mandatory T3 input depends on it.</aside>
+</section>
