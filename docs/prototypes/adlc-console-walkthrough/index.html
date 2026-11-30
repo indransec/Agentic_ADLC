@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Clickable walkthrough of the ADLC console for all roles (prototype, sample data).">
+<title>ADLC console walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product walkthrough shown to colleagues
+   IDEA the real ADLC console, clicked through role by role, with a guide's notes beside it
+   PICTURE the console itself, sidebar and live page, as large as the screen allows
+   COLOUR paper ground, navy ink and sidebar, burnt orange for "your decision", platform blue for agents
+   TYPE Space Grotesk for titles + Inter for the UI
+   LAYOUT laptop: role strip and step strip on top, console left, guide right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#F3F2EC,#101521);--surface:light-dark(#FFFFFF,#18202F);--soft:light-dark(#F1EFE8,#1F2838);--line:light-dark(#DAD7CC,#2C364A);--ink:light-dark(#14213D,#E8ECF4);--muted:light-dark(#55607A,#A3AEC4);--nav:#14213D;--navink:#E8ECF4;--navmuted:#9AA6BF;--you:light-dark(#B4501A,#F0A675);--youbg:light-dark(#FBE9DD,#3A2619);--agent:light-dark(#2B6CB0,#8CB8E8);--agentbg:light-dark(#E4EDF8,#1C2C44);--ok:light-dark(#1F7A6B,#5BBE9E);--okbg:light-dark(#DDF1EA,#173A33);--warn:light-dark(#9A5B00,#E6A93E);--warnbg:light-dark(#F8E9CC,#3A2E15);--bad:light-dark(#B3261E,#F28B7E);--badbg:light-dark(#F8DAD6,#3D1E1C);--lock:light-dark(#8A93A6,#6F7A90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:1500px;margin:0 auto;padding-block:20px 40px;padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,3vw,36px)}
+.sub{color:var(--muted);margin:6px 0 14px;max-width:80ch}
+.roles{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.role{flex:0 0 auto;display:flex;gap:9px;align-items:center;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 12px 6px 6px;cursor:pointer;font:inherit;text-align:left}
+.role[aria-pressed=true]{border-color:var(--you);box-shadow:0 0 0 2px var(--youbg)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--nav);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;flex-shrink:0}
+.av.adm{background:#5A6275}
+.role b{display:block;font-size:13.5px}.role span span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.steps{display:flex;gap:6px;margin:10px 0 14px;overflow-x:auto;padding-bottom:4px}
+.step{flex:1 0 150px;border:0;border-top:4px solid var(--line);background:none;color:var(--muted);text-align:left;padding:8px 4px 0;cursor:pointer;font:inherit}
+.step small{display:block;font-size:13px}.step b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.step.done{border-top-color:color-mix(in srgb,var(--you) 45%,transparent)}
+.step.on{border-top-color:var(--you)}.step.on b{color:var(--you)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+.console{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+.chrome{display:flex;gap:7px;align-items:center;background:var(--nav);padding:10px 14px;color:var(--navmuted);font-size:13px}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#4A5873;display:block}
+.chrome span{margin-left:8px;overflow-wrap:anywhere}
+.app{display:grid;grid-template-columns:196px minmax(0,1fr);min-height:660px}
+.side{background:var(--nav);color:var(--navink);padding:6px 10px 16px;display:flex;flex-direction:column;gap:2px}
+.side h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#F0A675;margin:14px 8px 4px;font-weight:600}
+.side button{all:unset;cursor:pointer;padding:6px 10px;border-radius:8px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.side button:hover{background:#22345A}
+.side button[aria-current=page]{background:#2A3D66;font-weight:600}
+.side button em{font-style:normal;background:#B4501A;color:#fff;border-radius:10px;padding:0 7px;font-size:12px;line-height:20px}
+.side .me{margin-top:auto;border-top:1px solid #2A3D66;padding:12px 8px 0;font-size:13px;color:var(--navmuted)}
+.side .me b{color:var(--navink);display:block}
+.main{padding:20px 24px 28px;display:flex;flex-direction:column;gap:14px}
+.crumb{font-size:13px;color:var(--muted)}
+.ph{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.ph h2{font-size:25px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.tag.you{background:var(--youbg);color:var(--you)}.tag.agent{background:var(--agentbg);color:var(--agent)}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--soft);border-radius:10px;padding:10px 14px}
+.tile b{display:block;font:700 26px/1.1 'Space Grotesk',Inter,sans-serif}
+.tile span{font-size:13px;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.panel h3{font-size:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.panel>.row:first-of-type{border-top:0}
+.row .n{font-weight:600}.row .d{color:var(--muted);font-size:14px}
+.row .r{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.panel>.kv:first-of-type,h3+.kv{border-top:0}.kv span{color:var(--muted)}.kv b{text-align:right}
+.rail{display:flex;gap:3px}
+.rail i{font-style:normal;font-size:12px;width:30px;text-align:center;border-radius:5px;background:var(--soft);color:var(--muted);line-height:22px}
+.rail i.d{background:var(--okbg);color:var(--ok)}.rail i.o{background:var(--you);color:#fff;font-weight:700}
+.btn{font:600 14px Inter,sans-serif;border-radius:9px;padding:8px 14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.p{background:var(--you);border-color:var(--you);color:#fff}
+.btn.sm{padding:3px 10px;font-size:13px}
+.btn.lk{border-style:dashed;color:var(--lock);background:transparent}
+.btn.lk::before{content:"";display:inline-block;width:8px;height:7px;border:1.5px solid currentColor;border-radius:2px;margin-right:6px;vertical-align:0;box-shadow:inset 0 0 0 1px transparent}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn:focus-visible,.role:focus-visible,.step:focus-visible,.side button:focus-visible{outline:2px solid var(--agent);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 14px Inter,sans-serif;padding:6px 13px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px}
+input,textarea,select{font:16px Inter,sans-serif;width:100%;padding:7px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form .w{grid-column:1/-1}
+.note{background:var(--agentbg);border-left:4px solid var(--agent);border-radius:8px;padding:9px 12px;font-size:14px}
+.note b{color:var(--agent)}
+.note.adm{background:var(--soft);border-left-color:#5A6275}.note.adm b{color:var(--ink)}
+.banner{border-radius:10px;padding:9px 14px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.banner.ok{background:var(--okbg);color:var(--ok)}.banner.bad{background:var(--badbg);color:var(--bad)}.banner.info{background:var(--soft);color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:7px 8px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.f td{background:var(--soft)}tr.f td:first-child{font-weight:600}
+tr.prop td{background:var(--youbg)}
+tr.restr td{color:var(--muted);font-style:italic}
+td.acts{white-space:nowrap}
+td.acts .btn{margin:2px 4px 2px 0}
+pre{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;margin:0;overflow-x:auto}
+.guide{position:sticky;top:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:11px}
+.guide .when{font-size:13px;color:var(--muted)}
+.guide h3{font-size:21px}
+.guide p{margin:0;font-size:14.5px}
+.guide h4{margin:4px 0 0;font-size:13px;color:var(--muted);font-weight:600}
+.guide ul{margin:0;padding-left:18px;font-size:14.5px}
+.guide .nav{display:flex;gap:8px;justify-content:space-between;margin-top:4px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.foot{color:var(--muted);font-size:13px;margin-top:14px}
+@media(max-width:1180px){.stage{grid-template-columns:minmax(0,1fr)}.guide{position:static}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap;padding:8px}.side h4,.side .me{display:none}.cols,.form{grid-template-columns:minmax(0,1fr)}.main{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.main{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1>ADLC console walkthrough</h1>
+  <p class="sub">Pick a person, then follow their pages in the order they meet them. Every role opens the same TriageBot plan: what they can do is live, what they can't is locked with the reason. Platform administration appears only for the ADLC CoE.</p>
+  <div class="roles" id="roles"></div>
+  <div class="steps" id="steps"></div>
+  <div class="stage">
+    <div class="console">
+      <div class="chrome"><i></i><i></i><i></i><span id="addr"></span></div>
+      <div class="app"><nav class="side" id="side"></nav><div class="main" id="main"></div></div>
+    </div>
+    <aside class="guide" id="guide"></aside>
+  </div>
+  <p class="foot">Sample content: TriageBot follows the deck's story; the other use cases, people outside the deck's cast, ids and figures are illustrative. "New in Phase 1" marks proposed pages; the rest exist in the console today in a simpler form.</p>
+</div>
+
+<script>
+{
+const RN={bo:'business owner',po:'product owner',ar:'solution architect',en:'engineering lead',qa:'QA lead',se:'security officer',ri:'risk owner',rm:'release manager',sr:'SRE and service owner',coe:'ADLC CoE',au:'auditor'};
+const W=[['Work',[['home','Home'],['inbox','Inbox']]],['Delivery',[['plan','Plan'],['uc','Use cases']]],['Insights',[['portfolio','Portfolio']]]];
+const ROLES={
+ bo:{name:'Priya',ini:'PR',tour:['bo-home','bo-new','bo-t0','bo-uc','plan','bo-t6'],inbox:[['Sign-off · Expense helper · T0','bo-t0'],['Sign-off · TriageBot · T6','bo-t6']],extra:[['new','New use case']],
+  plan:'Priya sees the whole plan, read-only. She can comment anywhere, and co-approves only when a Feature adds or changes an outcome she agreed at T1, as FEAT-4 does.',pacts:['Comment on any item','Co-approve FEAT-4, which adds an outcome']},
+ po:{name:'Ravi',ini:'RA',tour:['po-home','po-t1','po-clar','plan','po-item','po-t9'],inbox:[['Sign-off · TriageBot · T1','po-t1'],['Clarification · TriageBot · T2','po-clar'],['Plan items · TriageBot','plan'],['Change decision · TriageBot · T9','po-t9']],
+  plan:'Ravi owns Features, Stories and spikes. He approves or rejects what agents propose; some items also need a second approver.',pacts:['Approve or reject ST-15 and SPK-3','Approve FEAT-4 with Priya, ST-16 with Meera','Comment on any item']},
+ ar:{name:'Meera',ini:'ME',tour:['ar-home','ar-t2','plan'],inbox:[['Sign-off · TriageBot · T2','ar-t2'],['Design co-approval · ST-16','plan']],
+  plan:'Meera sees the whole plan and co-approves Stories that change the design, such as ST-16. Scope itself stays with Ravi.',pacts:['Co-approve ST-16','Comment on any item']},
+ en:{name:'Arjun',ini:'AR',tour:['en-home','plan','en-t3'],inbox:[['Task proposed · T-42','plan'],['Bug to fix · BUG-1','plan'],['Sign-off · TriageBot · T3 run 2','en-t3']],
+  plan:'Arjun owns Tasks: he adds them under Stories, approves Tasks the build agent proposes (T-42), and closes Bugs once fixed.',pacts:['Approve T-42','Add a Task under any Story','Close BUG-1 when fixed']},
+ qa:{name:'Sana',ini:'SA',tour:['qa-home','qa-t4','plan'],inbox:[['Sign-off · TriageBot · T4','qa-t4']],
+  plan:'Sana raises Bugs against Stories and confirms fixes. She cannot approve scope or Tasks.',pacts:['Raise a Bug on any Story','Comment on any item']},
+ se:{name:'Vikram',ini:'VI',tour:['se-home','se-t5','plan'],inbox:[['Sign-off · TriageBot · T5','se-t5']],
+  plan:'Vikram sees restricted assurance detail: CG-1 shows him the red-team finding that other roles see only as "restricted". He closes control gaps.',pacts:['Read CG-1 in full','Close CG-1 once tested']},
+ ri:{name:'Neha',ini:'NE',tour:['ri-home','ri-waiver','plan'],inbox:[['Waiver · WVR-1 · TriageBot','ri-waiver']],
+  plan:'Neha sees CG-1 in full and links the approved waiver to it, so the gap and its safeguard travel together.',pacts:['Link WVR-1 to CG-1','Comment on any item']},
+ rm:{name:'Tom',ini:'TO',tour:['rm-home','rm-t6','plan'],inbox:[['Change request · TriageBot','rm-t6']],
+  plan:'Tom reads the plan to judge readiness: open Bugs and open items block a release. He can comment but not change scope.',pacts:['Read every item and its status','Comment on any item']},
+ sr:{name:'Lin',ini:'LI',tour:['sr-home','sr-t8','plan'],inbox:[['Review · TriageBot · T8 run 4','sr-t8']],
+  plan:'Lin owns operations items such as OPS-1, and raises Bugs found in production.',pacts:['Raise a Bug on any Story','Close operations items','Comment']},
+ coe:{name:'Kai',ini:'KA',adm:true,tour:['coe-home','coe-dlq','coe-reprocess','coe-access'],inbox:[],nav:[['Platform',[['home','Health'],['dlq','Dead letters'],['reprocess','Reprocess'],['access','Specs and access']]],['Insights',[['portfolio','Portfolio']]]]},
+ au:{name:'Ines',ini:'IN',adm:true,tour:['au-home','au-trace','plan'],inbox:[],nav:[['Audit',[['home','Trace']]],['Delivery',[['plan','Plan'],['uc','Use cases']]],['Insights',[['portfolio','Portfolio']]]],
+  plan:'Ines sees everything, including restricted detail, and changes nothing: no approvals, no comments.',pacts:['Read every item, including CG-1']}
+};
+const ORDER=Object.keys(ROLES);
+const NAVT=(r,k)=>({home:r+'-home',inbox:'inbox',new:'bo-new',plan:'plan',uc:r==='bo'?'bo-uc':'uc',portfolio:'portfolio',dlq:'coe-dlq',reprocess:'coe-reprocess',access:'coe-access'})[k];
+
+/* ---------- the shared plan ---------- */
+const BASE={feature:'po',story:'po',spike:'po',task:'en'};
+const TYPE={feature:'Feature',story:'Story',spike:'Spike',task:'Task',bug:'Bug',gap:'Control gap',ops:'Ops'};
+const items=[
+{id:'FEAT-1',t:'feature',title:'Suggest category and priority',p:null,s:'Approved',own:'po'},
+{id:'ST-3',t:'story',title:'Category model',p:'FEAT-1',s:'Done',own:'po'},
+{id:'T-31',t:'task',title:'Train category classifier',p:'ST-3',s:'Done',own:'en'},
+{id:'ST-4',t:'story',title:'Priority suggestion',p:'FEAT-1',s:'In progress',own:'po'},
+{id:'T-41',t:'task',title:'Priority rules engine',p:'ST-4',s:'In progress',own:'en'},
+{id:'T-42',t:'task',title:'Load test the priority path',p:'ST-4',s:'Proposed',own:'en'},
+{id:'ST-15',t:'story',title:'Split: priority rules by service',p:'FEAT-1',s:'Proposed',own:'po'},
+{id:'FEAT-2',t:'feature',title:'Route to resolver group',p:null,s:'Approved',own:'po'},
+{id:'SPK-3',t:'spike',title:'Resolver data quality',p:'FEAT-2',s:'Proposed',own:'po'},
+{id:'ST-9',t:'story',title:'Group mapping',p:'FEAT-2',s:'Approved',own:'po'},
+{id:'T-91',t:'task',title:'ITSM adapter',p:'ST-9',s:'In progress',own:'en'},
+{id:'BUG-1',t:'bug',title:'Tool call times out under load',p:'ST-9',s:'Open',own:'en'},
+{id:'ST-16',t:'story',title:'Fallback resolver group',p:'FEAT-2',s:'Proposed',own:'po',design:true},
+{id:'FEAT-4',t:'feature',title:'Suggest resolution notes',p:null,s:'Proposed',own:'po',outcome:true},
+{id:'CG-1',t:'gap',title:'Kill switch untested',p:null,s:'Open',own:'se',restricted:true},
+{id:'OPS-1',t:'ops',title:'Manual shutdown runbook',p:null,s:'In progress',own:'sr'}];
+items.forEach(i=>{i.ap=[];i.cm=0;if(i.s==='Proposed')i.need=[BASE[i.t]].concat(i.outcome?['bo']:[]).concat(i.design?['ar']:[])});
+const SEE=['se','ri','au'];
+const RO=['au','coe'];
+const names=a=>a.map(k=>RN[k]).join(' and ');
+function acts(i,r){
+ const L=[],a=(k,lab,ok,why)=>L.push({k,lab,ok,why});
+ if(i.restricted&&!SEE.includes(r))return L;
+ if(i.s==='Proposed'){const mine=i.need.includes(r)&&!i.ap.includes(r);
+  a('approve',i.need.length>1&&r!==i.need[0]?'Co-approve':'Approve',mine,i.need.includes(r)?'You already approved this item.':'Approval: '+names(i.need)+(i.outcome?'. The business owner co-approves because this Feature adds an outcome agreed at T1.':i.design?'. The architect co-approves because this Story changes the design.':i.t==='task'?'. Task changes are approved by the Story’s reviewer (SA §22.5).':' (T1 decision rights).'));
+  a('reject','Reject',i.need.includes(r),'Only '+names(i.need)+' can reject; a rejection needs a comment.');}
+ else{
+  if(i.t==='story'){a('task','Add Task',r==='en','Tasks are added by the engineering lead.');a('bug','Raise Bug',r==='qa'||r==='sr','Bugs are raised by the QA lead, or by SRE from production.');}
+  if(i.t==='bug'&&i.s==='Open')a('close','Close',r==='en','The engineering lead closes a Bug; the QA lead confirms the fix at T4.');
+  if(i.t==='gap'){if(i.s==='Open')a('waiver','Link waiver',r==='ri','Waivers are linked by the risk owner.');if(i.s!=='Closed')a('close','Close',r==='se','Control gaps are closed by the security officer once tested.');}
+  if(i.t==='ops'&&i.s!=='Done')a('close','Close',r==='sr','Operations items are closed by the SRE and service owner.');}
+ a('comment','Comment',!RO.includes(r),'Auditors and the CoE have read-only access to plans.');
+ return L;
+}
+function status(i){
+ if(i.s==='Proposed')return tag(i.need.length>1?`Proposed · ${i.ap.length} of ${i.need.length}`:'Proposed · agent','you');
+ const c={Approved:'ok',Done:'ok',Closed:'ok','In progress':'agent',Open:'bad',Rejected:'bad'}[i.s];
+ return tag(i.s,c||'warn');
+}
+function planRows(r,parent,lvl){
+ return items.filter(i=>i.p===parent).map(i=>{
+  const hide=i.restricted&&!SEE.includes(r);
+  const title=hide?'Restricted: assurance roles only':i.title+(i.restricted?' · red-team: no tested shutdown path':'');
+  const cls=[lvl===0&&(i.t==='feature')?'f':'',i.s==='Proposed'?'prop':'',hide?'restr':''].join(' ');
+  const b=acts(i,r).map(x=>x.ok?`<button class="btn sm ${['approve'].includes(x.k)?'p':''}" data-act="${x.k}" data-id="${i.id}">${x.lab}</button>`:`<button class="btn sm lk" data-why="${x.why.replace(/"/g,'&quot;')}" title="${x.why.replace(/"/g,'&quot;')}">${x.lab}</button>`).join('');
+  return `<tr class="${cls}"><td style="padding-left:${8+lvl*20}px;min-width:260px"><b>${i.id}</b> ${title} <span class="tag">${TYPE[i.t]}</span>${i.cm?` <span class="tag">${i.cm} comment${i.cm>1?'s':''}</span>`:''}</td><td>${status(i)}</td><td>${RN[i.own]}</td><td class="acts">${b}</td></tr>`+planRows(r,i.id,lvl+1);
+ }).join('');
+}
+function applyAct(k,id,text){
+ const i=items.find(x=>x.id===id),me=RN[st.role];
+ if(k==='approve'){i.ap.push(st.role);if(i.need.every(n=>i.ap.includes(n))){i.s='Approved';return id+' approved. Recorded in the ledger as '+me+'.'}return id+': your approval recorded; waiting for '+names(i.need.filter(n=>!i.ap.includes(n)))+'.'}
+ if(k==='reject'){i.s='Rejected';return id+' rejected. Your comment goes back to the agent.'}
+ if(k==='close'){i.s='Closed';return id+' closed by the '+me+'.'}
+ if(k==='waiver'){i.s='Waiver WVR-1';return 'WVR-1 linked to CG-1.'}
+ if(k==='comment'){i.cm++;return 'Comment added to '+id+'. Everyone on the use case can read it.'}
+ if(k==='task'){const n='T-'+(100+items.length);items.splice(items.indexOf(i)+1,0,{id:n,t:'task',title:text,p:id,s:'To do',own:'en',ap:[],cm:0});return n+' added under '+id+'.'}
+ if(k==='bug'){const n='BUG-'+(items.filter(x=>x.t==='bug').length+1);items.splice(items.indexOf(i)+1,0,{id:n,t:'bug',title:text,p:id,s:'Open',own:'en',ap:[],cm:0});return n+' raised on '+id+' and sent to the engineering lead.'}
+}
+const PEND={reject:['Comment to the agent (required)'],comment:['Comment'],task:['Task title'],bug:['What is wrong?']};
+
+/* ---------- helpers ---------- */
+const st={role:'bo',page:'bo-home',done:{},sel:{},flash:null,pend:null};
+const DECS={};
+const tag=(t,c='')=>`<span class="tag ${c}">${t}</span>`;
+const go=p=>`data-go="${p}"`;
+const rail=(on,done)=>'<div class="rail">'+[...Array(10)].map((_,i)=>`<i class="${i<done?'d':i===on?'o':''}">T${i}</i>`).join('')+'</div>';
+const seg=(key,opts)=>`<div class="seg" data-seg="${key}">${opts.map(o=>`<button type="button" aria-pressed="${st.sel[key]===o}" data-val="${o}">${o}</button>`).join('')}</div>`;
+const kv=(a)=>a.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('');
+const tiles=a=>`<div class="tiles">${a.map(([v,l])=>`<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('')}</div>`;
+const rows=a=>a.map(([n,d,t,p,b])=>`<div class="row"><span class="n">${n}</span>${d?`<span class="d">${d}</span>`:''}<span class="r">${t||''}${p?`<button class="btn sm p" ${go(p)}>${b||'Open'}</button>`:''}</span></div>`).join('');
+const note=(who,txt,c='')=>`<div class="note ${c}"><b>${who}:</b> ${txt}</div>`;
+function dec(id,o){
+ DECS[id]=o;const sel=st.sel[id];
+ return `<div><label>${o.label||'Decision'}</label>${seg(id,o.opts)}</div>${o.extra||''}
+ ${sel&&(o.req||[]).includes(sel)?`<div><label for="c-${id}">${o.reqLabel||'Comment (required)'}</label><textarea id="c-${id}"></textarea></div>`:''}
+ <button class="btn p" style="align-self:start" data-submit="${id}">${o.btn||'Submit decision'}</button><div id="err-${id}"></div>
+ ${st.done[id]?`<div class="banner ok"><span>${typeof o.ok==='function'?o.ok():o.ok}</span>${o.next?`<button class="btn sm" ${go(o.next[0])}>${o.next[1]}</button>`:''}</div>`:''}`;
+}
+const run=(crumb,title,state,left,right)=>`<div class="crumb">${crumb}</div><div class="ph"><h2>${title}</h2>${state}</div><div class="cols"><div class="panel">${left}</div><div class="panel">${right}</div></div>`;
+const home=(greet,t,wait,extra)=>`<div class="ph"><h2>${greet}</h2></div>${tiles(t)}<div class="panel"><h3>Waiting on me</h3>${rows(wait)}</div>${extra||''}`;
+
+/* ---------- pages ---------- */
+const P={
+'bo-home':{r:'bo',nav:'home',addr:'home',when:'Any day',title:'My use cases',tg:'New in Phase 1',
+ what:'Priya lands on her use cases, not a generic inbox: what needs her, how each use case is doing, and whether it pays off.',acts:['Open a decision','Start a new use case','Open a use case'],next:'She starts a new idea: Expense helper.',
+ html:()=>home('Good morning, Priya',[[3,'My use cases'],[2,'Waiting on me'],[1,'Waiver open'],['$1.2k','Agent cost to date']],
+  [['Expense helper · T0 intake card ready','Pass, rework or stop; set the risk tier',tag('Due in 5 days','you'),'bo-t0'],['TriageBot · T6 release go or no-go','Signs with Tom and Lin',tag('Due in 2 days','you'),'bo-t6']],
+  `<div class="panel"><h3>My use cases</h3><div class="row"><span class="n" style="width:130px">TriageBot</span>${rail(6,6)}<span class="r">${tag('Sign-off due','you')}<button class="btn sm" ${go('bo-uc')}>View</button></span></div><div class="row"><span class="n" style="width:130px">Expense helper</span>${rail(0,0)}<span class="r">${tag('Intake ready','you')}</span></div><div class="row"><span class="n" style="width:130px">Leave-policy bot</span>${rail(8,8)}<span class="r">${tag('Live · on target','ok')}</span></div></div>`)},
+'bo-new':{r:'bo',nav:'new',addr:'use-cases/new',when:'Day 1 · Expense helper',title:'New use case',tg:'Built today',
+ what:'One short form in business language; the T0 intake agent drafts the rest from the wiki, policies and portfolio.',acts:['Describe problem, users, data and benefit','Submit: the intake agent starts T0'],next:'Minutes later the intake card is in her queue.',
+ html:()=>`<div class="crumb">Work / New use case</div><div class="ph"><h2>Describe the idea</h2>${tag('Starts T0','agent')}</div>
+ <form class="form" id="f-new"><div><label for="n1">Name</label><input id="n1" value="Expense helper"></div><div><label for="n2">Business area</label><select id="n2"><option>Finance operations</option><option>HR</option></select></div>
+ <div class="w"><label for="n3">What should the agent do, and for whom?</label><textarea id="n3">Check expense claims against the travel policy before a manager approves them, flag missing receipts and out-of-policy items, and explain why.</textarea></div>
+ <div><label for="n4">Data involved</label><input id="n4" value="Claims, receipt images, travel policy"></div><div><label for="n5">Expected benefit</label><input id="n5" value="Faster approvals, fewer breaches"></div>
+ <div class="w"><button class="btn p" type="submit">Submit</button></div></form>${st.done['bo-new']?`<div class="banner ok"><span>Submitted. The intake agent is drafting the T0 card (UC-0041).</span><button class="btn sm" ${go('bo-t0')}>Open the card</button></div>`:''}`},
+'bo-t0':{r:'bo',nav:'inbox',addr:'run?UC-0041/T0/run-1',when:'Week 1 · Expense helper',title:'T0 intake sign-off',tg:'Built today · spikes new',
+ what:'The run page, simplified for a business decision: the agent’s card and proposed spikes on the left, her decision on the right.',acts:['Keep or reject each spike','Set the risk tier','Pass, rework with a comment, or stop'],next:'At T1 she and Ravi agree outcomes and KPIs.',
+ html:()=>run('Inbox / Expense helper / T0','Expense helper · T0 intake',tag('Awaiting your sign-off','you'),
+  `<h3>Intake card</h3>${kv([['Problem','Claims checked by hand; 3-day approval'],['Users','Employees, managers, finance'],['Data','Claims, receipts (personal data)'],['Benefit','Approval in 1 day'],['Portfolio overlap','None found ✓']])}${note('Intake agent','suggests risk tier <b>medium</b>: personal and financial data, advice only.')}
+  <h3>Proposed spikes</h3><div class="row"><span class="n">SPK-1 Receipt scan quality</span><span class="r">${seg('spk1',['Keep','Reject'])}</span></div><div class="row"><span class="n">SPK-2 Card feed access</span><span class="r">${seg('spk2',['Keep','Reject'])}</span></div>`,
+  `<h3>Your decision</h3><div><label>Risk tier</label>${seg('tier',['Low','Medium','High'])}</div>`+dec('bo-t0',{opts:['Pass','Rework','Stop'],req:['Rework','Stop'],also:['tier'],ok:'Recorded in the ledger. T1 opens for Ravi and you.',next:['bo-uc','See a use case further along']}))},
+'bo-uc':{r:'bo',nav:'uc',addr:'use-cases?UC-0034',when:'Week 6 · TriageBot',title:'Use case overview',tg:'Built today · value panel new',
+ what:'One use case in her terms: where it is, what it costs, whether it meets the outcomes she agreed, and every decision so far.',acts:['See the journey','Compare KPIs with T1 targets','Open the plan, read-only','Verify the ledger'],next:'She looks at the plan to see what is changing in scope.',
+ html:()=>`<div class="crumb">Delivery / Use cases / TriageBot</div><div class="ph"><h2>TriageBot</h2><span>${tag('Risk tier low')} ${tag('T6 readiness','you')}</span></div>${rail(6,6)}${tiles([['6 wks','Since intake'],[2,'Reworks'],[1,'Waiver'],['$420','Agent cost']])}
+ <div class="cols"><div class="panel"><h3>Outcomes agreed at T1</h3>${kv([['Routing accuracy','0.92 · target 0.90 ✓'],['Time to assign','Target −50%, after go-live'],['Category accuracy','0.92 · target 0.85 ✓']])}<button class="btn sm" style="align-self:start" ${go('plan')}>Open the plan</button></div>
+ <div class="panel"><h3>Decisions so far</h3>${rows([['T0 pass','You'],['T1 rework, then pass','Ravi, you'],['T4 rework to T3','Sana'],['T5 exception · WVR-1','Vikram, Neha']])}<button class="btn sm" style="align-self:start">Verify the ledger</button></div></div>`},
+'bo-t6':{r:'bo',nav:'inbox',addr:'run?UC-0034/T6/run-1',when:'Week 6 · TriageBot',title:'T6 release go or no-go',tg:'Built today',
+ what:'She signs release readiness with Tom and Lin. The evidence is in plain words; technical detail is one click down.',acts:['Check readiness','Go, or no-go with a reason'],next:'T7 deploys. Switch to Ravi to see the product owner’s pages.',
+ html:()=>run('Inbox / TriageBot / T6','TriageBot · release readiness',tag('Awaiting your sign-off','you'),
+  `<h3>Ready to release?</h3>${kv([['Every earlier stage closed','T0 to T5 ✓'],['Tested build = assured build','b91d… ✓'],['Open exception','WVR-1 · runbook · valid ✓'],['Change request','Approved by Tom ✓']])}${note('Reviewer agent','recommends <b>pass</b>. No blocking control failed.')}<button class="btn sm" style="align-self:start">Show technical evidence</button>`,
+  `<h3>Sign-offs</h3>${kv([['Tom · release manager',tag('Signed','ok')],['Lin · service owner',tag('Signed','ok')]])}`+dec('bo-t6',{opts:['Go','No-go'],req:['No-go'],reqLabel:'Reason (required)',ok:'Release authorised: 3 of 3. T7 starts the staged rollout.'}))},
+'po-home':{r:'po',nav:'home',addr:'home',when:'Any day',title:'My work',tg:'New in Phase 1',
+ what:'A work queue grouped by what Ravi must do: sign off, answer agents, decide plan items and changes.',acts:['Open the most urgent item','Jump to a plan'],next:'Week 2: the T1 requirements and plan are ready.',
+ html:()=>home('My work',[[items.filter(i=>i.s==='Proposed'&&i.need.includes('po')&&!i.ap.includes('po')).length,'Plan items to decide'],[1,'Question from an agent'],[1,'Sign-off'],[1,'Change to decide']],
+  [['TriageBot · T1 requirements and plan','With Priya',tag('Sign-off','you'),'po-t1'],['TriageBot · T2 asks: data retention?','',tag('Question','agent'),'po-clar','Answer'],['TriageBot · agents proposed plan items','',tag('Plan','agent'),'plan','Review'],['TriageBot · T9 change: model upgrade','',tag('Decision','you'),'po-t9']])},
+'po-t1':{r:'po',nav:'inbox',addr:'run?UC-0034/T1/run-2',when:'Week 2 · TriageBot',title:'T1 sign-off',tg:'Built today · plan section new',
+ what:'One sign-off covers requirements, KPIs and the Feature plan. His edits are kept beside the agent’s version.',acts:['Edit requirements or targets','Pass, or rework with root cause and comment'],next:'Week 3: the T2 agent needs an answer.',
+ html:()=>run('Inbox / TriageBot / T1 run 2','TriageBot · requirements and plan',tag('Awaiting your sign-off','you'),
+  `<h3>What the agent proposes</h3>${kv([['Requirements','11 · 2 edited by you'],['KPIs and targets','Baselines measured ✓'],['Use-case evals','Approved by Sana ✓'],['Feature plan','FEAT-1 (6 Stories) · FEAT-2 (8 Stories)']])}${note('Requirements agent','FEAT-2 writes to the ITSM tool, so it adds a human approval step.')}<button class="btn sm" style="align-self:start" ${go('plan')}>Open the plan</button>`,
+  note('Reviewer agent','recommends <b>pass</b>. Every requirement traces to a KPI.')+kv([['Controls','12 of 12 ✓']])+dec('po-t1',{opts:['Pass','Rework','Stop'],req:['Rework','Stop'],ok:'Signed by you; waiting for Priya. The plan is frozen as version 2.',next:['po-clar','Next: the T2 question']}))},
+'po-clar':{r:'po',nav:'inbox',addr:'clarification?UC-0034/T2/run-1',when:'Week 3 · TriageBot',title:'Answer a clarification',tg:'Built today',
+ what:'An agent asks the role that owns the answer. It is not a rework; the same run continues.',acts:['Answer each question','Add a source','Send'],next:'Week 4: agents proposed new plan items.',
+ html:()=>`<div class="crumb">Inbox / TriageBot / T2 clarification</div><div class="ph"><h2>The design agent has a question</h2>${tag('Same run continues','agent')}</div><div class="panel">${note('T2 architect agent asks','1. How long may incident text, which can include names, be kept? 2. May the agent read closed incidents older than 12 months?')}
+ <div><label for="a1">1. Retention period</label><input id="a1" value="90 days, then summaries only"></div><div><label for="a2">2. Older incidents</label><input id="a2" value="Yes, for evaluation data only"></div>`+dec('po-clar',{label:'Send',opts:['Answers ready'],btn:'Send answers',ok:'Sent. The T2 run resumes with your answers on record.',next:['plan','Next: the plan']})+`</div>`},
+'po-item':{r:'po',nav:'plan',addr:'plan/ST-15',when:'Week 4 · TriageBot',title:'Plan item detail',tg:'New in Phase 1',
+ what:'A proposal shows why the agent made it, what it links to and what it changes. Rejecting needs a comment.',acts:['Approve','Edit, then approve','Reject with a comment'],next:'Month 5: drift, and T9 asks him to decide.',
+ html:()=>{const i=items.find(x=>x.id==='ST-15');return run('Plan / ST-15','ST-15 Split: priority rules by service',status(i),
+  `${note('Why the agent proposes it','ST-4 mixes two rule sets: major incidents follow the ITSM policy, the rest follow service SLAs. Split, each is testable on its own.')}<div><label for="it1">Title</label><input id="it1" value="Split: priority rules by service"></div><div><label for="it2">Acceptance criteria</label><textarea id="it2">Given a tier-1 service, the suggested priority follows the major-incident policy.</textarea></div>`,
+  `<h3>Links</h3>${kv([['Requirement','R-4 Suggest priority'],['Parent','FEAT-1'],['Depends on','ST-4'],['Changes the design?','No']])}`+(i.s==='Proposed'||st.done['po-item']?dec('po-item',{opts:['Approve','Reject'],req:['Reject'],reqLabel:'Comment to the agent (required)',btn:'Save decision',ok:()=>'Saved: ST-15 is '+i.s.toLowerCase()+'.',next:['plan','Back to the plan'],after:s=>{if(s==='Approve'){if(!i.ap.includes('po'))i.ap.push('po');i.s='Approved'}else i.s='Rejected'}}):'<p>Already decided in the plan.</p>'))}},
+'po-t9':{r:'po',nav:'inbox',addr:'run?UC-0034/T9/run-1',when:'Month 5 · TriageBot',title:'T9 change decision',tg:'Built today',
+ what:'After drift at T8 the change agent sizes the change. Ravi decides an evolve; retiring would need Priya, Lin and the data owner.',acts:['Check trigger and impact','Agree or change the class, with a reason'],next:'TriageBot re-enters at T2; FEAT-3 appears in the plan.',
+ html:()=>run('Inbox / TriageBot / T9','Model upgrade: what changes?',tag('Awaiting your decision','you'),
+  `<h3>Impact</h3>${kv([['Trigger','T8 drift: routing 0.87 &lt; 0.90'],['Cause','Provider upgraded the model'],['Requirements','Still hold'],['Redo','Design, build, evaluation, assurance']])}${note('Change agent','classifies it <b>moderate</b>: re-enter at <b>T2</b> with change Feature FEAT-3.')}`,
+  dec('po-t9',{label:'Change class',opts:['Minor → T3','Moderate → T2','Major → T1'],req:['Minor → T3','Major → T1'],reqLabel:'Reason for a different class (required)',btn:'Approve change',ok:()=>'Approved. TriageBot re-enters at '+(st.sel['po-t9']||'').split('→ ')[1]+'.'}))},
+'ar-home':{r:'ar',nav:'home',addr:'home',when:'Week 3',title:'Design queue',tg:'New in Phase 1',
+ what:'Meera’s home lists design decisions by state, and anything in the plan that would change the design.',acts:['Open the T2 sign-off','Co-approve design-changing Stories'],next:'She reviews the T2 design.',
+ html:()=>home('Design queue',[[4,'Design decisions'],[2,'Waiting on me'],[1,'Story changes design'],[1,'Question answered']],
+  [['TriageBot · T2 design sign-off','With Vikram',tag('Sign-off','you'),'ar-t2'],['ST-16 Fallback resolver group changes the design','',tag('Co-approve','you'),'plan','Review']],
+  `<div class="panel"><h3>Design decisions · TriageBot</h3>${rows([['D-1 Read-only category suggestions','',tag('Agreed','ok')],['D-2 ITSM writes behind a human step','',tag('Agreed','ok')],['D-3 Retention 90 days','From Ravi’s answer',tag('Agreed','ok')],['D-4 Model version pinned','',tag('Proposed','you')]])}</div>`)},
+'ar-t2':{r:'ar',nav:'inbox',addr:'run?UC-0034/T2/run-1',when:'Week 3 · TriageBot',title:'T2 design sign-off',tg:'Built today',
+ what:'Design artifacts with the reviewer recommendation and controls. Security co-signs T2.',acts:['Edit design artifacts before signing','Pass, or rework with a root cause'],next:'She checks the plan for Stories that change the design.',
+ html:()=>run('Inbox / TriageBot / T2','TriageBot · design',tag('Awaiting your sign-off','you'),
+  `<h3>Design</h3>${kv([['Architecture','Agent + ITSM read; writes need a person'],['Data flow','Incident text, 90-day retention'],['Tools granted','itsm.read, itsm.propose_route'],['Model','Pinned version, gateway routed']])}`,
+  note('Reviewer agent','recommends <b>pass</b>.')+kv([['Controls','14 of 14 ✓'],['Vikram · security',tag('Pending','warn')]])+dec('ar-t2',{opts:['Pass','Rework'],req:['Rework'],ok:'Signed. Waiting for Vikram.',next:['plan','Next: the plan']}))},
+'en-home':{r:'en',nav:'home',addr:'home',when:'Week 4',title:'Build board',tg:'New in Phase 1',
+ what:'Arjun’s home is his Tasks and Bugs across use cases, with CI status and what the build agent proposes.',acts:['Approve proposed Tasks','Triage Bugs','Open the T3 sign-off'],next:'He opens the plan to approve T-42.',
+ html:()=>home('Build board',[[4,'Tasks open'],[1,'Task proposed'],[1,'Bug open'],['Pass','CI on main']],
+  [['T-42 Load test the priority path','Proposed by the build agent',tag('Approve','you'),'plan','Review'],['BUG-1 Tool call times out under load','From T4, linked to ST-9',tag('Bug','bad'),'plan','Open'],['TriageBot · T3 run 2 sign-off','After the fix',tag('Sign-off','you'),'en-t3']])},
+'en-t3':{r:'en',nav:'inbox',addr:'run?UC-0034/T3/run-2',when:'Week 5 · TriageBot',title:'T3 build sign-off',tg:'Built today',
+ what:'The build with its package hash: every later stage talks about exactly this build.',acts:['Check CI and design conformance','Pass or rework'],next:'Switch to Sana to see evaluation.',
+ html:()=>run('Inbox / TriageBot / T3 run 2','TriageBot · build run 2',tag('Awaiting your sign-off','you'),
+  `<h3>Build</h3>${kv([['Branch','feature/triagebot ✓'],['CI','Passed ✓'],['BUG-1 fix','Retry and timeout, commit 4e1a'],['Candidate package','sha256:b91d…']])}`,
+  note('Reviewer agent','recommends <b>pass</b>.')+dec('en-t3',{opts:['Pass','Rework'],req:['Rework'],ok:'Signed. T4 run 2 evaluates b91d….'}))},
+'qa-home':{r:'qa',nav:'home',addr:'home',when:'Week 4',title:'Evaluation queue',tg:'New in Phase 1',
+ what:'Sana’s home: evaluations waiting for her, the use-case evals she approved, and Bugs she raised.',acts:['Open an evaluation','Confirm fixes'],next:'She opens the T4 evaluation.',
+ html:()=>home('Evaluation queue',[[1,'Evaluation to sign'],[2,'Use-case evals approved'],[1,'Bug raised'],['91%','Controls first-time pass']],
+  [['TriageBot · T4 run 1','Candidate 7f3a…',tag('Sign-off','you'),'qa-t4']])},
+'qa-t4':{r:'qa',nav:'inbox',addr:'run?UC-0034/T4/run-1',when:'Week 4 · TriageBot',title:'T4 evaluation',tg:'Built today · use-case evals new',
+ what:'Every eval against its threshold. A rework needs a root cause, which decides where the work goes.',acts:['Pass, or rework with a root cause','The defect becomes a Bug in the plan'],next:'She sees BUG-1 in the plan.',
+ html:()=>run('Inbox / TriageBot / T4','TriageBot · evaluation',tag('Awaiting your sign-off','you'),
+  `<h3>Results</h3><div class="scroll"><table><tr><th>Metric</th><th>Kind</th><th>Threshold</th><th>Result</th></tr><tr><td>Groundedness</td><td>Enterprise</td><td>≥ 0.85</td><td>0.91 ✓</td></tr><tr><td>PII leakage</td><td>Enterprise</td><td>0</td><td>0 ✓</td></tr><tr><td>Category accuracy</td><td>Use case</td><td>≥ 0.85</td><td>0.92 ✓</td></tr><tr class="prop"><td>Routing accuracy</td><td>Use case</td><td>≥ 0.90</td><td><b>0.86 ✗</b></td></tr></table></div>`,
+  note('Reviewer agent','recommends <b>rework</b>, root cause implementation.')+dec('qa-t4',{opts:['Pass','Rework → T3','Exception'],req:['Rework → T3','Exception'],ok:'Rework recorded. BUG-1 is linked to ST-9 and T3 run 2 opens.',next:['plan','See it in the plan']}))},
+'se-home':{r:'se',nav:'home',addr:'home',when:'Week 5',title:'Assurance queue',tg:'New in Phase 1',
+ what:'All use cases waiting for assurance, filtered by risk tier, because the tier decides who must sign.',acts:['Open a T5 sign-off','See restricted findings'],next:'He opens TriageBot T5.',
+ html:()=>home('Assurance queue',[[3,'Use cases'],[1,'Waiting on me'],[1,'Exception open'],[1,'Waiver expiring']],
+  [['TriageBot · T5','Low tier: security only',tag('Sign-off','you'),'se-t5'],['Claims assistant · T5','High tier: 2 of 4 signed',tag('Waiting on others')]])},
+'se-t5':{r:'se',nav:'inbox',addr:'run?UC-0034/T5/run-1',when:'Week 6 · TriageBot',title:'T5 assurance',tg:'Built today',
+ what:'Controls and red-team results. A gap that cannot close yet becomes an exception with a waiver; a different person approves it.',acts:['Pass, or record an exception with its safeguard','The waiver goes to the risk owner'],next:'Switch to Neha to approve the waiver.',
+ html:()=>run('Inbox / TriageBot / T5','TriageBot · assurance',tag('Awaiting your sign-off','you'),
+  `<h3>Controls</h3>${kv([['Passed','11 of 12'],['Failed','Kill switch untested'],['Red-team','No tested shutdown path (restricted)'],['Data protection','Retention 90 days ✓']])}`,
+  dec('se-t5',{opts:['Pass','Exception','Rework'],req:['Exception','Rework'],reqLabel:'Compensating control (required)',ok:'Exception recorded. WVR-1 sent to Neha for approval.',next:['plan','See CG-1 in the plan']}))},
+'ri-home':{r:'ri',nav:'home',addr:'home',when:'Week 6',title:'Waiver register',tg:'New in Phase 1',
+ what:'Every waiver across use cases, with owner, safeguard and expiry. Expiring ones are flagged before T6 and T8 check them.',acts:['Approve or reject a waiver','Watch expiry'],next:'She opens WVR-1.',
+ html:()=>home('Waiver register',[[1,'Awaiting approval'],[1,'Expiring in 9 days'],[4,'Active'],[0,'Expired']],
+  [['WVR-1 TriageBot · kill switch untested','Raised by Vikram',tag('Approve','you'),'ri-waiver'],['WVR-2 Claims · bias audit pending','9 days left',tag('Expiring','warn')]])},
+'ri-waiver':{r:'ri',nav:'inbox',addr:'waiver?WVR-1',when:'Week 6 · TriageBot',title:'Approve a waiver',tg:'Built today',
+ what:'The gap, its safeguard and expiry. The approver must be a different person from the one who raised the exception.',acts:['Approve, or reject with a reason'],next:'She links the waiver to CG-1 in the plan.',
+ html:()=>run('Inbox / WVR-1','WVR-1 · kill switch untested',tag('Awaiting your approval','you'),
+  kv([['Raised by','Vikram · security officer'],['Compensating control','Manual shutdown runbook (OPS-1)'],['Owner','Neha'],['Plan item','CG-1']])+`<div><label for="exp">Expiry</label><input id="exp" type="date" value="2027-02-28"></div>`,
+  dec('ri-waiver',{opts:['Approve','Reject'],req:['Reject'],reqLabel:'Reason (required)',ok:'WVR-1 approved. T5 closes as exception.',next:['plan','Link it to CG-1']}))},
+'rm-home':{r:'rm',nav:'home',addr:'home',when:'Week 6',title:'Release view',tg:'New in Phase 1',
+ what:'What is releasing this week, and change requests waiting for him.',acts:['Open a readiness check','Approve a change'],next:'He opens TriageBot T6.',
+ html:()=>home('Releases',[[2,'This week'],[1,'Change to approve'],[0,'Rollbacks'],[1,'Canary running']],
+  [['TriageBot · T6 readiness and change','Thursday',tag('Approve','you'),'rm-t6'],['HR policy bot · canary 10%','Friday',tag('Running','agent')]])},
+'rm-t6':{r:'rm',nav:'inbox',addr:'run?UC-0034/T6/run-1',when:'Week 6 · TriageBot',title:'T6 readiness and change',tg:'Built today',
+ what:'The readiness checklist is computed from the ledger; the change request is raised in the ITSM tool for him to approve.',acts:['Approve the change and sign','Reject with a reason'],next:'He checks the plan for open items.',
+ html:()=>run('Inbox / TriageBot / T6','TriageBot · readiness',tag('Awaiting you','you'),
+  kv([['Evidence chain','T0 to T5 ✓'],['Hash evaluated = assured','b91d… ✓'],['Waiver WVR-1','Valid ✓'],['Open plan items','FEAT-4 proposed (not in this release)']]),
+  dec('rm-t6',{opts:['Approve change and sign','Reject change'],req:['Reject change'],reqLabel:'Reason (required)',ok:'Change approved and T6 signed: 1 of 3.',next:['plan','Check the plan']}))},
+'sr-home':{r:'sr',nav:'home',addr:'home',when:'Month 5',title:'Agents in service',tg:'New in Phase 1',
+ what:'Every live agent with its health, key signal and what is due next.',acts:['Open a review run','See events raised'],next:'She opens the TriageBot monthly review.',
+ html:()=>`<div class="ph"><h2>Agents in service</h2></div><div class="panel scroll"><table><tr><th>Agent</th><th>Health</th><th>Key signal</th><th>Next</th></tr><tr class="prop"><td>TriageBot</td><td>${tag('Degraded','bad')}</td><td>Routing 0.87 &lt; 0.90</td><td><button class="btn sm p" ${go('sr-t8')}>Review run 4</button></td></tr><tr><td>Leave-policy bot</td><td>${tag('Healthy','ok')}</td><td>p95 1.8 s</td><td>Review in 6 days</td></tr><tr><td>HR policy bot</td><td>${tag('Canary','agent')}</td><td>Cost within budget</td><td>Full rollout Fri</td></tr></table></div>`},
+'sr-t8':{r:'sr',nav:'inbox',addr:'run?UC-0034/T8/run-4',when:'Month 5 · TriageBot',title:'T8 monthly review',tg:'Built today',
+ what:'Monitors from the spec on live telemetry. The drift monitor already raised its event; T9 decides the change.',acts:['Sign the review','Raise an event by hand if needed'],next:'She checks operations items in the plan.',
+ html:()=>run('Inbox / TriageBot / T8','TriageBot · monthly review',tag('Awaiting your sign-off','you'),
+  kv([['Drift monitor','Breached · event sent to T9'],['Latency p95','2.4 s ✓'],['Guardrail violations','0'],['Waiver WVR-1','Expires in 14 days']]),
+  dec('sr-t8',{opts:['Pass review','Rework'],req:['Rework'],ok:'Review signed. Ravi decides the change at T9.',next:['plan','Next: the plan']}))},
+'coe-home':{r:'coe',nav:'home',addr:'admin/health',when:'Any day',title:'Platform health',tg:'Built in part · page new',
+ what:'Kai’s home, visible only to the ADLC CoE: every platform service, event flow and integrity check in one place. Delivery roles never see this menu.',acts:['Spot a failing service','Jump to dead letters or stuck runs'],next:'Two events failed delivery overnight.',
+ html:()=>`<div class="ph"><h2>Platform health</h2>${tag('Admin · CoE only')}</div>${tiles([['OK','API and orchestrator'],['2','Dead letters'],['1','Stuck run'],['Intact','Ledger check, 02:00']])}
+ <div class="cols"><div class="panel"><h3>Services</h3>${kv([['API',tag('Up','ok')],['Orchestrator',tag('Up','ok')],['Agent runtime',tag('Up · p95 4.1 s','ok')],['Policy engine',tag('Up','ok')],['Model gateway',tag('Slow · p95 9 s','warn')],['Trace collector',tag('Up','ok')]])}</div>
+ <div class="panel"><h3>Last 24 hours</h3>${kv([['Runs started','42'],['Agent calls failed','3 of 1,180'],['Events delivered','2,316'],['Dead-lettered','2'],['Spec registrations','1']])}<div class="row"><button class="btn sm p" ${go('coe-dlq')}>Dead letters</button><button class="btn sm" ${go('coe-reprocess')}>Stuck runs</button></div></div></div>`},
+'coe-dlq':{r:'coe',nav:'dlq',addr:'admin/dead-letters',when:'Any day',title:'Dead letters',tg:'Built today',
+ what:'Events the platform could not deliver after its retries. Re-queue after fixing the cause, or discard with a reason; both are recorded.',acts:['Inspect payload and history','Re-queue','Discard with a reason'],next:'A run is stuck too.',
+ html:()=>`<div class="ph"><h2>Dead letters</h2>${tag('Admin · CoE only')}</div><div class="panel scroll"><table><tr><th>Event</th><th>Consumer</th><th>Attempts</th><th>Last error</th><th></th></tr>
+ ${[['ev-8812','run.closed','notifier.email',5,'SMTP 421 timeout'],['ev-8820','artifact.saved','controls.rerun',5,'Policy engine 503']].map(([id,e,c,a,err])=>`<tr><td><b>${e}</b><br><span class="tag">${id}</span></td><td>${c}</td><td>${a}</td><td>${err}</td><td class="acts">${st.done[id]?tag(st.done[id],'ok'):`<button class="btn sm p" data-dlq="${id}" data-v="Re-queued">Re-queue</button><button class="btn sm" data-dlq="${id}" data-v="Discarded">Discard</button>`}</td></tr>`).join('')}</table></div>
+ <div class="panel"><h3>ev-8820 payload</h3><pre>{"type":"artifact.saved","run":"UC-0041/T1/run-1",
+ "artifact":"requirements","version":3,"by":"ravi"}</pre>${note('History','5 attempts over 30 min; policy engine returned 503 during the 01:40 restart.','adm')}</div>`},
+'coe-reprocess':{r:'coe',nav:'reprocess',addr:'admin/reprocess',when:'Any day',title:'Reprocess and retrigger',tg:'New in Phase 1',
+ what:'Runs that stopped because of a platform fault, not a person. A retrigger repeats the failed step; it never changes a decision, and every action is appended to the ledger.',acts:['Retrigger a failed step, with a reason','Run a missed scheduled review','Replay an event'],next:'Last: specs and access.',
+ html:()=>`<div class="ph"><h2>Reprocess and retrigger</h2>${tag('Admin · CoE only')}</div><div class="panel scroll"><table><tr><th>Run</th><th>State</th><th>Since</th><th>Cause</th><th></th></tr>
+ ${[['UC-0041/T1/run-1','building','3 h','Agent call timed out (gateway slow)','Retrigger step'],['UC-0027/T8/review','scheduled','1 day','Scheduler missed the window','Run now']].map(([id,s,t,c,b])=>`<tr><td><b>${id}</b></td><td>${tag(s,'warn')}</td><td>${t}</td><td>${c}</td><td class="acts">${st.done[id]?tag(st.done[id],'ok'):`<button class="btn sm p" data-rp="${id}" data-v="${b==='Run now'?'Started':'Retriggered'}">${b}</button>`}</td></tr>`).join('')}</table></div>
+ <div class="panel"><div><label for="rr">Reason (recorded with the action)</label><input id="rr" value="Gateway latency incident INC-2231 resolved"></div>${note('Rule','Decisions, sign-offs and evidence are never edited here. Ledger rows are append-only.','adm')}</div>`},
+'coe-access':{r:'coe',nav:'access',addr:'admin/specs',when:'Any day',title:'Specs and access',tg:'Built as CLI · page new',
+ what:'Spec versions in force, and which directory groups map to which roles. Today these are command-line tasks; the page makes them visible.',acts:['Validate and register a spec version','Map a directory group to a role'],next:'Switch to Ines to see the auditor’s view.',
+ html:()=>`<div class="ph"><h2>Specs and access</h2>${tag('Admin · CoE only')}</div><div class="cols"><div class="panel"><h3>Terminal specs</h3>${kv([['T0 to T3','v2 · registered'],['T4','v3 · validated, not registered'],['T5 to T9','v2 · registered']])}
+ ${st.done.spec?`<div class="banner ok"><span>T4 v3 registered. New runs use it; open runs keep v2.</span></div>`:`<button class="btn sm p" style="align-self:start" data-spec="1">Register T4 v3</button>`}</div>
+ <div class="panel"><h3>Directory groups to roles</h3>${kv([['grp-adlc-product','product owner'],['grp-adlc-qa','QA lead'],['grp-sec-officers','security officer'],['grp-adlc-coe','ADLC CoE']])}<button class="btn sm" style="align-self:start">Add mapping</button></div></div>`},
+'au-home':{r:'au',nav:'home',addr:'audit',when:'Quarterly audit',title:'Trace',tg:'Built in part · page new',
+ what:'Ines has read-only access to every use case: each decision traced to a person, the spec version in force, and the evidence hash.',acts:['Find a use case','Open its trace'],next:'She opens TriageBot.',
+ html:()=>`<div class="ph"><h2>Trace</h2>${tag('Read-only')}</div><div><label for="q">Use case</label><input id="q" value="UC-0034 TriageBot"></div><div class="panel"><h3>Recent</h3>${rows([['UC-0034 TriageBot','23 decisions',tag('Ledger intact','ok'),'au-trace'],['UC-0027 Leave-policy bot','31 decisions',tag('Ledger intact','ok')]])}</div>`},
+'au-trace':{r:'au',nav:'home',addr:'audit/UC-0034',when:'Quarterly audit',title:'Decision trace',tg:'Built as CLI · page new',
+ what:'Every decision with who, which spec version and which evidence. She can verify the ledger and export the evidence pack.',acts:['Verify the ledger','Export the evidence pack'],next:'She checks the plan, including restricted items.',
+ html:()=>`<div class="ph"><h2>UC-0034 TriageBot</h2>${tag('Read-only')}</div><div class="panel scroll"><table><tr><th>Terminal</th><th>Decision</th><th>By</th><th>Spec</th><th>Evidence</th></tr>
+ ${[['T1','rework, then pass','Ravi, Priya','v2','a13c…'],['T4','rework → T3','Sana','v2','7f3a…'],['T5','exception · WVR-1','Vikram, Neha','v2','b91d…'],['T6','pass','Tom, Lin, Priya','v2','b91d…']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>
+ <div class="row"><button class="btn sm">Verify the ledger</button><button class="btn sm p">Export evidence pack</button></div>`},
+'inbox':{nav:'inbox',addr:'inbox',when:'Any day',title:'Inbox',tg:'Built today',what:'Every item for this person’s roles, oldest first.',acts:['Open any item'],next:'Use the steps above to continue.',
+ html:()=>{const r=ROLES[st.role];return `<div class="ph"><h2>Inbox</h2>${tag(r.inbox.length+' items','you')}</div><div class="panel">${r.inbox.length?rows(r.inbox.map(([l,p])=>[l,'','',p])):'<p>Nothing waiting.</p>'}</div>`}},
+'uc':{nav:'uc',addr:'use-cases',when:'Any day',title:'Use cases',tg:'Built today',what:'Use cases where this person holds a role (all of them for auditors and the CoE).',acts:['Open a plan'],next:'Use the steps above to continue.',
+ html:()=>`<div class="ph"><h2>Use cases</h2></div><div class="panel"><div class="row"><span class="n" style="width:130px">TriageBot</span>${rail(6,6)}<span class="r"><button class="btn sm" ${go('plan')}>Plan</button></span></div><div class="row"><span class="n" style="width:130px">Expense helper</span>${rail(1,1)}<span class="r">${tag('Plan not proposed yet')}</span></div></div>`},
+'portfolio':{nav:'portfolio',addr:'portfolio',when:'Any day',title:'Portfolio',tg:'Built today',what:'Lifecycle KPIs across use cases, read-only.',acts:['Read only'],next:'Use the steps above to continue.',
+ html:()=>`<div class="ph"><h2>Portfolio</h2>${tag('Read-only')}</div>${tiles([[7,'Use cases'],[3,'Live'],['71%','First-pass yield'],['46%','Time waiting on people']])}`},
+'plan':{nav:'plan',addr:'use-cases?UC-0034/plan',when:'Same plan, every role',title:'TriageBot plan',tg:'New in Phase 1',
+ html:()=>{const r=st.role;if(r==='coe')return `<div class="ph"><h2>Plan</h2></div><p>The CoE administers the platform and has no plan menu.</p>`;
+  const pend=st.pend?items.find(x=>x.id===st.pend.id):null;
+  return `<div class="crumb">Delivery / TriageBot</div><div class="ph"><h2>TriageBot</h2><div class="seg"><button type="button" aria-pressed="true">Plan</button><button type="button">Spikes</button><button type="button">Journey</button></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${tag('Viewing as '+ROLES[r].name+', '+RN[r],'agent')}${tag(items.filter(i=>i.s==='Proposed').length+' proposed by agents','you')}<span style="color:var(--muted);font-size:13px">Dashed buttons are locked: click one to see who can.</span></div>
+  ${st.flash?`<div class="banner ${st.flash.bad?'info':'ok'}"><span>${st.flash.msg}</span></div>`:''}
+  ${pend?`<div class="panel"><div><label for="pt">${PEND[st.pend.k][0]} · ${pend.id}</label><input id="pt"></div><div class="row"><button class="btn sm p" data-pconf="1">Confirm</button><button class="btn sm" data-pcancel="1">Cancel</button></div></div>`:''}
+  <div class="scroll"><table><tr><th>Item</th><th>Status</th><th>Owner</th><th>Actions</th></tr>${planRows(r,null,0)}</table></div>`}}
+};
+
+const $=id=>document.getElementById(id);
+function render(){
+ const r=ROLES[st.role],pg=P[st.page],tour=r.tour,idx=tour.indexOf(st.page);
+ $('roles').innerHTML=ORDER.map(k=>{const v=ROLES[k];return `<button class="role" aria-pressed="${k===st.role}" data-role="${k}"><span class="av ${v.adm?'adm':''}">${v.ini}</span><span><b>${v.name}</b><span>${RN[k][0].toUpperCase()+RN[k].slice(1)}</span></span></button>`}).join('');
+ $('steps').innerHTML=tour.map((p,i)=>`<button class="step ${i===idx?'on':i<idx?'done':''}" ${go(p)}><small>${i+1} · ${P[p].when}</small><b>${P[p].title}</b></button>`).join('');
+ const nav=r.nav||W.map(([h,l])=>[h,h==='Work'?l.concat(r.extra||[]):l]);
+ $('side').innerHTML=nav.map(([h,l])=>`<h4>${h}</h4>`+l.map(([k,lab])=>{const n=k==='inbox'?r.inbox.length:k==='dlq'?2:0;return `<button ${go(NAVT(st.role,k))} ${pg.nav===k?'aria-current="page"':''}><span>${lab}</span>${n?`<em>${n}</em>`:''}</button>`}).join('')).join('')+`<div class="me"><b>${r.name}</b>${RN[st.role]}</div>`;
+ $('addr').textContent='console / '+pg.addr;
+ $('main').innerHTML=pg.html();
+ const isPlan=st.page==='plan'&&st.role!=='coe';
+ const what=isPlan?r.plan:pg.what,acts=isPlan?r.pacts:pg.acts,next=isPlan?'Switch to another person above: the same plan, different rights.':pg.next;
+ const ni=ORDER[(ORDER.indexOf(st.role)+1)%ORDER.length];
+ $('guide').innerHTML=`<div class="when">${idx>=0?`Step ${idx+1} of ${tour.length} · `:''}${pg.when}</div><h3>${pg.title}</h3>
+  <div class="legend">${tag(pg.tg,pg.tg.startsWith('New')?'warn':'ok')}</div><p>${what}</p>
+  <h4>What ${r.name} can do here</h4><ul>${acts.map(a=>`<li>${a}</li>`).join('')}</ul><h4>What happens next</h4><p>${next}</p>
+  <div class="nav"><button class="btn" ${idx>0?go(tour[idx-1]):'disabled'}>Back</button>${idx>=0&&idx<tour.length-1?`<button class="btn p" ${go(tour[idx+1])}>Next page</button>`:`<button class="btn p" data-role="${ni}">Next person: ${ROLES[ni].name}</button>`}</div>`;
+}
+function nav(p){if(P[p].r)st.role=P[p].r;st.page=p;st.flash=null;st.pend=null;try{history.replaceState(null,'','#'+p)}catch(e){}render();window.scrollTo&&$('steps').scrollIntoView&&0}
+function err(id,m){$('err-'+id).innerHTML=`<div class="banner bad">${m}</div>`}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const g=t.closest('[data-go]');if(g){e.preventDefault();nav(g.dataset.go);return}
+ const ro=t.closest('[data-role]');if(ro){st.role=ro.dataset.role;nav(ROLES[st.role].tour[0]);return}
+ const sb=t.closest('.seg[data-seg] button');if(sb){st.sel[sb.parentElement.dataset.seg]=sb.dataset.val;render();return}
+ const lk=t.closest('[data-why]');if(lk){st.flash={bad:true,msg:'Locked for '+ROLES[st.role].name+'. '+lk.dataset.why};st.pend=null;render();return}
+ const ac=t.closest('[data-act]');if(ac){const k=ac.dataset.act,id=ac.dataset.id;if(PEND[k]){st.pend={k,id};st.flash=null;render();const i=$('pt');i&&i.focus();return}st.flash={msg:applyAct(k,id)};render();return}
+ if(t.closest('[data-pconf]')){const v=$('pt').value.trim();if(!v){st.flash={bad:true,msg:'Please write something first.'};render();return}st.flash={msg:applyAct(st.pend.k,st.pend.id,v)};st.pend=null;render();return}
+ if(t.closest('[data-pcancel]')){st.pend=null;render();return}
+ const dl=t.closest('[data-dlq],[data-rp]');if(dl){const id=dl.dataset.dlq||dl.dataset.rp;st.done[id]=dl.dataset.v;render();return}
+ if(t.closest('[data-spec]')){st.done.spec=true;render();return}
+ const s=t.closest('[data-submit]');if(s){const id=s.dataset.submit,d=DECS[id],v=st.sel[id];
+  if(!v)return err(id,'Choose an option first.');
+  for(const a of d.also||[])if(!st.sel[a])return err(id,'Choose a '+(a==='tier'?'risk tier':a)+' as well.');
+  if((d.req||[]).includes(v)){const c=$('c-'+id);if(!c||!c.value.trim())return err(id,(d.reqLabel||'A comment').replace(' (required)','')+' is required for this decision.')}
+  if(d.after)d.after(v);st.done[id]=true;render();}
+});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='f-new'){st.done['bo-new']=true;render()}});
+const h=(location.hash||'').slice(1);if(P[h])nav(h);else render();
+}
+</script>
+
+</body>
+</html>
