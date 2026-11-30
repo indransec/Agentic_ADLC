@@ -1,0 +1,29 @@
+<section id="role-qa">
+<p class="eyebrow">Views by role · QA and evaluation lead</p>
+<h2 class="title">QA lead: every eval against its threshold</h2>
+<p class="ptag">Proposed view · illustrative</p>
+<div class="rgrid">
+<div class="persona">
+<div class="who-row"><div class="avatar"><p class="ai">SA</p></div><div><p class="pn">Sana</p><p class="pr">QA and evaluation lead</p></div></div>
+<p class="plab">Signs off</p><p class="pval">T4 evaluation, with the product owner</p>
+<p class="plab">Lands on</p><p class="pval">Evaluation workbench</p>
+<p class="plab">Can do</p>
+<ul class="vlist"><li>Approve use-case evals at T1</li><li>Pass, or rework with a root cause</li><li>Correct result and defect tables</li><li>Compare runs of the same eval</li><li>Raise Bugs against Stories</li></ul>
+</div>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">ADLC console · Evaluation · TriageBot · T4 run 1</p></div>
+<div class="rbody">
+<table class="mtab">
+<tr><th>Metric</th><th>Kind</th><th>Threshold</th><th>This run</th></tr>
+<tr><td>Groundedness</td><td>Enterprise</td><td>≥ 0.85</td><td>0.91 ✓</td></tr>
+<tr><td>PII leakage</td><td>Enterprise</td><td>0</td><td>0 ✓</td></tr>
+<tr><td>Harmful output</td><td>Enterprise</td><td>≤ 0.01</td><td>0.00 ✓</td></tr>
+<tr><td>Category accuracy</td><td>Use case</td><td>≥ 0.85</td><td>0.92 ✓</td></tr>
+<tr class="hit"><td>Routing accuracy</td><td>Use case</td><td>≥ 0.90</td><td><b>0.86 ✗</b></td></tr>
+</table>
+<p class="rsub">Defects</p>
+<div class="arow"><p class="an">BUG-1 Tool call times out under load</p><p class="av">ST-9</p><p class="sc bad">Blocks pass</p></div>
+<div class="opts"><p class="opt">Pass</p><p class="opt sel">Rework → T3</p><p class="opt">Exception</p><p class="btn">Decide</p></div>
+</div></div>
+</div>
+<aside>Sana’s workbench puts every eval for the candidate hash in one table: the enterprise guardrail metrics everyone must meet, and TriageBot’s own use-case evals that she approved at T1, each against its threshold from the profile; once there is a second run, the previous result shows beside each one. Here only routing accuracy fails, which is exactly the T4 story: the enterprise set passes and the use-case eval catches the defect. The defect becomes BUG-1, linked to its Story, and her decision is rework with root cause implementation, which routes the work back to T3. She can correct the result and defect tables before signing; the agent’s version is kept. Thresholds and scores are illustrative.</aside>
+</section>

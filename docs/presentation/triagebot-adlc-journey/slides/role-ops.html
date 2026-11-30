@@ -1,0 +1,29 @@
+<section id="role-ops">
+<p class="eyebrow">Views by role · Service owner and SRE</p>
+<h2 class="title">Service owner and SRE: the agents in service</h2>
+<p class="ptag">Proposed view · illustrative</p>
+<div class="rgrid">
+<div class="persona">
+<div class="who-row"><div class="avatar"><p class="ai">LI</p></div><div><p class="pn">Lin</p><p class="pr">SRE and service owner</p></div></div>
+<p class="plab">Signs off</p><p class="pval">T7 hand-over, T8 reviews, T9 retire</p>
+<p class="plab">Lands on</p><p class="pval">Agents in service</p>
+<p class="plab">Can do</p>
+<ul class="vlist"><li>Approve the step to full rollout</li><li>Accept the hand-over</li><li>Sign monthly review runs</li><li>Raise an operational event</li></ul>
+</div>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">ADLC console · Agents in service</p></div>
+<div class="rbody">
+<table class="mtab">
+<tr><th>Agent</th><th>Health</th><th>Key signal</th><th>Next</th></tr>
+<tr class="hit"><td>TriageBot</td><td>Degraded</td><td>Routing 0.87 &lt; 0.90</td><td>Event → T9</td></tr>
+<tr><td>Leave-policy bot</td><td>Healthy</td><td>p95 1.8s</td><td>Review in 6 days</td></tr>
+<tr><td>HR policy bot</td><td>Healthy</td><td>Cost within budget</td><td>Canary</td></tr>
+</table>
+<p class="rsub">TriageBot</p>
+<div class="srow"><p class="k">Drift monitor</p><p class="v">Breached · event raised</p></div>
+<div class="srow"><p class="k">Guardrail violations</p><p class="v">0</p></div>
+<div class="srow"><p class="k">Waiver WVR-1</p><p class="v">Expires in 14 days</p></div>
+<div class="arow"><p class="an">Monthly review, run 4</p><p class="sc hu">Awaiting me</p><p class="btn">Open</p></div>
+</div></div>
+</div>
+<aside>Lin owns the agents once they are live. The view lists every agent in service with its health, the signal that matters most right now and the next thing due: a review, a canary step, or an event on its way to T9. Opening TriageBot shows the month 5 picture: the drift monitor has breached and raised its event, guardrails are clean, the waiver is about to expire, and the monthly review run is waiting for her signature. She accepts the hand-over at T7, signs every review at T8, and is one of the three signatures to retire an agent at T9. The single-agent health dashboard earlier in the deck is the deep dive from this list. Other agents and figures are illustrative.</aside>
+</section>

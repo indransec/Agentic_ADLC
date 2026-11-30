@@ -1,0 +1,35 @@
+<section id="role-coe-audit">
+<p class="eyebrow">Views by role · ADLC CoE and auditors</p>
+<h2 class="title">CoE and auditors: run the platform, prove every decision</h2>
+<p class="ptag">Proposed view · illustrative</p>
+<div class="rgrid">
+<div class="persona">
+<div class="who-row"><div class="avatar bot"><p class="ai">CE</p></div><div><p class="pn">ADLC CoE</p><p class="pr">Runs the platform</p></div></div>
+<div class="who-row"><div class="avatar"><p class="ai">IA</p></div><div><p class="pn">Internal audit</p><p class="pr">Read-only, all use cases</p></div></div>
+<p class="plab">Sign off</p><p class="pval">None: they run and check</p>
+<p class="plab">Can do</p>
+<ul class="vlist"><li>Re-queue dead letters (CoE)</li><li>Register spec versions (CoE)</li><li>Map directory groups to roles</li><li>Verify the ledger</li><li>Export an evidence pack</li></ul>
+</div>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">ADLC console · Platform operations | Trace</p></div>
+<div class="rbody">
+<div class="split2">
+<div class="rp-col"><p class="rsub">Platform · CoE</p>
+<div class="arow"><p class="an">Dead letters</p><p class="av">2</p><p class="btn">Re-queue</p></div>
+<div class="srow"><p class="k">Ledger check, nightly</p><p class="v">Intact ✓</p></div>
+<div class="srow"><p class="k">Specs registered</p><p class="v">T0–T9 ✓</p></div>
+<div class="srow"><p class="k">Last spec change</p><p class="v">T4 v3</p></div>
+<div class="srow"><p class="k">Lowest yield</p><p class="v">T1 · 55%</p></div>
+</div>
+<div class="rp-col"><p class="rsub">Trace · UC-0034</p>
+<div class="arow"><p class="an">T4 · rework</p><p class="av">Sana · spec v2</p></div>
+<div class="arow"><p class="an">T5 · exception</p><p class="av">Vikram, Neha</p></div>
+<div class="arow"><p class="an">T6 · pass</p><p class="av">Tom, Lin, Priya</p></div>
+<div class="arow"><p class="an">Evidence hash</p><p class="av">b91d…</p></div>
+<p class="btn">Export evidence pack</p>
+</div>
+</div>
+<p class="note">Leadership reads the portfolio and lifecycle dashboards shown earlier; no actions.</p>
+</div></div>
+</div>
+<aside>Two roles that never sign a terminal but keep the system honest. The ADLC CoE runs the platform: events that could not be delivered after retries and can be re-queued, the nightly ledger check, which spec versions are registered, the mapping from directory groups to roles, and agent quality across terminals, here T1 as the stage with the lowest first-pass yield. Auditors get read-only access to every use case: each decision traced to the person, the spec version in force and the evidence hash, and a one-click evidence pack. Ledger verification and the per-use-case trace exist today on the command line and the use-case page; this view gathers them. Leadership uses the portfolio and lifecycle dashboards already shown and takes no actions. Figures are illustrative.</aside>
+</section>

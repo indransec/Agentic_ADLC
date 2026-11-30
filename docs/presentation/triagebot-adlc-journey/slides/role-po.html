@@ -1,0 +1,32 @@
+<section id="role-po">
+<p class="eyebrow">Views by role · Product owner</p>
+<h2 class="title">Product owner: the plan grid and the backlog</h2>
+<p class="ptag">Proposed view · illustrative</p>
+<div class="rgrid">
+<div class="persona">
+<div class="who-row"><div class="avatar"><p class="ai">RA</p></div><div><p class="pn">Ravi</p><p class="pr">Product owner</p></div></div>
+<p class="plab">Signs off</p><p class="pval">T1 requirements and plan, T4 with QA, T9 evolve</p>
+<p class="plab">Lands on</p><p class="pval">Plan grid per use case</p>
+<p class="plab">Can do</p>
+<ul class="vlist"><li>Approve, edit, split or reject items</li><li>Rework with a root cause</li><li>Answer clarifications</li><li>Accept evaluation results</li><li>Decide a change at T9</li></ul>
+</div>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">ADLC console · TriageBot · Plan</p></div>
+<div class="rbody">
+<div class="opts"><p class="opt sel">Plan</p><p class="opt">Spikes</p><p class="opt">Journey</p><p class="opt">Activity</p></div>
+<div class="opts"><p class="pill hu">Proposed by agents · 2</p><p class="btn">Approve selected</p><p class="opt">Edit</p><p class="opt">Reject</p></div>
+<table class="mtab">
+<tr><th style="width:44%">Item</th><th>Status</th><th>Depends on</th><th>Terminal</th></tr>
+<tr class="feat"><td>FEAT-1 Suggest category, priority</td><td>Approved</td><td></td><td>T1</td></tr>
+<tr><td class="ind">ST-3 Category model</td><td>Approved</td><td></td><td>T3</td></tr>
+<tr><td class="ind">ST-4 Priority suggest</td><td>In progress</td><td>ST-3</td><td>T3</td></tr>
+<tr class="prop"><td class="ind">ST-15 Split: priority rules</td><td>Proposed · agent</td><td>ST-4</td><td>T1</td></tr>
+<tr class="feat"><td>FEAT-2 Route to resolver group</td><td>Approved</td><td></td><td>T1</td></tr>
+<tr class="prop"><td class="ind">SPK-3 Resolver data quality</td><td>Proposed · agent</td><td></td><td>T1</td></tr>
+<tr><td class="ind">ST-9 Group mapping</td><td>Approved</td><td>SPK-3</td><td>T3</td></tr>
+<tr><td class="ind">BUG-1 Tool timeout</td><td>Open · from T4</td><td>ST-9</td><td>T3</td></tr>
+</table>
+<div class="arow"><p class="an">Clarification from T2</p><p class="av">Data retention period?</p><p class="btn">Answer</p></div>
+</div></div>
+</div>
+<aside>Ravi works in the plan grid on the use case page: one tree of Features, Stories, spikes and Bugs across all terminals, with status, dependencies and the terminal each item belongs to. Items the agents propose are marked as the agent’s and can be filtered, and nothing becomes Approved without a person; he can approve several at once. He can approve, edit, split or reject each one; a rejection needs a comment. Bugs from evaluation show up linked to their Story, here BUG-1, the tool timeout sent back to T3. Clarifications addressed to his role show on the same page. He signs off T1 (requirements and the plan together, with Priya), T4 alongside Sana, and the evolve decision at T9. This is the view most likely to move to Azure DevOps or Jira later through the board adapter; the evidence would stay one click away in the console. Item ids and names are illustrative.</aside>
+</section>

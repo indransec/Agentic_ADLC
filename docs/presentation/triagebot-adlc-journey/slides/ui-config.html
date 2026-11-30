@@ -1,0 +1,32 @@
+<section id="ui-config">
+<p class="eyebrow">Phase 1 UI · Role homes</p>
+<h2 class="title">Role homes are configuration, not code</h2>
+<p class="ptag">Proposed catalogue</p>
+<div class="cfg">
+<div class="code">
+<p class="cl cc"># adlc-specs/shared/views.yaml (proposed)</p>
+<p class="cl"><span class="ck">views:</span></p>
+<p class="cl">  <span class="ck">business_owner:</span></p>
+<p class="cl">    home: my-use-cases</p>
+<p class="cl">    widgets:</p>
+<p class="cl">      - kpi_tiles: [use_cases, waiting, cost]</p>
+<p class="cl">      - queue: {assigned_to: me}</p>
+<p class="cl">      - use_case_list: {scope: mine, rail: true}</p>
+<p class="cl">  <span class="ck">product_owner:</span></p>
+<p class="cl">    home: plan</p>
+<p class="cl">    widgets:</p>
+<p class="cl">      - queue: {kinds: [plan_item, clarification]}</p>
+<p class="cl">      - plan_grid: {filter: proposed_by_agent}</p>
+<p class="cl">  <span class="ck">qa_evaluation_lead:</span> ...</p>
+</div>
+<div class="steps">
+<div class="step" style="--i:1"><p class="sn2">1</p><p class="stx">Checked by <span class="mono">make spec-validate</span> against a schema, like every catalogue</p></div>
+<div class="step" style="--i:2"><p class="sn2">2</p><p class="stx">Roles come from <span class="mono">roles.yaml</span>; a person with two roles gets both</p></div>
+<div class="step" style="--i:3"><p class="sn2">3</p><p class="stx">One home page renders the widgets; no screen per role</p></div>
+<div class="step" style="--i:4"><p class="sn2">4</p><p class="stx">The API still checks every action; the view only hides</p></div>
+<p class="rsub">Widget catalogue</p>
+<div class="wchips"><p class="sc">queue</p><p class="sc">kpi_tiles</p><p class="sc">use_case_list</p><p class="sc">plan_grid</p><p class="sc">table</p><p class="sc">checklist</p><p class="sc">trace</p></div>
+</div>
+</div>
+<aside>This is what keeps the role views cheap. Each role’s home is a short entry in a proposed catalogue, views.yaml, beside the role catalogue in adlc-specs: which page it lands on and which widgets it shows, with their filters. The file is validated like the other catalogues and registered with the specs, so a change is versioned and reviewed. A single home page reads it and renders the widgets for the roles the person holds. Adding a role, or changing what the release manager sees first, is a configuration change, not a release of the web app. Hiding is not security: the platform still checks every action against the person’s roles. The widget catalogue is small on purpose, about seven widgets cover every view in the previous section. The file name and keys shown are a proposal.</aside>
+</section>

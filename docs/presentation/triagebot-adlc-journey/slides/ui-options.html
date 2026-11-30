@@ -1,0 +1,18 @@
+<section id="ui-options">
+<p class="eyebrow">Phase 1 UI · Options</p>
+<h2 class="title">Phase 1 UI options, and what we chose</h2>
+<p class="ptag">Recommendation</p>
+<table class="mtab rise" style="--i:1; margin-top:36px">
+<tr><th style="width:27%">Option</th><th style="width:28%">Light because</th><th style="width:29%">Watch out for</th><th style="width:16%">Phase 1</th></tr>
+<tr><td><b>Console + role homes in config</b></td><td>No new app; roles by config</td><td>A small widget set to build</td><td><span class="sc ok">Chosen</span></td></tr>
+<tr><td><b>Plan as a tree grid</b></td><td>Grid already in the app</td><td>Less visual than a board</td><td><span class="sc ok">Chosen</span></td></tr>
+<tr><td><b>Forms from spec schemas</b></td><td>New artifact, no UI code</td><td>Plain look for long tables</td><td><span class="sc ok">Chosen</span></td></tr>
+<tr><td><b>Notify first, deep link</b></td><td>Occasional roles stay out</td><td>Sign-off stays on the run page</td><td><span class="sc ok">Email</span></td></tr>
+<tr><td><b>Assistant as a side panel</b></td><td>Little UI to build</td><td>Deciding in chat is risky</td><td><span class="sc ok">Read-only</span></td></tr>
+<tr><td><b>Decision cards in the inbox</b></td><td>Reuses inbox and requests</td><td>No view of the whole plan</td><td><span class="sc hu">Amendments</span></td></tr>
+<tr><td><b>Work board as the UI</b></td><td>No plan UI to build</td><td>Adapter and reconciliation</td><td><span class="sc rw">After Phase 1</span></td></tr>
+<tr><td><b>Low-code or server pages</b></td><td>Fast to assemble</td><td>A second front end, licences</td><td><span class="sc">Not chosen</span></td></tr>
+</table>
+<p class="lede rise" style="--i:2; font-size:26px; margin-top:20px">The rule we used: the lightest option that still puts the evidence in front of the person who decides.</p>
+<aside>We looked at eight ways to deliver the Phase 1 screens. The chosen set extends the React console that is already built rather than adding a second front end. Role homes come from configuration; the plan is a tree grid, which reuses the grid component the app already has, rather than a drag-and-drop board; artifact and work-item editors are generated from the spec schemas so new artifacts need no UI code. People who rarely use the console are brought in by email with a deep link, and the ADLC assistant is a read-only side panel. Decision cards in the inbox are used only for plan amendments. The work-board adapter stays after Phase 1, and low-code tools or server-rendered pages were not chosen because they would mean a second front end beside the one we have. The constraint that decided it: a sign-off must show the artifacts, control results and reviewer recommendation, so the evidence always has a screen of its own.</aside>
+</section>

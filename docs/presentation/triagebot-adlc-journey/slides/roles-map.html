@@ -1,0 +1,21 @@
+<section id="roles-map">
+<p class="eyebrow">Views by role</p>
+<h2 class="title">Each role lands on its own view of the same platform</h2>
+<p class="ptag">Proposed views · not built</p>
+<table class="mtab rise" style="--i:1; margin-top:32px">
+<tr><th style="width:22%">Role</th><th style="width:22%">Lands on</th><th style="width:20%">Signs off</th><th style="width:36%">Main actions</th></tr>
+<tr><td><b>Business owner</b></td><td>My use cases</td><td>T0, T1, T6, retire</td><td>Submit intake, set risk tier, release go or no-go</td></tr>
+<tr><td><b>Product owner</b></td><td>Plan grid and backlog</td><td>T1, T4, evolve</td><td>Approve, edit or reject plans; answer clarifications</td></tr>
+<tr><td><b>Solution architect</b></td><td>Design queue</td><td>T2</td><td>Sign off design decisions, raise spikes</td></tr>
+<tr><td><b>Engineering lead</b></td><td>Build board</td><td>T3</td><td>Sign off the build, triage Bugs from T4</td></tr>
+<tr><td><b>QA and evaluation lead</b></td><td>Evaluation workbench</td><td>T4</td><td>Pass, or rework with a root cause; approve evals</td></tr>
+<tr><td><b>Assurance officers</b></td><td>Assurance queue by tier</td><td>T5, by risk tier</td><td>Sign off, or record an exception</td></tr>
+<tr><td><b>Risk owner</b></td><td>Waiver register</td><td>Waivers</td><td>Approve or reject waivers, watch expiry</td></tr>
+<tr><td><b>Release manager</b></td><td>Release view</td><td>T6, T7</td><td>Approve change requests, authorise, roll back</td></tr>
+<tr><td><b>Service owner and SRE</b></td><td>Agents in service</td><td>T7, T8</td><td>Accept hand-over, sign reviews, raise events</td></tr>
+<tr><td><b>ADLC CoE</b></td><td>Platform operations</td><td>None</td><td>Re-queue events, register specs, manage roles</td></tr>
+<tr><td><b>Leadership, auditors</b></td><td>Portfolio, trace</td><td>None, read-only</td><td>Read KPIs, export the evidence pack</td></tr>
+</table>
+<p class="lede rise" style="--i:2; font-size:26px; margin-top:16px">One sign-in from the corporate directory; groups map to roles. Someone with two roles gets one inbox and can switch views.</p>
+<aside>This is the proposal for how the console looks in an enterprise. It stays one console on one platform, but each role lands on the view it needs, with only the actions it holds. Roles come from the role catalogue and the sign-off rules come from each terminal’s spec, so the views are configuration, not code. Today every role lands on the same inbox and uses the same menus; the role homes are designed here and not built. The next slides walk through each view with the TriageBot cast. Two things apply to every view: a person sees only the use cases where they hold a role (leadership, the CoE and auditors see all of them), and anything waiting on a person is also sent to Teams or email with a link straight to the run.</aside>
+</section>

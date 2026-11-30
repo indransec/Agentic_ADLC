@@ -1,0 +1,30 @@
+<section id="console-run">
+<p class="eyebrow">The platform console · Run page</p>
+<h2 class="title">Evidence and decision on one run page</h2>
+<div class="screen rpage"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">Run · UC-0034/T4/run-1 · TriageBot</p></div>
+<div class="rp-sum"><p class="pill">T4 Evaluation</p><p class="pill hu">awaiting sign-off</p><p class="pill">Due in 2 days</p><p class="pill">Cost so far $4.10</p><p class="illus">Illustrative figures</p></div>
+<div class="rp-body">
+<div class="rp-col">
+<p class="rp-h">Artifacts</p>
+<div class="arow"><p class="an">Evaluation report</p><p class="av">agent v1</p></div>
+<div class="arow"><p class="an">Golden dataset results</p><p class="av">agent v1 · table</p></div>
+<div class="arow"><p class="an">Use-case eval results</p><p class="av">agent v1</p></div>
+<div class="arow"><p class="an">Defect list</p><p class="av hu">agent v1 · Sana v2</p></div>
+<p class="note">Edit before signing off: tables up to 1,000 rows in place. Saving keeps the agent’s version beside yours and re-runs the controls.</p>
+</div>
+<div class="rp-col">
+<p class="rp-h">Reviewer and controls</p>
+<div class="srow"><p class="k">Reviewer recommends</p><p class="v">Rework · implementation</p></div>
+<div class="srow"><p class="k">Enterprise metrics</p><p class="v">Passed ✓</p></div>
+<div class="srow"><p class="k">Routing accuracy ≥ 90%</p><p class="v">Below ✗</p></div>
+<p class="rp-h hu">Decision</p>
+<div class="opts"><p class="opt">Pass</p><p class="opt sel">Rework</p><p class="opt">Exception</p><p class="opt">Terminate</p></div>
+<div class="srow key"><p class="k">Root cause</p><p class="v">implementation → T3</p></div>
+<p class="note">Comment: tool call times out under load</p>
+<p class="btn">Submit decision</p>
+</div>
+</div>
+<div class="rp-tabs"><p class="tb on">Prerequisites</p><p class="tb">Citations</p><p class="tb">Prior rework</p><p class="tb">Clarifications</p><p class="tb">Approvals</p><p class="tb">Waiver</p><p class="tb">Activity</p><p class="tb">Timeline</p><p class="tb">Evidence</p></div>
+</div>
+<aside>The run page is where every human decision in the journey is made; this is Sana’s T4 sign-off from the evaluation story. Across the top: the run, its terminal, its state, the due date and the cost so far (the cost here is illustrative). On the left, the artifacts the agent produced, each with its versions: a person can correct an artifact while the run waits for sign-off, the agent’s version is kept beside the human one, and the controls run again before a decision is possible. On the right, what the platform requires in front of the approver: the reviewer agent’s recommendation and the control results. Then the decision itself: pass, rework, exception or terminate. The form asks only for what that outcome needs; rework needs a comment and a root cause, and the root cause decides where the work goes, here back to T3. Disagreeing with the reviewer needs a reason. The tabs below hold the rest of the evidence: prerequisites, citations, prior reworks, clarifications, approvals, the waiver, activity, the timeline and the evidence hashes. If someone else changes the run while the page is open, the decision is refused and the page reloads.</aside>
+</section>

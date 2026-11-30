@@ -1,0 +1,35 @@
+<section id="role-design-build">
+<p class="eyebrow">Views by role · Solution architect and engineering lead</p>
+<h2 class="title">Architect and engineering lead: design and build</h2>
+<p class="ptag">Proposed view · illustrative</p>
+<div class="rgrid">
+<div class="persona">
+<div class="who-row"><div class="avatar"><p class="ai">ME</p></div><div><p class="pn">Meera</p><p class="pr">Solution architect</p></div></div>
+<div class="who-row"><div class="avatar"><p class="ai">AR</p></div><div><p class="pn">Arjun</p><p class="pr">Engineering lead</p></div></div>
+<p class="plab">Sign off</p><p class="pval">T2 design (Meera, with security); T3 build (Arjun)</p>
+<p class="plab">Can do</p>
+<ul class="vlist"><li>Approve design decisions</li><li>Raise spikes and ask questions</li><li>Approve Task-level changes</li><li>Triage Bugs from T4</li><li>Sign off the package hash</li></ul>
+</div>
+<div class="screen"><div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="bt">ADLC console · Design queue | Build board</p></div>
+<div class="rbody">
+<div class="split2">
+<div class="rp-col"><p class="rsub">Design queue · Meera</p>
+<div class="arow"><p class="an">D-1 Read-only suggestions</p><p class="sc ok">Approved</p></div>
+<div class="arow"><p class="an">D-2 ITSM write, human step</p><p class="sc ok">Approved</p></div>
+<div class="arow"><p class="an">D-3 Retention period</p><p class="sc hu">Clarification</p></div>
+<div class="arow"><p class="an">D-4 Model version pin</p><p class="sc rw">T9 delta</p></div>
+<p class="note">Changed since the last approval: D-4, from the T9 change Feature FEAT-3</p>
+</div>
+<div class="rp-col"><p class="rsub">Build board · Arjun</p>
+<div class="arow"><p class="an">T-1 Dev landing zone</p><p class="sc ok">Done</p></div>
+<div class="arow"><p class="an">T-2 Adapt template</p><p class="sc ok">Done</p></div>
+<div class="arow"><p class="an">T-3 ITSM adapter ← T-2</p><p class="sc">Running</p></div>
+<div class="arow"><p class="an">BUG-1 Tool timeout</p><p class="sc bad">From T4</p></div>
+<div class="srow"><p class="k">CI pipeline</p><p class="v">Passed ✓</p></div>
+<div class="srow key"><p class="k">Candidate package</p><p class="v">sha256:7f3a…</p></div>
+</div>
+</div>
+</div></div>
+</div>
+<aside>The two engineering views sit side by side because the work flows between them. Meera’s design queue lists the design decisions with their state: approved, waiting on a clarification, or reopened by a change from T9, as with the model version pin after the drift. She signs T2 with the security officer and is pulled in on T3 when a Story changes the design. Arjun’s build board shows the Tasks with their dependencies, the CI result and the candidate package hash every later terminal binds to, plus the Bugs that evaluation sends back. He approves Task-level changes the agents propose and signs off T3. Ids, names and the hash are illustrative.</aside>
+</section>
