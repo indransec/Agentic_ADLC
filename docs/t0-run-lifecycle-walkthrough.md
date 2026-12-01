@@ -300,3 +300,349 @@ The walkthrough turned up eight points that affect T0. None blocks the happy pat
 | 6 | CTL-T0-04 reads `portfolio.max_similarity`, which only synthetic evidence supplies today. | The duplicate check always passes with 0.2 and is labelled synthetic. | Connect the portfolio source; until then, show the synthetic label on the sign-off page. |
 | 7 | `rework_count` counts every T0 rework for the use case, for its whole life. | A long-lived use case re-entering T0 through T9 can open escalated straight away. | Count reworks per change, not per use case. |
 | 8 | The synthetic `data_access` row is classed `confidential_masked`, while T0's agent may read only `internal` data. No control compares them. | A data class above T0's limit passes without comment. | Add an advisory control on `data_access.classification`. |
+
+## Appendix A: How-to recipes for common changes
+
+The walkthrough shows how T0 behaves; this appendix shows how teams change it, or any other terminal. Most changes are configuration in the spec bundle (`adlc-specs/`), not code. Each recipe names YAML keys, catalogues and tables exactly, and names platform parts by the service that owns them.
+
+### How to use these recipes
+
+1. **Find the layer.** Lifecycle behaviour lives in a terminal spec (`terminals/T<n>.yaml`); enterprise-wide lists and limits live in shared catalogues (`shared/*.yaml`); agent instructions live in prompts and playbooks; only new kinds of behaviour need platform code.
+2. **Change the YAML.** Never put a use-case value in a spec: use-case values come from the use-case profile, within guardrails.
+3. **Bump the version.** Descriptive text only is a patch, additions only are a minor, any removal or changed value is a major. Catalogues, prompts, playbooks and checklists carry their own versions, and a spec that references them names the version.
+4. **Validate.** The spec validator runs schema, single-spec, cross-spec and version-bump rules (levels L1 to L5), locally and on every pull request.
+5. **Test.** A config change needs a test only if it changes behaviour a test should pin (a new control, a new route). A platform change follows the test-first rule for core areas: policy rules, routing, parameter resolution, ledger hashing and run state transitions.
+6. **Deploy.** Each deploy registers the bundle after migrations. New versions become active, unchanged ones are skipped, and running use cases keep the versions they pinned at submission.
+
+**Rule of thumb:** if a change needs code that names a terminal, control, role, event, threshold or timer, the design is wrong. Put the value in a spec or catalogue and make the code read it.
+
+### Recipe index
+
+| # | I want to… | Kind | Main files |
+| --- | --- | --- | --- |
+| R1 | Change a terminal spec | Config | `terminals/T<n>.yaml` |
+| R2 | Add a prerequisite | Config | `prerequisites`, `shared/evidence_sources.yaml` |
+| R3 | Add an automated control | Config (code only for a new predicate, R14) | `controls.automated`, `shared/predicates.yaml` |
+| R4 | Add or change an artifact | Config | `evidence.artifacts`, prompt, controls |
+| R5 | Change timings or limits | Config | `timeline` |
+| R6 | Add or change an outcome route | Config | `outcome_model`, `trigger.on`, `shared/events.yaml`, `shared/route_destinations.yaml` |
+| R7 | Add a reviewer checklist item | Config | `checklists/t<n>.yaml`, `controls.checklist` |
+| R8 | Add or tune a guardrail parameter | Config | `shared/guardrails.yaml`, `param.<name>` |
+| R9 | Add a role or approver | Config | `shared/roles.yaml`, `actors.human_roles`, `authorities.sign_off` |
+| R10 | Add a metric | Config | `shared/metrics.yaml` |
+| R11 | Add or change an agent | Config | `shared/agents.yaml`, `prompts/`, `playbooks/` |
+| R12 | Add a grounding source | Config + backend | `shared/mcp_servers.yaml`, `playbooks.grounding`, knowledge backend |
+| R13 | Add a tool or enterprise integration | Config + tool server | `shared/mcp_servers.yaml`, `authorities.tool_scopes`, tool catalogue |
+| R14 | Add a predicate | Code | `shared/predicates.yaml` + policy engine |
+| R15 | Add an evidence source | Code | `shared/evidence_sources.yaml` + evidence provider |
+| R16 | Add an API capability and UI page | Code | API service, web app |
+| R17 | Add a table or column | Code | Database migration |
+
+### Spec recipes
+
+#### R1. Change a terminal spec
+
+- **Change:** edit `terminals/T<n>.yaml`, then set `metadata.version` by the bump rule: text only → patch, additions only → minor, removal or changed value → major.
+- **Checks:** the validator compares the file with the same file on `main` (rule V-24). At deploy, registration compares it with the latest registered version and refuses changed content under an existing version.
+- **Effect:** new use cases pin the new version. Use cases already submitted keep their pinned version for every run, including rework.
+- **Watch out:** a format-only change (whitespace, key order, comments) is not a new version; the content hash ignores it.
+
+#### R2. Add a prerequisite
+
+```yaml
+prerequisites:
+  - id: PRE-T0-03
+    evidence_ref: intake.title
+    condition: size(intake.title) >= 5
+    description: title has at least 5 characters
+    on_missing: block          # or warn
+```
+
+- **Needs:** the root of `evidence_ref` (`intake`, `T<n>`, `profile`, `env`, …) must exist in `shared/evidence_sources.yaml` with that field (V-12). If it does not, see R15.
+- **Checks:** the condition parses as CEL (V-11); any predicate called matches its catalogue signature (V-13); an evidence reference to another terminal must point to an earlier one in the route graph.
+- **Effect:** evaluated by the policy engine when a run opens; a failing `block` prerequisite puts the run in `blocked`. Plan how the run gets unblocked: a blocked run leaves only on a new triggering event, the escalation timer or terminate.
+
+#### R3. Add an automated control
+
+```yaml
+controls:
+  automated:
+    - id: CTL-T0-05
+      rule: all_rows_have(T0.data_access, ["owner", "classification"])
+      description: every data source has an owner and a classification
+      severity: blocking       # or advisory
+```
+
+- **Needs:** every function in `rule` exists in `shared/predicates.yaml` (else R14); every threshold that should vary by risk tier is a `param.<name>` (R8), not a number.
+- **Checks:** CEL parses (V-11), predicate signatures match (V-13), naming follows SA Annex A (V-18).
+- **Effect:** the policy engine evaluates it after every build and after every edit at sign-off. A failing blocking control sends the run back to building, up to `max_auto_retries`, then escalates. An advisory failure is only shown at sign-off. Every evaluation is written to `policy_decision`.
+- **Watch out:** deterministic first. Anything a rule can decide belongs here, not in the reviewer checklist.
+
+#### R4. Add or change an artifact
+
+```yaml
+evidence:
+  artifacts:
+    - id: stakeholder_map
+      format: table
+      columns: [stakeholder, interest, influence, engagement]
+      applicability: {mode: mandatory}     # or conditional / optional
+```
+
+- **Also change:** the agent's prompt (bump its version) so it produces the table; usually a control (R3) and a checklist item (R7) that check it; `outcome_model.pass.emits` if later terminals need a value from it.
+- **Checks:** applicability is valid (V-14); new columns are an addition (minor), removed or renamed columns are a change (major).
+- **Effect:** the agent must return the table with exactly these columns; `all_required_artifacts_present()` enforces it; every version lands in `artifact_version` and the latest in the ledger record.
+
+#### R5. Change timings or limits
+
+```yaml
+timeline:
+  expected_duration: {low: 2d, medium: 3d, high: 5d}
+  reminder_after: 2d
+  escalate_after: 7d
+  max_rework_cycles: 3
+  clarification_sla: 2d
+  max_clarification_rounds: 2
+  max_auto_retries: 3
+```
+
+- **Checks:** every tiered value defines low, medium and high (V-08).
+- **Effect:** read when a run opens (`due_at`, timers) and at each step (limits).
+- **Watch out:** today only `expected_duration` varies by tier, `reminder_after` is not acted on, and a limit of `0` is read as the default 3. Use-case-specific values are not supported yet; they need the parameterisation feature.
+
+#### R6. Add or change an outcome route
+
+```yaml
+outcome_model:
+  pass: {route: T1, emits: [risk_tier, usecase_id]}
+  rework:
+    route_by_root_cause: {requirement: T1, qualification: T0}
+    requires: [owner_comment]
+```
+
+- **Also change:** the receiving terminal's `trigger.on` must list the event (`T0.pass`, `T1.rework.qualification`); a non-terminal destination must exist in `shared/route_destinations.yaml`; a new external or operational event goes in `shared/events.yaml`.
+- **Checks:** every non-terminating outcome has a route (V-04); every trigger event is produced somewhere or is external (V-03); rework root causes come from `shared/root_causes.yaml`.
+- **Effect:** at close the orchestrator writes the outcome event to the outbox in the same transaction as the ledger record; the receiving terminal opens on delivery.
+- **Watch out:** keep the main chain linear, one gate open per use case. A route that opens two main-chain terminals at once is allowed by the schema but not by the operating model.
+
+#### R7. Add a reviewer checklist item
+
+```yaml
+# checklists/t0.yaml (bump its version)
+items:
+  - {id: CHK-T0-07, text: "Data access matches the data class limit"}
+```
+
+- **Also change:** the terminal's `controls.checklist.version` and `items` list.
+- **Checks:** checklist refs exist at the stated version (V-10).
+- **Effect:** the common reviewer scores the item after blocking controls pass; scores go to `checklist_result` and the recommendation. It never blocks by itself; people decide.
+
+### Catalogue recipes
+
+Shared catalogues hold enterprise-wide lists and limits that every spec draws on. A catalogue change affects every terminal that uses the entry, so it needs the owner named in the catalogue and its own version bump.
+
+#### R8. Add or tune a guardrail parameter
+
+```yaml
+# shared/guardrails.yaml
+- name: suitability_score_min
+  unit: score
+  direction: min            # min | max | superset
+  tighten_only: true
+  values: {low: 3.0, medium: 3.0, high: 3.5}
+  description: Lowest mean agentic suitability score (1-5) at intake
+```
+
+Then reference it in a control: `rule: column_mean(T0.agentic_suitability, "score_1_5") >= param.suitability_score_min`.
+
+- **Checks:** all three tiers defined (V-08); a tighten-only guardrail tightens from low to high (V-19); a value still marked `proposed_default: true` raises a warning (V-26).
+- **Effect:** the value is resolved per run from the use case's risk tier; a use-case profile value is used only if it is stricter. The resolved set is frozen in `run_parameter_set` so the threshold cannot move during a run.
+- **Watch out:** a looser value for one use case is an exception (waiver), never a guardrail edit. Loosen the guardrail only as an enterprise decision, recorded with a new catalogue version.
+
+#### R9. Add a role or approver
+
+```yaml
+# shared/roles.yaml
+- id: data_protection_officer
+  description: Approves processing of personal data
+
+# terminals/T5.yaml
+actors:
+  human_roles:
+    - {role: data_protection_officer, raci: C}
+authorities:
+  sign_off: {roles: [security_officer, data_protection_officer], min_approvers: 2}
+```
+
+- **Checks:** roles exist (V-05); sign-off roles hold A or R in `human_roles` (V-05); exactly one A per scope (V-21).
+- **Effect:** the inbox shows sign-off items to holders of the role; the decision rules require the stated number of approvers before a pass closes the run.
+- **Outside the bundle:** people are given the role in the identity source (the accounts file today, the enterprise directory later). No code change.
+
+#### R10. Add a metric
+
+```yaml
+# shared/metrics.yaml
+- {name: routing_accuracy_rate, class: quality, unit: ratio, direction: higher_is_better,
+   method: "Share of cases routed to the expected queue", description: "…"}
+```
+
+- **Checks:** naming follows SA Annex A (unit suffixes such as `_rate`, `_pct`, `_ms`, `_usd`, `_count`).
+- **Effect:** the metric can be named in threshold tables (for example T1 `eval_thresholds`) and in harness results; the direction tells checks which operator makes sense.
+- **Also needed:** the evaluation harness must be able to compute it. A metric nobody measures makes every threshold on it fail, by design.
+- **When:** add a metric to the catalogue once several use cases need it. A metric for one use case belongs in that use case's own evals.
+
+### Agent and tool recipes
+
+An agent is configuration: a catalogue entry, a prompt, playbooks and tool bindings. Tools are where configuration meets code, because something has to call the enterprise system. Access is always decided by the terminal spec's authorities, never by the prompt.
+
+#### R11. Add or change an agent
+
+```yaml
+# shared/agents.yaml
+- id: t0-intake-agent
+  version: "1.3.0"
+  implementation: model          # model | stub
+  model_tier: reasoning          # reasoning | coding | standard
+  prompt: {id: t0-intake-agent, version: "1.2.0"}
+  tools:
+    - {tool: sharepoint_search, permission: "mcp:sharepoint:read"}
+```
+
+```markdown
+<!-- prompts/t0-intake-agent.md -->
+---
+id: t0-intake-agent
+version: "1.2.0"
+agent: t0-intake-agent
+title: T0 intake agent
+status: active
+---
+You are the intake agent …
+```
+
+- **Also change:** the terminal's `actors.agent` (id and `model_tier`); `playbooks.procedures` entries `{id, ref, version}` for any playbook the agent must follow, each playbook file with front matter `id`, `version`, `title`, `owner_role`, `status`.
+- **Checks:** the agent and reviewer exist in the catalogue (V-28); the prompt reference resolves (V-29); tool permissions use known verbs or MCP scopes (V-30); playbook refs exist at the stated version (V-10).
+- **Effect:** the agent runtime builds the context pack from the pinned spec, prompt and playbooks (each hashed), lists the bound tools, and runs the bounded model loop at the tier's models. Output must match the spec's artifact columns.
+- **Watch out:** model choice is by tier only; a model must be approved for the run's data class in `shared/model_catalogue.yaml`. Prompts may describe rules but never enforce them; enforcement is in controls and authorities. Agents never set an outcome (V-09).
+
+#### R12. Add a grounding source
+
+```yaml
+# shared/mcp_servers.yaml
+- {id: risk_register, host: knowledge, owner_role: adlc_coe, scopes: [read],
+   description: "Enterprise risk register"}
+
+# shared/agents.yaml (binding per agent)
+- {tool: risk_register_search, permission: "mcp:risk_register:read"}
+- {tool: risk_register_read,   permission: "mcp:risk_register:read"}
+
+# terminals/T0.yaml
+authorities:
+  tool_scopes: ["mcp:risk_register:read", …]
+playbooks:
+  grounding:
+    - {mcp: risk_register, scope: "/operational-risk"}
+```
+
+- **Needs:** a knowledge backend for the source that implements the search and read contract: results carry document, section, title, snippet or text, content hash, data class and a synthetic flag. Use the synthetic folder backend until the real system is connected; documents without a known data class are never returned.
+- **Checks:** tool scopes and grounding servers exist in the server catalogue (V-06); an agent gets a source's tools only if its terminal both grants the scope and has a grounding entry for it.
+- **Effect:** every call is authorized by the policy engine, limited to the grounding scope and `data_access.max_class`, and recorded in `knowledge_retrieval`; citations must point to a retrieval from the same attempt.
+
+#### R13. Add a tool or enterprise integration
+
+```yaml
+# shared/mcp_servers.yaml
+- {id: servicenow, host: tools, owner_role: release_manager,
+   scopes: [change_create, incident_create, read], description: "ITSM records"}
+
+# terminals/T6.yaml
+authorities:
+  tool_scopes: ["mcp:servicenow:change_create"]
+```
+
+- **Needs:**
+  - a tool server (mock first, real later, same tool names and schemas);
+  - a tool catalogue entry: tool name, the arguments the model may set, and the values the platform binds itself (branch, environment, package hash), taken from evidence through `bound_values`;
+  - the agent binding in `shared/agents.yaml`.
+- **Checks:** scope exists in the catalogue (V-06); allowed permissions stay within one duty group (V-16), so a builder can never also deploy or approve.
+- **Effect:** each call is authorized against the pinned spec (deny first, then tool scopes, then allow, default deny), carries a run-scoped signed token, and leaves a `tool_call` row even when refused; evidence results land in `tool_result`.
+- **Watch out:** the model never chooses bound values. Anything that identifies what is acted on comes from the ledger, not the prompt.
+
+### Platform recipes
+
+These four add a new kind of behaviour, so they need code in a platform service. Each adds a generic capability that every terminal can then use through configuration; none may name a terminal, role, event or threshold.
+
+#### R14. Add a predicate
+
+Use when a control or prerequisite needs a check that CEL plus existing predicates cannot express.
+
+```yaml
+# shared/predicates.yaml (bump its version)
+- name: all_rows_unique
+  params: [{name: table, kind: evidence_ref}, {name: column, kind: string}]
+  returns: bool
+  description: "No two rows share a value in the column"
+```
+
+- **Policy engine contract:**
+  - a pure function of its arguments: no network, no database, no clock;
+  - returns a bool or number, with a reason when it fails;
+  - missing or unreadable evidence fails closed, never passes;
+  - registered under the catalogue name with the same number of arguments.
+- **Tests first:** predicates are core policy rules, so write the tests before the code (pass, fail, empty table, missing column, wrong type).
+- **Effect:** any spec can call it once both the catalogue and the policy engine are deployed; the validator checks every call against the signature (V-13).
+
+#### R15. Add an evidence source
+
+Use when a rule needs a fact that is neither a terminal's artifact nor an existing source (for example a new enterprise record).
+
+```yaml
+# shared/evidence_sources.yaml (bump its version)
+- {id: vendor, fields: [contract_status, dpa_signed], description: "Vendor contract record"}
+```
+
+- **Evidence provider contract:** answers `<source>.<field>` for a run. It tries real sources first, then pilot sources, then synthetic data; a synthetic answer is flagged and the flag is kept on the `policy_decision` row.
+- **Effect:** prerequisites and controls can reference `vendor.dpa_signed`; the validator accepts the root (V-12).
+- **Watch out:** until a real source exists, decisions on synthetic evidence must show the synthetic label wherever people decide.
+
+#### R16. Add an API capability and UI page
+
+- **Commands** (people doing something):
+  1. the API checks the session and the person's role against the pinned spec (`human_roles`, `sign_off`, `status_rights`);
+  2. it writes the person's input (an answer, a version, a decision);
+  3. it applies a signal to the run in the same transaction, with the version the person saw, so two people cannot act on the same version.
+- **Reads:** queries over run, evidence and ledger tables; no state changes.
+- **Rules:**
+  - every endpoint needs a session, except a short public list;
+  - writes from the browser carry CSRF protection;
+  - the UI holds no business rules, it shows what the API allows;
+  - run state changes only through orchestrator signals, never by updating `terminal_run` directly.
+- **If a new kind of signal is needed:** add the transition to the orchestrator's state machine, test-first. Who may send it is fixed per signal (human, agent, reviewer, orchestrator).
+
+#### R17. Add a table or column
+
+- **Migration:** one forward migration per change; additive where possible so a running version keeps working during deploy.
+- **Append-only data:** evidence, decision and ledger tables refuse UPDATE and DELETE for every connection; a new table of that kind gets the same protection and, if it feeds the ledger, is covered by ledger verification.
+- **Naming:** tables and columns follow SA Annex A.
+- **Effect:** migrations run at deploy before spec registration, and the platform services start only after both succeed.
+- **Also update:** the data model diagram and any table lists in the documentation.
+
+### Before merge, and what happens at deploy
+
+- [ ] No terminal id, control id, role, event name, threshold or timer value is written in platform code
+- [ ] No use-case value is written in a spec; it comes from the profile, within guardrails
+- [ ] Every changed file has the right version bump (patch, minor, major), and every reference names the new version
+- [ ] New thresholds that vary by risk tier are guardrails (`param.<name>`), not numbers in rules
+- [ ] Anything a rule can decide is a control, not a checklist item or a prompt instruction
+- [ ] New tools and sources are granted by `tool_scopes`, scoped by `grounding` and `max_class`, and bound values come from evidence
+- [ ] Routes keep the main chain linear: one gate open per use case
+- [ ] Synthetic evidence is labelled wherever people decide on it
+- [ ] The spec validator passes locally, and tests cover new predicates, routes and state transitions
+- [ ] Documentation that lists tables, controls or routes is updated
+
+**At deploy**, in order:
+
+1. Database migrations run.
+2. The spec bundle from the deployed build is registered. New versions become active and the previous active version is deprecated; unchanged specs are skipped; changed content under an existing version is refused and stops the deploy.
+3. Platform services start only after both succeed.
+4. New use cases pin the new active versions at submission. Use cases already in flight keep their pinned versions until they finish.
