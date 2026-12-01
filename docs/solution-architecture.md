@@ -165,7 +165,7 @@ At run open, each referenced value resolves in this order: **use-case value (if 
 | Author | YAML on a feature branch; IDE schema validation; playbooks and checklists in the same PR |
 | Validate | `adlc-spec validate`: parse, JSON Schema, single-spec rules, cross-spec graph and references, version-bump rules |
 | Approve | Pull request with CODEOWNERS per terminal; governance board for major changes |
-| Register | On merge, release job writes `spec_registry` + projection tables in one transaction; previous version deprecated |
+| Register | CI validates every pull request and `main`, and registers into a throwaway data store to prove registrability; it never writes to an environment's registry. Each deploy registers the specs from the deployed image after migrations, writing `spec_registry` + projection tables in one transaction and deprecating the previous version; unchanged specs are skipped, and a refusal stops the deploy before the platform services start. Operators can re-register on the host with `make spec-register` |
 | Consume | Use cases pin active versions at T0; each run verifies the content hash |
 | Retire | Allowed only when no use case is pinned |
 
