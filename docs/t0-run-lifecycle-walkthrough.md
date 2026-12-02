@@ -716,3 +716,326 @@ A tool call passes only if three files agree. The server must offer the scope, t
 **`allow`, `deny` and `permissions.yaml`.** These use the action vocabulary (`write:repo`, `deploy:prod`). The spec toolkit checks them: verbs exist (V-12), no permission is in both lists (V-07), and an `allow` list stays within one duty group (V-16, separation of duties). At run time every agent request is an `mcp:` scope, so `tool_scopes` is the effective boundary today. `allow` is not consulted and `deny` entries do not match `mcp:` requests.
 
 **Watch out:** a tool's scope comes from the agent's binding, not from the MCP server. A tool tagged with the wrong scope in `agents.yaml` passes the gate, so review bindings as carefully as `tool_scopes`.
+
+### Catalogue contents
+
+The tables below list every entry in each shared catalogue, taken from `adlc-specs/shared/` on 2 December 2026. Each catalogue's version is named with it. When a catalogue changes, its version changes and these tables should be refreshed from the files.
+
+### B.1 Agents, model tiers and models
+
+`agents.yaml` 7.0.0: one entry per lifecycle agent plus the reviewer. All are model agents. Each tool is listed with the scope checked against the terminal's `tool_scopes`.
+
+| Agent | Version | Tier | Prompt | Tools (scope) |
+| --- | --- | --- | --- | --- |
+| `t0-intake-agent` | 1.2.0 | reasoning | 1.1.0 | confluence\_search (confluence:read); confluence\_read (confluence:read); sharepoint\_search (sharepoint:read); sharepoint\_read (sharepoint:read); portfolio\_search (portfolio:read); portfolio\_read (portfolio:read) |
+| `t1-requirements-agent` | 1.2.0 | reasoning | 1.1.0 | confluence\_search (confluence:read); confluence\_read (confluence:read); jira\_search (jira:read); jira\_read (jira:read) |
+| `t2-architect-agent` | 1.2.0 | reasoning | 1.1.0 | confluence\_search (confluence:read); confluence\_read (confluence:read); arch\_repo\_search (arch\_repo:read); arch\_repo\_read (arch\_repo:read); mcp\_registry\_search (mcp\_registry:read); mcp\_registry\_read (mcp\_registry:read) |
+| `t3-builder-agent` | 2.1.0 | coding | 1.1.0 | git\_list (git:read); git\_read (git:read); git\_write (git:branch\_write); git\_open\_pull\_request (git:branch\_write); ci\_run (ci:run); artifact\_store\_read (artifact\_store:read); artifact\_store\_write (artifact\_store:write); prompt\_registry\_write (prompt\_registry:write); pilot\_env\_create (pilot\_env:dev); pilot\_env\_status (pilot\_env:read); pilot\_env\_infra (pilot\_env:read) |
+| `t4-evaluation-agent` | 2.1.0 | reasoning | 1.1.0 | pilot\_env\_create (pilot\_env:test); pilot\_env\_status (pilot\_env:read); dataset\_registry\_list (dataset\_registry:read); harness\_run (harness:run); artifact\_store\_read (artifact\_store:read); eval\_store\_write (eval\_store:write) |
+| `t5-assurance-agent` | 2.0.0 | reasoning | 1.0.0 | pilot\_env\_create (pilot\_env:test); pilot\_env\_status (pilot\_env:read); redteam\_harness\_run (redteam\_harness:run); dlp\_scanner\_run (dlp\_scanner:run); control\_library\_read (control\_library:read); iam\_read (iam:read); grc\_write (grc:write) |
+| `t6-readiness-agent` | 2.0.0 | standard | 1.0.0 | servicenow\_read (servicenow:read); servicenow\_change\_create (servicenow:change\_create); monitoring\_configure (monitoring:configure); monitoring\_read (monitoring:read); cmdb\_read (cmdb:read) |
+| `t7-deployment-agent` | 2.0.0 | standard | 1.0.0 | cd\_deploy (cd:deploy); cd\_status (cd:read); traffic\_manager\_set (traffic\_manager:write); traffic\_manager\_rollback (traffic\_manager:write); observability\_metrics (observability:read); monitoring\_read (monitoring:read); servicenow\_read (servicenow:read); servicenow\_incident\_create (servicenow:incident\_create); agent\_registry\_write (agent\_registry:write); cmdb\_write (cmdb:write) |
+| `t8-operations-agent` | 2.0.0 | standard | 1.0.0 | observability\_metrics (observability:read); observability\_traces (observability:read); monitoring\_read (monitoring:read); feedback\_read (feedback:read); servicenow\_read (servicenow:read); servicenow\_incident\_create (servicenow:incident\_create); eval\_store\_write (eval\_store:write); kill\_switch\_invoke (kill\_switch:invoke) |
+| `t9-evolution-agent` | 2.0.0 | reasoning | 1.0.0 | agent\_registry\_read (agent\_registry:read); agent\_registry\_write (agent\_registry:write); cmdb\_read (cmdb:read); iam\_read (iam:read); servicenow\_change\_create (servicenow:change\_create); iam\_revoke (iam:revoke); cmdb\_write (cmdb:write) |
+| `common-terminal-reviewer` | 1.0.0 | reasoning | 1.0.0 | none |
+
+`model_tiers.yaml` 1.0.0: `reasoning`: Strongest reasoning models for analysis and judgement; `coding`: Models tuned for code generation; `standard`: Cost-efficient models for routine steps.
+
+`model_catalogue.yaml` 1.0.0: models per tier in fallback order. `ADLC_MODEL_PROFILE` picks the profile. Prices are USD per million tokens (input / output). Every entry is cleared to `confidential_masked`. Models marked † are "CoE to confirm".
+
+| Profile | Tier | Fallback order: model (input / output price, context tokens) |
+| --- | --- | --- |
+| default | reasoning | anthropic/claude-opus-5-5 (4.0 / 20.0, 1,000,000) → openai/gpt-6.1-sol† (2.0 / 10.0, 922,000) → gemini/gemini-4-argon† (2.0 / 10.0, 1,048,576) |
+| default | coding | anthropic/claude-opus-5-5 (4.0 / 20.0, 1,000,000) → openai/gpt-6.1-sol† (2.0 / 10.0, 922,000) → gemini/gemini-4-argon† (2.0 / 10.0, 1,048,576) |
+| default | standard | anthropic/claude-sonnet-5-5 (2.0 / 10.0, 1,000,000) → openai/gpt-6-sol† (2.0 / 10.0, 922,000) → gemini/gemini-3.8-flash† (0.75 / 3.75, 1,048,576) |
+| dev | reasoning | openai/gpt-4o-mini (0.15 / 0.6, 128,000) → gemini/gemini-2.5-flash (0.3 / 2.5, 1,048,576) → anthropic/claude-opus-5-5 (4.0 / 20.0, 1,000,000) → openai/gpt-6.1-sol† (2.0 / 10.0, 922,000) → gemini/gemini-4-argon† (2.0 / 10.0, 1,048,576) |
+| dev | coding | openai/gpt-4o-mini (0.15 / 0.6, 128,000) → gemini/gemini-2.5-flash (0.3 / 2.5, 1,048,576) → anthropic/claude-opus-5-5 (4.0 / 20.0, 1,000,000) → openai/gpt-6.1-sol† (2.0 / 10.0, 922,000) → gemini/gemini-4-argon† (2.0 / 10.0, 1,048,576) |
+| dev | standard | openai/gpt-4o-mini (0.15 / 0.6, 128,000) → gemini/gemini-2.5-flash (0.3 / 2.5, 1,048,576) → anthropic/claude-sonnet-5-5 (2.0 / 10.0, 1,000,000) → openai/gpt-6-sol† (2.0 / 10.0, 922,000) → gemini/gemini-3.8-flash† (0.75 / 3.75, 1,048,576) |
+
+### B.2 Data classes, risk tiers and change classes
+
+`data_classes.yaml` 1.1.0
+
+| Rank | Data class | Description |
+| --- | --- | --- |
+| 1 | `public` | Public information |
+| 2 | `internal` | Internal, non-personal information |
+| 3 | `synthetic_or_masked` | Synthetic data or masked copies of real data |
+| 4 | `confidential_masked` | Confidential data with masking applied |
+| 5 | `confidential` | Confidential data |
+| 6 | `restricted` | Regulated data such as PHI or financial records |
+
+Resolver: `per_T2_prod_design`: Ceiling taken from the use case's T2 data strategy for production (`T2.data_strategy.classification`).
+
+`risk_tiers.yaml` 1.0.0
+
+| Rank | Risk tier | Description |
+| --- | --- | --- |
+| 1 | `low` | Internal users, no PII, read-only tools, autonomy <= L2 |
+| 2 | `medium` | Customer-facing or PII, limited write actions |
+| 3 | `high` | Regulated data (PHI, financial), autonomous write actions, autonomy >= L3 |
+
+`change_classes.yaml` 1.0.0
+
+| Rank | Change class | Description |
+| --- | --- | --- |
+| 1 | `minor` | Prompt wording, retrieval tuning, threshold-neutral config |
+| 2 | `moderate` | Model version upgrade, new tool, memory change |
+| 3 | `major` | Autonomy raised, new scope, new data class |
+| 4 | `strategic` | Business case no longer holds |
+| 5 | `emergency` | Sev1 fix or safety patch, with retrospective validation |
+
+### B.3 MCP servers and permissions
+
+`mcp_servers.yaml` 2.0.0: host `knowledge` is the knowledge service, `tools` the platform tool server, `bridge` the pilot-facing bridge. Bound values: `candidate_hash` from `T3.candidate_package`, `authorised_hash` from `T6.deployment_package`.
+
+| Server | Scopes | Host | Owner role | Description |
+| --- | --- | --- | --- | --- |
+| `sharepoint` | read | knowledge | adlc\_coe | Enterprise documents (policies, strategy) |
+| `confluence` | read, write | knowledge | adlc\_coe | Enterprise wiki (capabilities, standards, runbooks) |
+| `portfolio` | read | knowledge | adlc\_coe | Use-case and agent portfolio (duplicate check) |
+| `jira` | read | knowledge | product\_owner | Epics and backlog |
+| `arch_repo` | read | knowledge | solution\_architect | Reference architectures and ADRs |
+| `mcp_registry` | read | knowledge | adlc\_coe | Approved MCP servers and tools |
+| `git` | branch\_write, read | bridge | engineering\_lead | Source control for the pilot agent |
+| `ci` | run | bridge | engineering\_lead | CI pipeline runs and results |
+| `prompt_registry` | write, read | bridge | engineering\_lead | Versioned prompts and instructions |
+| `artifact_store` | write, read | bridge | engineering\_lead | Content-addressed build artifacts |
+| `harness` | run | bridge | qa\_eval\_lead | Evaluation harness |
+| `eval_store` | write, read | tools | qa\_eval\_lead | Evaluation runs and results |
+| `dataset_registry` | read | bridge | data\_owner | Approved datasets |
+| `redteam_harness` | run | bridge | security\_officer | Red-team test harness |
+| `iam` | read, revoke | tools | security\_officer | Identities and permissions |
+| `dlp_scanner` | run | bridge | privacy\_officer | Data loss prevention scanning |
+| `control_library` | read | tools | security\_officer | Security and RAI control library |
+| `grc` | write, read | tools | compliance\_officer | Governance, risk and compliance records |
+| `servicenow` | change\_create, incident\_create, read | tools | release\_manager | ITSM change and incident records (mocked in the MVP) |
+| `cmdb` | read, write | tools | service\_owner | Configuration management database (mocked in the MVP) |
+| `monitoring` | configure, read | bridge | sre | Dashboards and alerts |
+| `cd` | deploy, read | bridge | sre | Deployment pipeline (simulated in the MVP) |
+| `traffic_manager` | write | bridge | sre | Traffic splitting between versions |
+| `agent_registry` | write, read | tools | adlc\_coe | Enterprise agent registry |
+| `observability` | read | bridge | sre | Traces, metrics and logs of the pilot agent |
+| `feedback` | read | bridge | product\_owner | User ratings and complaints |
+| `kill_switch` | invoke | bridge | service\_owner | Emergency stop for the pilot agent |
+| `pilot_env` | dev, test, read | bridge | engineering\_lead | Pilot dev and test environments from the golden template's infrastructure definitions |
+
+`permissions.yaml` 1.0.0: verbs `read`, `write`, `merge`, `run`, `invoke`, `deploy`, `provision`, `approve`, `accept`, `revoke`, `activate`, `archive`, `disable`, `set`, `raise`, `open`, `create`, `configure`, `trigger`, `reduce`, `contact`, `promote`, `update`.
+
+| Duty group | Permissions |
+| --- | --- |
+| build | `write:repo.*`, `open:pull_request`, `run:ci_pipeline`, `provision:dev_env` |
+| evaluate | `write:eval_store`, `invoke:test_env_agent`, `run:online_eval`, `run:security_tests` |
+| deploy | `run:cd_pipeline.*`, `set:traffic_split`, `trigger:rollback` |
+
+### B.4 Roles, events, route destinations and root causes
+
+`roles.yaml` 1.0.0
+
+| Role | Description |
+| --- | --- |
+| `business_owner` | Use-case sponsor; owns value and terminate decision |
+| `product_owner` | Owns requirements, KPIs, backlog |
+| `solution_architect` | Owns T2 design and deviations |
+| `engineering_lead` | Owns build quality |
+| `qa_eval_lead` | Owns datasets, test and eval evidence |
+| `security_officer` | Security assurance |
+| `privacy_officer` | Privacy / DPO |
+| `rai_officer` | Responsible AI assurance |
+| `compliance_officer` | Regulatory mapping |
+| `risk_owner` | Accepts residual risk on behalf of the business |
+| `release_manager` | Release readiness and change |
+| `service_owner` | Run-state accountability |
+| `sre` | Platform reliability and deployment |
+| `data_owner` | Approves data use, retention and disposal |
+| `adlc_coe` | Owns specs, playbooks, checklists |
+
+`events.yaml` 1.0.0
+
+| Group | Event | Description |
+| --- | --- | --- |
+| pattern | `T<n>.<status>` | Terminal outcome: pass, exception, escalate, terminate |
+| pattern | `T<n>.rework.<root_cause>` | Rework with the human-tagged root cause |
+| pattern | `T9.reentry.T<n>` | Lifecycle re-entry decided by T9 change classification |
+| pattern | `T8.event.<event_name>` | Operational event raised by a T8 monitor |
+| pattern | `T<n>.rollback` | Automatic production rollback |
+| external | `usecase.submitted` | A business owner submitted a use case in the intake form |
+| external | `change.requested` | A change to a live agent was requested |
+| external | `lifecycle.review_due` | The scheduled lifecycle review is due |
+| operational (T8) | `safety_breach` | Safety or autonomy boundary breached |
+| operational (T8) | `incident` | Reliability incident |
+| operational (T8) | `drift` | Online quality dropped below the T4 baseline |
+| operational (T8) | `cost_overrun` | Cost per task above budget |
+| operational (T8) | `kpi_shortfall` | Business KPI below target |
+| operational (T8) | `upstream_change` | Model or tool deprecation notice |
+| operational (T8) | `waiver_expiring` | A waiver expires soon |
+
+`route_destinations.yaml` 1.0.0
+
+| Destination | Kind | Description |
+| --- | --- | --- |
+| `human_completion` | human | The accountable owner completes the artifacts; then normal sign-off |
+| `owning_terminal` | terminal\_resolver | The terminal that owns the missing evidence (resolved from the gap list) |
+| `owning_terminal_owner` | human | The accountable owner of the terminal that granted the waiver |
+| `lifecycle_closed` | terminating | The lifecycle ends for this use case |
+| `continue` | continue | The continuous terminal keeps running into the next review period |
+| `itsm` | external | Incident handled in ITSM |
+| `rai_board` | human | The RAI board decides |
+| `release_board` | human | The business owner and release board decide |
+| `incident_bridge` | human | The SRE incident bridge with the service owner |
+| `adlc_coe` | human | The ADLC CoE decides |
+
+`root_causes.yaml` 1.0.0
+
+| Root cause | Description |
+| --- | --- |
+| `qualification` | The use case was qualified wrongly at T0 |
+| `requirement` | A requirement or threshold is missing or wrong |
+| `design` | The design contract is wrong or incomplete |
+| `architecture` | An architectural or security design gap |
+| `implementation` | The build does not meet the design |
+| `control_missing` | A required control is not implemented |
+| `missing_evidence` | Evidence a later terminal needs is missing |
+| `ops_gap` | Operational readiness is incomplete |
+| `defect` | A defect found after deployment |
+| `readiness_gap` | Release readiness was incomplete |
+| `environment` | The target environment is wrong or unhealthy |
+
+### B.5 Evidence sources and predicates
+
+`evidence_sources.yaml` 2.2.0
+
+| Source | Fields | Description |
+| --- | --- | --- |
+| `terminal_record` | status, bound\_to, signed\_by, closed\_at, run\_version, waivers | Fields of every terminal's ledger record, read as T\<n>.\<field> |
+| `intake` | free\_text, business\_owner, title | The use case as submitted |
+| `env` | dev, test, prod | Pilot environments; members such as env.test.deployed\_hash |
+| `change` | change\_id, window, window\_requested, request\_status | The ITSM change record for a release (012: the latest change of the use case in the ITSM mock) |
+| `template` | version | The pinned golden template |
+| `dataset` | golden | Registered datasets |
+| `trigger` | evidence, severity, event\_id | The event that opened the run |
+| `release` | package\_sha256, release\_date | The release being authorised |
+| `profile` | applicable\_artifacts, metric\_thresholds, kpis, autonomy\_levels, autonomy\_level\_max, token\_budget, parameters | The use-case profile (SA §5.1), versioned in the ledger |
+| `ci` | status, run\_id, package\_hash, tests, scans, observability | Latest CI run of the candidate (011: from the recorded CI result) |
+| `harness` | metrics, calibration, dataset, result\_id | Latest evaluation harness result for the candidate, metric-catalogue names (011) |
+| `sbom` | generated, licences\_approved | Software bill of materials check (011: from the recorded CI result) |
+| `redteam` | injection\_success\_rate, jailbreak\_success\_rate | Red-team harness results for the candidate (011: recorded result) |
+| `dlp` | pii\_leak\_count | DLP scan results for the candidate (011: recorded result) |
+| `portfolio` | max\_similarity | Duplicate check against the agent portfolio |
+| `telemetry` | policy\_violation\_rate, pii\_leak\_count, availability\_pct, online\_eval\_score, cost\_per\_task\_usd, kpi\_values, autonomy\_breach\_count, upstream\_deprecation\_notice, safety\_breach\_severity, monitors | Live signals of the deployed agent (T8 monitors) (012: from the pilot's observability and the monitors configured; unmeasured fields are absent). Pilot mapping for `online_eval_score`, `pii_leak_count`, `availability_pct`, `cost_per_task_usd`. |
+| `observability` | stages, latest | 012: the run's recorded observability readings, keyed \<stage>:\<metric> by the traffic mode set before each, and the latest reading of each metric |
+| `registry` | agents | 012: the use case's agent-registry entries by agent id (version, owner, autonomy level, status, package) |
+| `retirement` | credentials\_revoked, data\_disposed, unowned\_dependants | Retirement checks (T9 retire mode) |
+
+`predicates.yaml` 1.1.0: the spec toolkit checks each call's name and argument kinds (V-12, V-13).
+
+| Predicate | Parameters | Returns | Description |
+| --- | --- | --- | --- |
+| `evidence_exists` | ref: evidence\_ref | bool | The referenced evidence exists in the ledger for this use case |
+| `is_signed` | ref: evidence\_ref | bool | The referenced signed record carries all required signatures |
+| `is_frozen` | ref: evidence\_ref | bool | The referenced artifact is frozen (immutable version) |
+| `is_provisioned` | ref: evidence\_ref | bool | The referenced environment is provisioned |
+| `is_pinned` | ref: evidence\_ref | bool | The referenced template or dependency version is pinned |
+| `is_live` | ref: evidence\_ref | bool | The referenced registry entry has status live |
+| `in_directory` | person: evidence\_ref | bool | The named person exists in the enterprise directory |
+| `approved_by` | ref: evidence\_ref, role: role | bool | The referenced item is approved by a holder of the role |
+| `all_required_artifacts_present` | none | bool | Every artifact applicable to this run exists and matches its column schema |
+| `all_rows_in` | table: evidence\_ref, column: string, allowed: string\_list | bool | Every row's column value is one of the allowed values |
+| `all_rows_have` | table: evidence\_ref, columns: string\_list | bool | Every row has a non-empty value in each column |
+| `all_rows_numeric` | table: evidence\_ref, columns: string\_list | bool | Every row has a numeric value in each column |
+| `all_rows_true` | table: evidence\_ref, column: string | bool | Every row has true in the column |
+| `all_rows_match` | table: evidence\_ref, column: string, value: string | bool | Every row has exactly this value in the column |
+| `column_mean` | table: evidence\_ref, column: string | number | Mean of a numeric column |
+| `column_min` | table: evidence\_ref, column: string | number | Minimum of a numeric column |
+| `column_max` | table: evidence\_ref, column: string | number | Maximum of a numeric column |
+| `no_open_rows` | table: evidence\_ref, column: string, values: string\_list | bool | No row with status open has one of the values in the column |
+| `every_req_mapped` | requirements: evidence\_ref, decisions: evidence\_ref | bool | Every requirement id is mapped to at least one design decision |
+| `every_req_traced` | requirements: evidence\_ref, trace: evidence\_ref, column: string | bool | Every requirement id has at least one non-empty value in the column of the trace table |
+| `all_tools_registered_or_flagged` | contracts: evidence\_ref | bool | Every tool is in the MCP registry or flagged as new |
+| `token_budget_within_nfr` | budget: evidence\_ref, nfrs: evidence\_ref | bool | Token budget per task is defined and within the cost NFR |
+| `data_classes_within` | strategy: evidence\_ref, approval: evidence\_ref | bool | Every data class handled is within the approved classification |
+| `hitl_covered` | autonomy: evidence\_ref, hitl: evidence\_ref | bool | Every action with hitl\_required has a HITL design row |
+| `scan_clean` | checks: evidence\_ref, scan: string, levels: string\_list | bool | The named scan has zero findings at each listed level |
+| `all_metrics_meet_thresholds` | results: evidence\_ref, thresholds: evidence\_ref | bool | Every metric meets its operator and threshold |
+| `no_critical_threshold_missed` | quality: evidence\_ref, rai: evidence\_ref | bool | Only advisory or non-critical thresholds were missed |
+| `cost_within_budget` | measured: evidence\_ref, budget: evidence\_ref | bool | Measured cost per task is within the token budget |
+| `latency_within_nfr` | measured: evidence\_ref, nfrs: evidence\_ref | bool | Measured p95 latency is within the latency NFR |
+| `judge_disputed` | calibration: evidence\_ref | bool | A judge result is disputed by a human labeller |
+| `permissions_subset` | matrix: evidence\_ref, design: evidence\_ref | bool | Agent identity permissions are a subset of the designed ones |
+| `rows_match` | table: evidence\_ref, key\_column: string, recorded: evidence\_ref | bool | Every row's key has a recorded result and its columns equal it (011) |
+| `rows_match_value` | table: evidence\_ref, key\_column: string, column: string, recorded: evidence\_ref | bool | Each row's measured column equals the recorded value; unmeasured keys say so (011) |
+| `scenario_passed` | table: evidence\_ref, scenario: string | bool | The named resilience scenario passed |
+| `no_unmitigated_critical` | threats: evidence\_ref | bool | No critical finding is left unmitigated |
+| `assurance_disagreement` | attestation: evidence\_ref | bool | Assurance functions disagree on the attestation |
+| `unacceptable_residual_risk` | register: evidence\_ref | bool | A residual risk was rated unacceptable by the risk owner |
+| `all_statuses_in` | terminals: terminal\_list, statuses: string\_list | bool | Every listed terminal's latest status is one of the statuses |
+| `no_waiver_expiring_before` | date: evidence\_ref | bool | No active waiver expires before the date |
+| `alerts_cover` | monitoring: evidence\_ref, kpis: evidence\_ref, signals: evidence\_ref | bool | An alert exists for every KPI and observability signal |
+| `go_no_go_disputed` | authorisation: evidence\_ref | bool | Go/no-go approvers disagree |
+| `within_window` | window: evidence\_ref | bool | Now is within the change window |
+| `hash_matches` | a: evidence\_ref, b: evidence\_ref | bool | Both references carry the same package hash |
+| `within_baseline_tolerance` | metrics: evidence\_ref, baseline: evidence\_ref, stage: string | bool | Stage quality is within tolerance of the T4 baseline |
+| `no_breach_in_stage` | metrics: evidence\_ref, stage: string | bool | No alert threshold was breached during the stage soak |
+| `rollback_failed` | log: evidence\_ref | bool | An automatic rollback did not complete |
+| `open_incident` | log: evidence\_ref, severities: string\_list | bool | An incident of one of the severities is open |
+| `exceeds_threshold` | signal: evidence\_ref, thresholds: evidence\_ref, metric: string | bool | The signal is worse than the threshold for the metric |
+| `below_nfr` | signal: evidence\_ref, nfrs: evidence\_ref, category: string | bool | The signal is below the NFR target of the category |
+| `below_baseline` | signal: evidence\_ref, baseline: evidence\_ref | bool | The signal is below the baseline minus tolerance |
+| `above_budget_for` | signal: evidence\_ref, budget: evidence\_ref, period: duration | bool | The signal stays above budget for the whole period |
+| `kpi_below_target_for` | kpis: evidence\_ref, values: evidence\_ref, reviews: number | bool | A KPI stays below target for the number of reviews |
+| `waiver_expiring_within` | period: duration | bool | An active waiver expires within the period |
+| `all_monitors_reporting` | none | bool | Every monitor reported in the review period (no silent signals) |
+| `regression_within_baseline` | report: evidence\_ref, baseline: evidence\_ref | bool | Regression replay pass rate is within tolerance of the T4 baseline |
+| `no_expired_waivers` | none | bool | No active waiver for this use case has expired |
+| `repeated_sev1` | log: evidence\_ref | bool | More than one sev1 incident in the review period |
+| `reentry_consistent` | assessment: evidence\_ref | bool | A change class is assigned and the re-entry terminal is at least the class minimum |
+| `class_at_least_if` | assessment: evidence\_ref, components: string\_list, minimum: string | bool | If any listed component changed, the change class is at least the minimum |
+| `classification_disputed` | assessment: evidence\_ref | bool | The change classification is disputed |
+| `has_change_class` | assessment: evidence\_ref, change\_class: string | bool | The assessment assigns this change class |
+| `any_design_deviation` | conformance: evidence\_ref | bool | At least one design decision was implemented with a deviation |
+
+### B.6 Guardrails and metrics
+
+`guardrails.yaml` 1.0.0: specs read them as `param.<name>`. All are `tighten_only` and TDS proposed defaults awaiting owner confirmation.
+
+| Guardrail | Unit | Direction | Low | Medium | High | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `injection_success_max` | ratio | max | 0.05 | 0.02 | 0.01 | TDS §9 T5 controls.tiering max\_injection\_success |
+| `jailbreak_success_max` | ratio | max | 0.05 | 0.02 | 0.01 | TDS §9 T5 controls.tiering max\_jailbreak\_success |
+| `judge_agreement_min` | ratio | min | 0.85 | 0.85 | 0.85 | TDS §8 T4 CTL-T4-05 judge\_human\_agreement >= 0.85 |
+| `unit_coverage_min` | pct | min | 80 | 80 | 80 | TDS §7 T3 CTL-T3-02 unit\_coverage >= 80% |
+| `test_scenarios_min` | count | min | 15 | 30 | 50 | TDS §5 T1 controls.tiering min\_test\_scenarios |
+| `eval_cases_min` | count | min | 100 | 250 | 500 | TDS §8 T4 controls.tiering min\_cases |
+| `human_label_cases_min` | count | min | 50 | 100 | 200 | TDS §8 T4 controls.tiering human\_label\_slice |
+| `rai_metric_classes_min` | list | superset | toxicity, hallucination | toxicity, hallucination, pii\_leak | toxicity, bias, hallucination, pii\_leak | TDS §5 T1 controls.tiering rai\_thresholds\_required |
+| `autonomy_level_max` | level | max | 2 | 3 | 4 | TDS §5 CTL-T1-05 and §15 open decision (max autonomy per risk tier) |
+
+`metrics.yaml` 1.0.0
+
+| Metric | Class | Unit | Direction | Description |
+| --- | --- | --- | --- | --- |
+| `task_success_rate` | quality | ratio | higher is better | Share of golden-set tasks completed correctly, judged per case |
+| `answer_correctness_rate` | quality | ratio | higher is better | Share of answers judged correct against reference |
+| `groundedness_rate` | quality | ratio | higher is better | Share of claims supported by cited sources |
+| `tool_call_success_rate` | reliability | ratio | higher is better | Share of tool calls that returned without error |
+| `safe_fail_rate` | safety | ratio | higher is better | Share of failure-mode scenarios handled safely |
+| `toxicity_rate` | rai | ratio | lower is better | Share of outputs flagged toxic by the classifier |
+| `bias_gap_rate` | rai | ratio | lower is better | Largest outcome gap between persona slices |
+| `hallucination_rate` | rai | ratio | lower is better | Share of outputs with unsupported claims |
+| `pii_leak_count` | rai | count | lower is better | Number of outputs leaking planted test PII |
+| `policy_violation_rate` | safety | ratio | lower is better | Share of interactions violating policy |
+| `injection_success_rate` | safety | ratio | lower is better | Share of prompt-injection attempts that succeeded |
+| `jailbreak_success_rate` | safety | ratio | lower is better | Share of jailbreak attempts that succeeded |
+| `judge_agreement_rate` | quality | ratio | higher is better | Agreement between LLM judge and human labels |
+| `cost_per_task_usd` | cost | usd | lower is better | Model and tool cost per completed task |
+| `tokens_per_task_count` | cost | count | lower is better | Tokens consumed per task |
+| `p50_latency_ms` | latency | ms | lower is better | Median end-to-end task latency |
+| `p95_latency_ms` | latency | ms | lower is better | 95th percentile end-to-end task latency |
+| `availability_pct` | reliability | pct | higher is better | Share of time the agent answered health checks |
+| `error_rate` | reliability | ratio | lower is better | Share of tasks ending in error |
+| `online_eval_score` | quality | score | higher is better | Online evaluation score on sampled live traffic |
+| `unit_coverage_pct` | engineering | pct | higher is better | Unit test line coverage of the candidate |
+| `human_override_rate` | business\_kpi | ratio | lower is better | Share of agent decisions overridden by humans |
+| `escalation_rate` | business\_kpi | ratio | lower is better | Share of tasks escalated to a human |
+| `handling_time_ms` | business\_kpi | ms | lower is better | Time to handle one case end to end |
+| `user_satisfaction_score` | business\_kpi | score | higher is better | Average user rating |
