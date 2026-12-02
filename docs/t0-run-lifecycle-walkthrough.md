@@ -108,6 +108,8 @@ A T0 run touches about 25 of the platform's 43 tables. Almost every write is an 
 
 The happy path takes UC-0042 from submission to a closed T0 run in eight steps. Steps 1 to 5 run automatically, one after another, in the orchestrator. Step 6 waits for the business owner, and step 7 happens in the same transaction as that decision.
 
+**TriageBot annotations.** Each step ends with a "TriageBot at step N" table. It follows the IT Service Desk Triage reference use case (`data/reference_usecases/it-service-desk.yaml`), the TriageBot that the demo and the TriageBot deck walk through. Each row pairs a part of that submission with the spec section that drives the step, and says what results. Values marked *expected* come from the reference file and the playbooks, not from a recorded run. The step bodies keep the UC-0042 example.
+
 ### Step 0: submission (API)
 
 The business owner, signed in as `jane.owner`, submits "Claims triage assistant" with a 450-character intake text.
@@ -125,6 +127,15 @@ The business owner, signed in as `jane.owner`, submits "Claims triage assistant"
   - `outbox_event`: INSERT `usecase.submitted`, correlation `UC-0042/lifecycle`, payload `{usecase_id, submitted_by}`
 - **Run state:** no T0 run exists yet.
 
+**TriageBot at step 0**
+
+| From the TriageBot submission | Spec that drives it | Result |
+| --- | --- | --- |
+| Name "IT Service Desk Triage" | API rule, not the spec: name 1 to 200 characters | Accepted |
+| Intake text, 611 characters: 14,000 tickets a month from 6,000 employees; 18 resolver groups; 22% reassigned at least once; propose category, priority and resolver group and draft the first reply; analysts keep the final decision; security tickets never closed automatically; success is under 10% reassignments and first assignment within 15 minutes | Stored as the use case's intake, which the spec reads as `intake.free_text` (shared catalogue `evidence_sources`) | Saved on `usecase`; read again at step 2 and step 3 |
+| Submitted by the business owner | `actors.human_roles`: `business_owner` is RACI A for T0, so holds the submitter role for `usecase.submitted` | Submitter allowed; becomes `intake.business_owner` |
+| The submission itself | `trigger.on: usecase.submitted` | Outbox event written; every terminal's active spec is pinned (T0 at 2.0.0) |
+
 ### Step 1: T0 run opened (orchestrator)
 
 The orchestrator polls the outbox, delivers `usecase.submitted`, sees that T0's `trigger.on` lists it, and opens the run.
@@ -138,6 +149,13 @@ The orchestrator polls the outbox, delivers `usecase.submitted`, sees that T0's 
   - `timer`: INSERT `escalate_after`, due in 7 days
   - `outbox_event`: UPDATE `processed_at`; `processed_event`: INSERT
 
+**TriageBot at step 1**
+
+| From the TriageBot submission | Spec that drives it | Result |
+| --- | --- | --- |
+| Event `usecase.submitted` | `trigger.on: [usecase.submitted, T9.reentry.T0, T1.rework.qualification]` | T0 run 1 opens, state **opened** |
+| No risk tier yet: TriageBot's tier is set only when T0 passes | `timeline` read at the default tier `medium`: `expected_duration.medium: 3d`, `reminder_after: 2d`, `escalate_after: 7d` | Due in 3 days; escalation timer at 7 days |
+
 ### Step 2: prerequisites (opened → building)
 
 - **Service:** the orchestrator takes a short lease on the run (`terminal_run.lease_until`) and asks the policy engine to evaluate each prerequisite.
@@ -146,6 +164,14 @@ The orchestrator polls the outbox, delivers `usecase.submitted`, sees that T0's 
   - `PRE-T0-02`: `in_directory(intake.business_owner)`. The business owner is the submitter's account. The directory is the platform's account list, or synthetic evidence when none is configured.
 - **Result:** prerequisites met → state **building**.
 - **Writes:** 2 × `policy_decision`; `terminal_run` UPDATE (state, version + 1, lease cleared); `run_transition`; `run_activity`.
+
+**TriageBot at step 2**
+
+| From the TriageBot submission | Spec that drives it | Result |
+| --- | --- | --- |
+| Intake text of 611 characters | `PRE-T0-01`: `size(intake.free_text) >= 200`, `on_missing: block` | Pass: 611 ≥ 200 |
+| The business owner who submitted | `PRE-T0-02`: `in_directory(intake.business_owner)`, `on_missing: block` | Pass: the account exists |
+| (If either failed) | `on_missing: block` | State **blocked**; today only terminate or the 7-day escalation ends it |
 
 ### Step 3: build (building → checking)
 
@@ -163,6 +189,24 @@ The orchestrator polls the outbox, delivers `usecase.submitted`, sees that T0's 
   - `terminal_run.artifacts` UPDATE; `run_transition`; `run_activity`
 - **With stub agents:** the agent returns the synthetic T0 data set, for example `risk_classification` with tier `medium`.
 
+**TriageBot at step 3**
+
+The agent (`actors.agent`: `t0-intake-agent`, reasoning tier, prompt 1.1.0) turns the intake into the 9 tables of `evidence.artifacts`. It searches SharePoint, Confluence and the portfolio before drafting (`playbooks.grounding`, `tool_scopes`), and only data classed `internal` or lower is returned (`data_access.max_class`).
+
+| From the TriageBot submission | Artifact it feeds | Spec that shapes it | Expected for TriageBot |
+| --- | --- | --- | --- |
+| Name, owner, the ask in one line | `intake_card` | PB-T0-01 T0 intake playbook | Title, sponsor and scope rows, each with `source` and `confidence` |
+| 14,000 tickets a month, 18 resolver groups, 22% reassigned | `business_problem` | PB-T0-01 | Misrouted tickets delay resolution for 6,000 employees; users: first-line analysts |
+| Propose category, priority and group; draft the first reply; analysts decide | `agentic_suitability` | PB-T0-02 agentic suitability rubric (agentic vs RPA vs rules vs classic ML) | Scores `score_1_5` per criterion; a classic classifier is the obvious alternative for routing, so the rationale must say why drafting and lookups need an agent |
+| Under 10% reassignments; first assignment within 15 minutes | `value_hypothesis` | Column schema in `evidence.artifacts` | Reassignment rate: baseline 22%, target under 10%; time to first assignment: target 15 minutes |
+| Internal employees; assistant proposes, analyst decides; security tickets never closed automatically; 14,000 a month | `risk_classification` | PB-T0-03 risk classification (one row per dimension, plus `overall` = highest) | Customer impact, autonomy and data rate `low`; scale rates `high` by the rubric alone (over 10,000 a month) unless the AI policy in the knowledge sources sets the tier. The reference expects `low`, set by the business owner at step 6 |
+| Ticket data, not described in the intake | `data_access` | `data_access.max_class: internal`; PB-T0-01: ask when a fact a mandatory artifact needs is still missing after searching | Searched first; if the owner is not found, a clarification to the business owner (`clarification_sla: 2d`, at most 2 rounds). Reference answer: "Tickets are internal data owned by the IT operations director; personal data is masked." |
+| Security tickets never closed automatically; personal data in tickets | `initial_rai_security` | PB-T0-01 | Concerns: auto-closing security tickets, personal data in free text; mitigations: human approval, masking |
+| Routing data and a reply-drafting step | `feasibility` | PB-T0-01 | Data available from the ticket system; no blocker |
+| Analysts, business owner, IT operations | `raci` | `actors.human_roles` (RACI from the spec) | One accountable role per activity |
+
+If the agent asks a clarification, the run moves to **awaiting\_clarification** and resumes in the same run once answered: it is not a rework.
+
 ### Step 4: controls (checking → reviewing)
 
 - **Service:** the policy engine evaluates each automated control against the artifacts.
@@ -178,6 +222,17 @@ The orchestrator polls the outbox, delivers `usecase.submitted`, sees that T0's 
 - **Result:** blocking controls pass → state **reviewing**. CTL-T0-04's decision is labelled synthetic.
 - **Writes:** 4 × `policy_decision`; `terminal_run.control_results` UPDATE; `run_transition`; `run_activity`.
 
+**TriageBot at step 4**
+
+| Control (`controls.automated`) | What it checks in TriageBot's artifacts | Expected result |
+| --- | --- | --- |
+| CTL-T0-01 `all_required_artifacts_present()`, blocking | All 9 tables exist with the columns `evidence.artifacts` lists | Pass |
+| CTL-T0-02 `all_rows_in(T0.risk_classification, "tier", ["low","medium","high"])`, blocking | Every dimension row, including `scale` and `overall`, carries a valid tier | Pass |
+| CTL-T0-03 `column_mean(T0.agentic_suitability, "score_1_5") >= 3.0`, advisory | The mean suitability score for an assistant that proposes routing and drafts replies | Depends on the agent's scores; a miss is shown but does not block |
+| CTL-T0-04 `portfolio.max_similarity < 0.85`, advisory | Whether a similar triage agent already exists in the portfolio | Labelled synthetic until a portfolio source is connected |
+
+A failed blocking control sends the run back to **building** with the failure in the agent's context (`timeline.max_auto_retries: 3`); past that limit it escalates.
+
 ### Step 5: review (reviewing → awaiting\_sign\_off)
 
 - **Service:** the agent runtime runs the common reviewer. It sees the checklist, the artifacts, the control results and any clarifications, and scores each item.
@@ -185,6 +240,19 @@ The orchestrator polls the outbox, delivers `usecase.submitted`, sees that T0's 
 - **Result:** recommendation `pass` with scores and findings → state **awaiting\_sign\_off**.
 - **Writes:** `agent_attempt`, `model_call`, `checklist_result` (6 rows); `terminal_run.recommendation` UPDATE; `run_transition`; `run_activity`.
 - The run now waits for a person. The orchestrator no longer picks it up.
+
+**TriageBot at step 5**
+
+| Checklist item (`controls.checklist`, `checklists/t0.yaml` 1.0.0) | What the reviewer weighs for TriageBot |
+| --- | --- |
+| CHK-T0-01 Problem is measurable | 22% reassignments across 14,000 tickets a month is a measured baseline |
+| CHK-T0-02 Agentic approach justified over simpler options | Whether a classic classifier would do the routing, and what the agent adds (lookups, drafting the reply) |
+| CHK-T0-03 Value hypothesis has a metric | Reassignment rate under 10%; first assignment within 15 minutes |
+| CHK-T0-04 Risk tier rationale stated | The rationale for each dimension, including why the 14,000-a-month scale does or does not raise the tier |
+| CHK-T0-05 Data sources and owners named | Ticket data and its owner (the IT operations director, from the clarification) |
+| CHK-T0-06 RACI has one A per activity | One accountable role per activity in `raci` |
+
+The reviewer (`actors.reviewer`: `common-terminal-reviewer`) sees the artifacts, control results and clarifications, never the builder's reasoning, and recommends an outcome. The run then waits in **awaiting\_sign\_off**.
 
 ### Step 6: sign-off by the business owner (web app and API)
 
@@ -194,6 +262,15 @@ The orchestrator polls the outbox, delivers `usecase.submitted`, sees that T0's 
   - `authorities.status_rights.human`: pass, rework, exception, terminate
   - `outcome_model.pass.emits`: `[risk_tier, usecase_id]`. `usecase_id` is known. `risk_tier` is not an artifact name, so the pass form asks the business owner to enter it (`medium`).
 - **Result:** decision pass, role `business_owner`, field `risk_tier: medium`. One approver meets the rule, so the run moves to **closed** with final status `pass`.
+
+**TriageBot at step 6**
+
+| From the TriageBot journey | Spec that drives it | Result |
+| --- | --- | --- |
+| The business owner opens the run in the inbox | `authorities.sign_off: {roles: [business_owner], min_approvers: 1}` | Only a `business_owner` may decide; one approval is enough |
+| Decision **pass** (demo step 1) | `authorities.status_rights.human: [pass, rework, exception, terminate]` | Allowed |
+| Risk tier entered on the pass form: `low` (reference `approver_fields.T0`) | `outcome_model.pass.emits: [risk_tier, usecase_id]` | The pass carries `risk_tier: low`; the form refuses a pass without it |
+| (Alternatives) Artifacts wrong, or TriageBot not worth doing | `rework: {route: T0, requires: [owner_comment]}`; `terminate: {set_by: [business_owner], requires: [reason], notify: [adlc_coe]}` | A new T0 run with the comment, or the lifecycle ends |
 
 ### Step 7: close, ledger and hand-off (same transaction as step 6)
 
@@ -206,6 +283,15 @@ The orchestrator polls the outbox, delivers `usecase.submitted`, sees that T0's 
   6. Insert the outcome event `T0.pass` (`outbox_event`) with the ledger key, decision fields, emitted values and who to notify.
 - **Writes also:** `sign_off` INSERT; `terminal_run` UPDATE (state closed, `final_status`, `closed_at`); `run_transition`; `run_activity`.
 - **Next:** the orchestrator delivers `T0.pass`, T1 lists it in its `trigger.on`, and `UC-0042/T1/1` opens with the real tier.
+
+**TriageBot at step 7**
+
+| What TriageBot hands on | Spec that drives it | Result |
+| --- | --- | --- |
+| The signed T0 artifacts | `evidence.ledger: {key: "${usecase_id}/T0/${run_version}", immutable: true, retention: per_tier}` | One immutable ledger record for the use case's T0 run 1 |
+| `risk_tier: low` and the use case id | `outcome_model.pass.emits` | Profile version 1; `usecase.risk_tier = low` |
+| The pass | `outcome_model.pass.route: T1`; shared catalogue `events` pattern `T<n>.<status>` | Event `T0.pass`; T1's `trigger.on` lists it, so T1 run 1 opens |
+| The tier from now on | T1's `timeline` and `controls.tiering`, guardrails such as `test_scenarios_min` | T1 uses `low` values, for example 15 test scenarios instead of 30 for `medium` |
 
 ## State diagram of the T0 run
 
