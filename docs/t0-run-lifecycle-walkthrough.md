@@ -646,3 +646,73 @@ Use when a rule needs a fact that is neither a terminal's artifact nor an existi
 2. The spec bundle from the deployed build is registered. New versions become active and the previous active version is deprecated; unchanged specs are skipped; changed content under an existing version is refused and stops the deploy.
 3. Platform services start only after both succeed.
 4. New use cases pin the new active versions at submission. Use cases already in flight keep their pinned versions until they finish.
+
+## Appendix B: Shared catalogues
+
+The 16 files in `adlc-specs/shared/` hold the enterprise-wide lists that every terminal spec refers to by id. Each catalogue has its own `version`. Registration stores it in the `spec_catalogue` table, and the spec toolkit rejects a spec that names an id missing from a catalogue (mostly rule V-12). At run time, services read the registered copy, never the file.
+
+| Catalogue | What it holds | Read at run time by | Where it touches T0 |
+| --- | --- | --- | --- |
+| `agents.yaml` | Lifecycle agents and the reviewer: implementation (model or stub), model tier, prompt id and version, tool bindings (`tool` → `mcp:<server>:<scope>`) | Agent runtime | `t0-intake-agent` (reasoning tier, prompt 1.1.0, six read tools) and `common-terminal-reviewer`, step 3 and step 5 |
+| `model_tiers.yaml` | Tier names: `reasoning`, `coding`, `standard` | Spec toolkit only (names) | `actors.agent.model_tier: reasoning` |
+| `model_catalogue.yaml` | Per profile (`ADLC_MODEL_PROFILE`), per tier: models in fallback order, prices, token limits, `max_data_class` | Model gateway | Picks T0's model in step 3 and the reviewer's in step 5 |
+| `data_classes.yaml` | Six ranked data classes and resolvers (a ceiling read from evidence) | Agent runtime, model gateway, knowledge service, policy engine | `authorities.data_access.max_class: internal`; the `data_access` artifact's `classification` column |
+| `mcp_servers.yaml` | MCP servers, their scopes, owner role and host process (`knowledge`, `tools`, `bridge`); `bound_values` | Tool gateway, knowledge service | `tool_scopes` for SharePoint, Confluence and portfolio; `playbooks.grounding` |
+| `permissions.yaml` | Permission verbs and duty groups (`build`, `evaluate`, `deploy`) | Spec toolkit only (V-12, V-16) | Verbs in T0's `allow` and `deny` |
+| `roles.yaml` | Human roles | API (sign-in, inbox), orchestrator (notify) | `business_owner` signs off (step 6); RACI roles; `adlc_coe` notified on terminate |
+| `risk_tiers.yaml` | Three ranked risk tiers: `low`, `medium`, `high` | Policy engine, orchestrator (tiered timelines and sign-off) | T0 sets the tier (CTL-T0-02; `risk_tier` emitted on pass); T0's own run uses the default `medium` (gap 4) |
+| `predicates.yaml` | Named checks callable in CEL: name, parameter kinds, return type | Policy engine | `in_directory` (PRE-T0-02), `all_required_artifacts_present`, `all_rows_in`, `column_mean` (CTL-T0-01 to 03) |
+| `evidence_sources.yaml` | Non-terminal sources an expression may read (`intake`, `env`, `change`, ...) and the fields of every terminal record | Policy engine | `intake.free_text`, `intake.business_owner` in the prerequisites (step 2) |
+| `events.yaml` | Event patterns (`T<n>.<status>`, `T<n>.rework.<root_cause>`, `T9.reentry.T<n>`, ...) and external events | Orchestrator, outbox | `trigger.on`: `usecase.submitted`, `T9.reentry.T0`, `T1.rework.qualification`; `T0.pass` on close |
+| `route_destinations.yaml` | Non-terminal destinations and how each is handled (`human`, `terminating`, `external`, ...) | Orchestrator | `escalate` routes to `human_completion` |
+| `root_causes.yaml` | Rework root causes | API (rework form), orchestrator (event name) | `T1.rework.qualification` sends a use case back to T0 |
+| `guardrails.yaml` | Enterprise limits per risk tier, `tighten_only`, referenced as `param.<name>` | Policy engine | Not used by T0; T4, T5 and later controls read them |
+| `metrics.yaml` | Shared metric definitions: class, unit, direction, method | Agent runtime (T1 context), evals | Not used by T0; T1 selects metrics |
+| `change_classes.yaml` | Five ranked change classes for a live agent | Policy engine (change predicates) | Not used by T0; T9 maps each class to a re-entry terminal, `strategic` re-enters at T0 |
+
+### Ranked catalogues: data classes, risk tiers and change classes
+
+Three catalogues carry a `rank`, so a rule can compare values ("at least `moderate`") instead of listing names. A higher rank means more sensitive, more risky or a bigger change.
+
+**Data class versus model clearance.** A terminal sets the most sensitive data its run may contain (`authorities.data_access.max_class`). Each model in `model_catalogue.yaml` carries the most sensitive class it is approved for (`max_data_class`). On every model call, the model gateway skips any model whose clearance ranks lower than the terminal's ceiling and records the skip with the reason `data_class`:
+
+```latex
+\text{rank}(\text{model.max\_data\_class}) \geq \text{rank}(\text{terminal ceiling})
+```
+
+| Rank | Data class | Terminals with this ceiling |
+| --- | --- | --- |
+| 1 | `public` | none |
+| 2 | `internal` | T0, T1, T2, T6 |
+| 3 | `synthetic_or_masked` | T3 |
+| 4 | `confidential_masked` | T4, T5, T8, T9; every model in the catalogue today |
+| 5 | `confidential` | none |
+| 6 | `restricted` | none |
+
+- T0's ceiling is `internal` (rank 2), so any model cleared to `confidential_masked` (rank 4) may run it.
+- T7 uses the resolver `per_T2_prod_design`: the ceiling is the highest class in `T2.data_strategy.classification`. If that is `confidential` or above, no current model qualifies and the attempt ends as model unavailable.
+- Fails closed: an unresolved resolver or unknown class ranks above every class, and a model with no clearance ranks 0.
+- The knowledge service passes the same ceiling to every search, so documents above it are never returned.
+
+**Risk tiers** (`low` 1, `medium` 2, `high` 3). T0 sets the tier in its `risk_classification` artifact and emits it on pass. Later terminals key their timelines, sign-off rules and guardrail values on it (`expected_duration: {low: 2d, medium: 3d, high: 5d}`).
+
+**Change classes** (`minor` 1 to `emergency` 5). Only T9 uses them. T9's spec maps each class to a re-entry terminal (`minor` → T3, `moderate` → T2, `major` → T1, `strategic` → T0, `emergency` → T3 with retrospective T4 and T5). Controls stop a change being classed too low: an autonomy or data-class change must be at least `major`, and a model or tool change at least `moderate`.
+
+### Tools and permissions: how the catalogues meet a terminal's authorities
+
+A tool call passes only if three files agree. The server must offer the scope, the agent's binding must tag the tool with that scope, and the terminal must grant it.
+
+| Layer | File | T0 example |
+| --- | --- | --- |
+| Server offers scopes | `shared/mcp_servers.yaml` | `sharepoint: scopes [read]`; `confluence: scopes [read, write]` |
+| Tool tagged with one scope | `shared/agents.yaml` (agent's `tools`) | `sharepoint_search` → `mcp:sharepoint:read` |
+| Terminal grants scopes | `terminals/T0.yaml` `authorities.tool_scopes` | `mcp:sharepoint:read`, `mcp:confluence:read`, `mcp:portfolio:read` |
+
+- Scopes are names, not levels. Granting `read` does not imply or exclude `write`; each scope is matched exactly (glob patterns allowed). A Confluence write tool would be refused for T0 because T0 grants only `mcp:confluence:read`.
+- `tool_scopes_by_mode` adds scopes only while the run is in that mode.
+- The policy engine decides every call in this order: the actor is bound to this run, `deny`, then `tool_scopes` for `mcp:` requests or `allow` for others, then default deny. Each decision is recorded and traced.
+- An agent gets a knowledge source's tools only when the terminal both grants the scope and lists the source under `playbooks.grounding` (R12).
+
+**`allow`, `deny` and `permissions.yaml`.** These use the action vocabulary (`write:repo`, `deploy:prod`). The spec toolkit checks them: verbs exist (V-12), no permission is in both lists (V-07), and an `allow` list stays within one duty group (V-16, separation of duties). At run time every agent request is an `mcp:` scope, so `tool_scopes` is the effective boundary today. `allow` is not consulted and `deny` entries do not match `mcp:` requests.
+
+**Watch out:** a tool's scope comes from the agent's binding, not from the MCP server. A tool tagged with the wrong scope in `agents.yaml` passes the gate, so review bindings as carefully as `tool_scopes`.
