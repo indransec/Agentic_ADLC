@@ -287,6 +287,25 @@ Humans act through one web application that combines the approval inbox and the 
 - Notifications for MVP: in-app inbox plus email; Teams or ServiceNow approvals later use the same approval API.
 - Every human action writes a `RUN_ACTIVITY` row and a `SIGN_OFF` row where applicable.
 
+### 8.3 Actions and API operations
+
+Each human action is one operation of the approval API. Paths, rights, inputs and answers are in `docs/api-reference.md`, generated from the running API.
+
+| Action (8.1) | Operation |
+| --- | --- |
+| Submit use case | `POST /usecases` |
+| See what is waiting | `GET /inbox` |
+| Answer a clarification | `POST /clarifications/{clarification_id}/answers` |
+| Review and sign off; reject with root cause; terminate | `GET /runs/{run_id}`, then `POST /runs/{run_id}/decisions` |
+| Edit an artifact before approving | `PUT /runs/{run_id}/artifacts/{artifact_id}` (or `.../spreadsheet`, `.../attachments`) |
+| Complete an escalated terminal | `POST /runs/{run_id}/escalation` |
+| Approve or reject a waiver | `POST /waivers/{waiver_id}/decision` |
+| Approve a change request (T6) | `POST /changes/{change_id}/decision` |
+| Confirm or dismiss an event an agent proposed (T8) | `POST /events/proposed/{usecase_id}/{terminal_id}/{run_number}/{event_id}` |
+| Re-queue a dead letter (CoE) | `POST /dead-letters/{event_id}/requeue` |
+| Verify a use case's ledger | `POST /usecases/{usecase_id}/verify` |
+| Approve a stage inside a run (T7) | Not built: `sign_off.stage_approval` is validated in the spec only |
+
 ## 9. Policy, governance and controls
 
 Every rule that can be computed is enforced by a deterministic policy engine, outside the models. Agents are judged by the reviewer agent and decided on by humans, but they cannot bypass a policy, because policies are checked on every action and at every gate.
