@@ -18,6 +18,7 @@ files in this folder are its source, kept here for review and history.
 | `deck.json` | Slide order, sections and typefaces |
 | `deck.css` | Shared theme (palette from `docs/presentation/triagebot-adlc-journey`) |
 | `slides/<id>.html` | One slide each; speaker notes are in the closing `<aside>` |
+| `t0-run-lifecycle-triagebot.pptx` | The deck exported to PowerPoint: all 25 slides with speaker notes (re-export after changing the slides) |
 
 ## Sections
 
