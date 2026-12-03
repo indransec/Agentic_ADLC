@@ -1,0 +1,30 @@
+<section id="run-map" class="alt">
+<p class="eyebrow">The happy path</p>
+<h2 class="title">Eight steps; the platform runs five on its own, Priya acts twice</h2>
+<div class="flow">
+<div class="node n-hum rise" style="--i:0"><p class="nt">submitted</p><p class="ns">0 · Priya</p></div>
+<div class="arrow"></div>
+<div class="node n-plat rise" style="--i:1"><p class="nt">opened</p><p class="ns">1–2 · orchestrator, policy</p></div>
+<div class="arrow"></div>
+<div class="node n-plat rise" style="--i:2"><p class="nt">building</p><p class="ns">3 · intake agent</p></div>
+<div class="arrow"></div>
+<div class="node n-plat rise" style="--i:3"><p class="nt">checking</p><p class="ns">4 · policy engine</p></div>
+<div class="arrow"></div>
+<div class="node n-plat rise" style="--i:4"><p class="nt">reviewing</p><p class="ns">5 · reviewer agent</p></div>
+<div class="arrow"></div>
+<div class="node n-hum rise" style="--i:5"><p class="nt">awaiting sign-off</p><p class="ns">6 · Priya</p></div>
+<div class="arrow"></div>
+<div class="node n-end rise" style="--i:6"><p class="nt">closed · pass</p><p class="ns">7 · ledger → T1</p></div>
+</div>
+<div class="legend">
+<div class="lg"><div class="sw sw-plat"></div><p class="sl">Platform works</p></div>
+<div class="lg"><div class="sw sw-hum"></div><p class="sl">A person acts</p></div>
+<div class="lg"><div class="sw sw-end"></div><p class="sl">Closed and sealed</p></div>
+</div>
+<div class="grid3" style="margin-top:44px">
+<div class="card bar-platform rise" style="--i:7"><p class="card-h">Automatic</p><p class="card-t">Steps 1 to 5 follow each other in the orchestrator, usually within minutes. Nobody is asked anything unless the agent needs a fact.</p></div>
+<div class="card bar-people rise" style="--i:8"><p class="card-h">Waits for a person</p><p class="card-t">At sign-off the run stops and sits in Priya’s inbox. Only a person’s decision can close a run; agents only recommend.</p></div>
+<div class="card rise" style="--i:9;border-top:8px solid var(--pass)"><p class="card-h">Sealed in one go</p><p class="card-t">Step 7 happens in the same database transaction as Priya’s decision: ledger record, risk tier and the event that opens T1.</p></div>
+</div>
+<aside>The run moves through a small, fixed set of states. Blue states are worked by the platform: the orchestrator opens the run and checks the prerequisites, the intake agent builds the artifacts, the policy engine runs the automated controls, and an independent reviewer agent scores the checklist. Orange is where a person acts: Priya submits at the start and decides at the end. Green is the close. The same eight states exist in every terminal; only the YAML differs. Agents never set an outcome. The next slides take each step in turn: on the left what Priya sees, in the middle what the platform does, on the right the YAML lines that drive it.</aside>
+</section>

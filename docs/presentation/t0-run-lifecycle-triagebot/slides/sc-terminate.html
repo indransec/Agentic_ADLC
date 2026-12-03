@@ -1,0 +1,41 @@
+<section id="sc-terminate">
+<p class="eyebrow">Scenario 7 · Terminate</p>
+<h2 class="title">Priya stops TriageBot before any money is spent</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Decision</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Run · UC-0001/T0/1 · Decision</p></div>
+<div class="sbody">
+<div class="opts"><p class="opt">pass</p><p class="opt">rework</p><p class="opt">exception</p><p class="opt sel">terminate</p></div>
+<p class="sl">Reason</p>
+<p class="sv">The ITSM vendor’s own routing module covers this; portfolio check flagged it.</p>
+<p class="btn">Submit decision</p>
+<p class="msg-ok">Decision recorded</p>
+<div class="srow"><p class="sk">Use case UC-0001</p><p class="badge b-esc">terminated</p></div>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Allowed from</p><p class="hv">Sign-off, blocked or escalated</p></div>
+<div class="hrow"><p class="hk">Close</p><p class="hv">Run closes as terminate, with its ledger record</p></div>
+<div class="hrow"><p class="hk">Use case</p><p class="hv">Lifecycle ends; any other open run closes as “lifecycle ended”</p></div>
+<div class="hrow"><p class="hk">Notify</p><p class="hv">The ADLC CoE is notified, as the YAML says</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · outcome_model</p>
+<div class="yaml">
+<p class="yl"><span class="yk">terminate:</span></p>
+<p class="yl">&#160;&#160;set_by: [<span class="yh">business_owner</span>]</p>
+<p class="yl">&#160;&#160;requires: [<span class="yh">reason</span>]</p>
+<p class="yl">&#160;&#160;notify: [<span class="yh">adlc_coe</span>]</p>
+</div>
+<p class="ynote">Stopping early is a good outcome for T0: the record shows why, for the next idea like it.</p>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">sign-off, blocked or escalated</p><p class="st end">closed · terminate</p><p class="st">no T1</p></div>
+<aside>T0 exists precisely so that some ideas stop here. Suppose the portfolio check or the architect’s comment shows that the vendor of the ticketing tool already offers a routing module that does the job. Priya terminates, and the YAML requires a reason and names who is told: the ADLC Centre of Excellence. Only the business owner may terminate. Terminate is available not only at sign-off but also from a blocked or escalated run. The run closes with its own ledger record, the use case’s lifecycle ends, and any other run still open for it is closed as lifecycle ended. Nothing opens T1. The ledger keeps the reason, so the next team with the same idea can find it. The vendor reason is illustrative.</aside>
+</section>

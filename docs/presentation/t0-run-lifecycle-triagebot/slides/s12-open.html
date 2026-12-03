@@ -1,0 +1,46 @@
+<section id="s12-open" class="alt">
+<p class="eyebrow">Steps 1 and 2 · Run opened, prerequisites</p>
+<h2 class="title">The orchestrator opens run 1 and checks what must hold first</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Run page</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Run · UC-0001/T0/1</p></div>
+<div class="sbody">
+<div class="srow"><p class="sk">Terminal</p><p class="sx">T0 · spec 2.0.0</p></div>
+<div class="srow"><p class="sk">State</p><p class="badge b-plat">building</p></div>
+<div class="srow"><p class="sk">Due</p><p class="sx">in 3 days</p></div>
+<p class="sh">Prerequisites (2)</p>
+<div class="srow"><p class="sk">PRE-T0-01 text ≥ 200</p><p class="sx ok">pass</p></div>
+<div class="srow"><p class="sk">PRE-T0-02 owner in directory</p><p class="sx ok">pass</p></div>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Orchestrator</p><p class="hv">Delivers usecase.submitted; T0 lists it, so terminal_run UC-0001/T0/1 opens</p></div>
+<div class="hrow"><p class="hk">Timers</p><p class="hv">Due in 3 days; escalation timer at 7 days</p></div>
+<div class="hrow"><p class="hk">Policy engine</p><p class="hv">Evaluates both prerequisites; 611 ≥ 200 and the account exists</p></div>
+<div class="hrow"><p class="hk">Writes</p><p class="hv">policy_decision × 2, run_transition, run_activity, timer</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · T0.yaml</p>
+<div class="yaml">
+<p class="yl"><span class="yk">prerequisites:</span></p>
+<p class="yl">- id: PRE-T0-01</p>
+<p class="yl">&#160;&#160;condition: <span class="yh">size(intake.free_text)</span></p>
+<p class="yl">&#160;&#160;&#160;&#160;<span class="yh">&gt;= 200</span></p>
+<p class="yl">&#160;&#160;on_missing: block</p>
+<p class="yl">- id: PRE-T0-02</p>
+<p class="yl">&#160;&#160;condition: <span class="yh">in_directory(</span></p>
+<p class="yl">&#160;&#160;&#160;&#160;<span class="yh">intake.business_owner)</span></p>
+<p class="yl"><span class="yk">timeline:</span> {expected_duration:</p>
+<p class="yl">&#160;&#160;{medium: <span class="yh">3d</span>}, escalate_after: <span class="yh">7d</span>}</p>
+</div>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">opened</p><p class="st on">building</p><p class="st">checking</p><p class="st">reviewing</p><p class="st">sign-off</p><p class="st">closed</p></div>
+<aside>The orchestrator polls the outbox, delivers usecase.submitted, and sees that T0’s trigger lists it, so it opens T0 run 1. It reads the timeline to set the due date and the escalation timer. TriageBot has no risk tier yet, because T0 is what sets it, so the orchestrator uses the default tier medium: three days. Then the policy engine evaluates the two prerequisites. They are expressions in the YAML, not code: the intake must be at least 200 characters, and the business owner must exist in the directory. Both pass, so the run moves to building. Every evaluation is written to the policy decision log with its inputs, so anyone can see later why the run was allowed to start. If either had failed, on_missing: block would have stopped the run; that is scenario 2.</aside>
+</section>

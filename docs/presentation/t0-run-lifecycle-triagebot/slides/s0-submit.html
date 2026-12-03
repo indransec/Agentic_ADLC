@@ -1,0 +1,45 @@
+<section id="s0-submit">
+<p class="eyebrow">Step 0 · Submission</p>
+<h2 class="title">Priya describes the problem; the platform pins every spec</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · New use case</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Work › New use case</p></div>
+<div class="sbody">
+<p class="sl">Name</p>
+<p class="sv">IT Service Desk Triage</p>
+<p class="sl">Describe the problem, the people involved and the outcome you want</p>
+<p class="sv">The IT service desk receives about 14,000 tickets a month … 22% are reassigned … fewer than 10% reassignments …</p>
+<p class="btn">Submit</p>
+<p class="msg-ok">Submitted as UC-0001 · T0 opens</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood · API</p>
+<div class="hood">
+<div class="hrow"><p class="hk">POST /usecases</p><p class="hv">Session checked; name 1–200 characters; Priya holds a submitter role</p></div>
+<div class="hrow"><p class="hk">usecase</p><p class="hv">UC-0001 saved with the intake text; risk tier still empty</p></div>
+<div class="hrow"><p class="hk">usecase_spec_pin</p><p class="hv">Active T0–T9 versions fixed for TriageBot (T0 at 2.0.0)</p></div>
+<div class="hrow"><p class="hk">outbox_event</p><p class="hv">usecase.submitted written in the same transaction</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · T0.yaml</p>
+<div class="yaml">
+<p class="yl"><span class="yk">trigger:</span></p>
+<p class="yl">&#160;&#160;<span class="yk">on:</span> [<span class="yh">usecase.submitted</span>,</p>
+<p class="yl">&#160;&#160;&#160;&#160;T9.reentry.T0,</p>
+<p class="yl">&#160;&#160;&#160;&#160;T1.rework.qualification]</p>
+<p class="yl"><span class="yk">actors:</span></p>
+<p class="yl">&#160;&#160;<span class="yk">human_roles:</span></p>
+<p class="yl">&#160;&#160;&#160;&#160;- {role: <span class="yh">business_owner</span>,</p>
+<p class="yl">&#160;&#160;&#160;&#160;&#160;&#160;&#160;raci: <span class="yh">A</span>}</p>
+</div>
+<p class="ynote">Who may submit is not coded: it is the accountable role of the terminal that usecase.submitted opens.</p>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st">no run yet</p></div>
+<aside>Priya opens New use case in the Work menu, gives the use case a name and describes the problem in her own words; there is no form of fields to fill. When she submits, the API checks her session and that she may submit. That right is not hard-coded: it is the accountable role of whichever terminal the usecase.submitted event opens, here business_owner from T0’s RACI. In one transaction the API saves the use case, pins the currently active version of every terminal spec to it, and writes the usecase.submitted event to the outbox. From now on TriageBot runs on these pinned versions, even if the CoE publishes new ones tomorrow. No T0 run exists yet; the orchestrator creates it when it delivers the event. The use case number here is illustrative.</aside>
+</section>

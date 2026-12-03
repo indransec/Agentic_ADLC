@@ -1,0 +1,45 @@
+<section id="sc-escalate" class="alt">
+<p class="eyebrow">Scenario 4 · Escalation</p>
+<h2 class="title">When the platform cannot finish, a person completes the run</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Escalation</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Inbox › Escalations (1)</p></div>
+<div class="sbody">
+<p class="sl">The agents could not finish this run. Supply the artifacts; the run then goes to normal sign-off.</p>
+<p class="sh">Artifacts to complete</p>
+<div class="srow"><p class="sk">risk_classification</p><p class="sx">edit table</p></div>
+<div class="srow"><p class="sk">data_access</p><p class="sx">edit table</p></div>
+<p class="btn">Complete escalation</p>
+<p class="msg-ok">Escalation completed</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Why it escalates</p><p class="hv">3 retries used, budget or model limit hit, clarification limit, or 7 days passed</p></div>
+<div class="hrow"><p class="hk">Orchestrator</p><p class="hv">Run → escalated; timers stop; escalation event written</p></div>
+<div class="hrow"><p class="hk">POST /runs/…/escalation</p><p class="hv">An accountable role supplies the tables, as human versions</p></div>
+<div class="hrow"><p class="hk">Then</p><p class="hv">Normal sign-off; the decision rules are unchanged</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · outcome, timeline</p>
+<div class="yaml">
+<p class="yl"><span class="yk">outcome_model:</span></p>
+<p class="yl">&#160;&#160;escalate:</p>
+<p class="yl">&#160;&#160;&#160;&#160;route: <span class="yh">human_completion</span></p>
+<p class="yl"><span class="yk">timeline:</span></p>
+<p class="yl">&#160;&#160;escalate_after: <span class="yh">7d</span></p>
+<p class="yl">&#160;&#160;max_auto_retries: <span class="yh">3</span></p>
+<p class="yl">&#160;&#160;max_clarification_rounds: 2</p>
+<p class="yl"><span class="yk">actors.human_roles:</span></p>
+<p class="yl">&#160;&#160;business_owner, raci: <span class="yh">A</span></p>
+</div>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">any open state</p><p class="st onx">escalated</p><p class="st onh">sign-off</p><p class="st">closed</p></div>
+<aside>Escalation is the platform admitting it cannot finish on its own, and handing over cleanly instead of looping. It happens when automatic retries are used up, the agent hits its token budget or no model is available, the clarification limit or deadline passes, or the seven-day escalate_after timer fires. The run goes to escalated from whatever state it was in, its timers stop and an escalation event is written. The YAML routes it to human completion: an accountable role, for T0 the business owner, opens the escalation page, fills or corrects the tables, and completes it. The run then goes to the normal sign-off, with the same decision rules. One open bug: completing an escalation does not re-run the automated controls today, so sign-off can show the control results from before the escalation.</aside>
+</section>

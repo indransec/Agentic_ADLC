@@ -1,0 +1,42 @@
+<section id="sc-exception" class="alt">
+<p class="eyebrow">Scenario 6 · Exception</p>
+<h2 class="title">Go on to T1 with a known gap, under a waiver someone else approves</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Decision, then Waiver</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Run › Decision · exception</p></div>
+<div class="sbody">
+<p class="sl">Waiver owner</p><p class="sv">IT operations director</p>
+<p class="sl">Expiry</p><p class="sv">[date]</p>
+<p class="sl">Compensating control</p><p class="sv">Masked sample data only until access is approved</p>
+<p class="sl">Waiver page · second business owner</p>
+<p class="btn-plat">Record waiver decision</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Gap</p><p class="hv">Access to ticket data is still “requested”, not approved</p></div>
+<div class="hrow"><p class="hk">POST …/decisions</p><p class="hv">Opens a waiver; run waits, waiver pending</p></div>
+<div class="hrow"><p class="hk">POST /waivers/…/decision</p><p class="hv">An accountable role, never the proposer; approval closes the run as exception</p></div>
+<div class="hrow"><p class="hk">Later</p><p class="hv">T6 blocks release if the waiver expires first</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · outcome_model</p>
+<div class="yaml">
+<p class="yl"><span class="yk">exception:</span></p>
+<p class="yl">&#160;&#160;route: <span class="yh">T1</span></p>
+<p class="yl">&#160;&#160;requires: [<span class="yh">waiver_owner</span>,</p>
+<p class="yl">&#160;&#160;&#160;&#160;<span class="yh">expiry</span>,</p>
+<p class="yl">&#160;&#160;&#160;&#160;<span class="yh">compensating_control</span>]</p>
+<p class="yl"># no emits on this branch</p>
+</div>
+<p class="ynote">On this branch a T0 exception sets no risk tier, so later terminals use medium. The fix is on fix/prerequisite-status-lint.</p>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st onh">sign-off · waiver pending</p><p class="st end">closed · exception</p><p class="st on">T1 opens</p></div>
+<aside>Sometimes the business wants to go on despite a known gap. Here, access to the ticket data has been requested but not yet approved, and Priya does not want T1 to wait for it. She chooses exception. The YAML demands three things: who owns the waiver, when it expires, and what compensating control applies meanwhile, here using masked sample data only. The run stays at sign-off with a pending waiver, and a different holder of an accountable role must approve it; the proposer can never approve their own waiver. Approval closes the run as exception and routes to T1, like a pass. The waiver is not forgotten: T6 refuses a release while any waiver expires before the release date, and T8 warns 14 days before expiry. One limitation on this branch: T0’s exception emits nothing, so TriageBot’s risk tier is not set and later terminals fall back to medium; the fix, where an exception emits what a pass emits, is on the fix/prerequisite-status-lint branch. The expiry date is a placeholder.</aside>
+</section>

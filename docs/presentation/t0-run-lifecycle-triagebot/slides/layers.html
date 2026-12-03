@@ -1,0 +1,23 @@
+<section id="layers" class="alt">
+<p class="eyebrow">Process, people, technology</p>
+<h2 class="title">Three layers run every terminal: the YAML decides, the platform acts, people judge</h2>
+<div class="grid3">
+<div class="card bar-yaml rise" style="--i:0">
+<p class="card-tag tag-yaml">Process · the spec</p>
+<p class="card-h" style="margin-top:10px">adlc-specs/terminals/T0.yaml</p>
+<p class="card-t">What opens the run, what must hold first, which agent works with which tools and data, which checks run, who signs off, where each outcome goes and how long it may take. Versioned and pinned to TriageBot at submission.</p>
+</div>
+<div class="card bar-platform rise" style="--i:1">
+<p class="card-tag tag-platform">Technology · the platform</p>
+<p class="card-h" style="margin-top:10px">Six services, no T0 code</p>
+<p class="card-t">API, orchestrator, policy engine, agent runtime, spec registry, ledger. They read the pinned spec and act; nothing in them names T0, a control or a threshold.</p>
+</div>
+<div class="card bar-people rise" style="--i:2">
+<p class="card-tag tag-people">People · the web app</p>
+<p class="card-h" style="margin-top:10px">Inbox, run page, journey</p>
+<p class="card-t">Priya submits, answers questions, reviews the evidence and decides. Every decision goes through the API, is checked against the spec and is written to the ledger.</p>
+</div>
+</div>
+<p class="callout callout-plat rise" style="--i:3">Change the YAML and the next use case behaves differently, with no code release. Running use cases keep the version they started with.</p>
+<aside>Three layers work together in every terminal run. The process is a YAML file per terminal; it says everything about how T0 behaves. The platform is six generic services: they read whichever spec version the use case pinned and act on it, and none of them contains T0-specific logic. People work only through the web app, which shows what the API allows and sends every decision back through the API, where it is checked against the same spec. The practical consequence for the business: changing how T0 works is a reviewed configuration change, not a software release, and it never changes a run already in flight.</aside>
+</section>

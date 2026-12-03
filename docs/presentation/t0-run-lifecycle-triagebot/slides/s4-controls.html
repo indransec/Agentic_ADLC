@@ -1,0 +1,44 @@
+<section id="s4-controls" class="alt">
+<p class="eyebrow">Step 4 · Automated controls</p>
+<h2 class="title">Rules, not opinions: four checks the policy engine runs on the tables</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Control results</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Run · UC-0001/T0/1</p></div>
+<div class="sbody">
+<p class="sh">Control results</p>
+<div class="srow"><p class="sk">CTL-T0-01 all tables present</p><p class="sx ok">pass</p></div>
+<div class="srow"><p class="sk">CTL-T0-02 tier is low, medium or high</p><p class="sx ok">pass</p></div>
+<div class="srow"><p class="sk">CTL-T0-03 suitability ≥ 3.0 · advisory</p><p class="sx ok">pass</p></div>
+<div class="srow"><p class="sk">CTL-T0-04 no duplicate agent · advisory</p><p class="sx warn">pass · synthetic</p></div>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood · policy engine</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Evaluates</p><p class="hv">Each rule is CEL over the run’s evidence; predicates come from a shared catalogue</p></div>
+<div class="hrow"><p class="hk">Blocking fails</p><p class="hv">Back to building with the failure in the agent’s context (scenario 3)</p></div>
+<div class="hrow"><p class="hk">Advisory fails</p><p class="hv">Shown to Priya; never blocks</p></div>
+<div class="hrow"><p class="hk">Synthetic label</p><p class="hv">No portfolio source yet, so CTL-T0-04 reads labelled sample data</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · controls.automated</p>
+<div class="yaml">
+<p class="yl">- id: CTL-T0-01</p>
+<p class="yl">&#160;&#160;rule: <span class="yh">all_required_</span></p>
+<p class="yl">&#160;&#160;&#160;&#160;<span class="yh">artifacts_present()</span></p>
+<p class="yl">&#160;&#160;severity: <span class="yh">blocking</span></p>
+<p class="yl">- id: CTL-T0-02</p>
+<p class="yl">&#160;&#160;rule: all_rows_in(</p>
+<p class="yl">&#160;&#160;&#160;&#160;T0.risk_classification,</p>
+<p class="yl">&#160;&#160;&#160;&#160;"tier", [low, medium, high])</p>
+<p class="yl">- id: CTL-T0-03 … <span class="yh">advisory</span></p>
+</div>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">opened</p><p class="st done">building</p><p class="st on">checking</p><p class="st">reviewing</p><p class="st">sign-off</p><p class="st">closed</p></div>
+<aside>Before any judgement, deterministic rules. The policy engine evaluates the four automated controls from the YAML against the nine tables. The first two are blocking: every mandatory table must be present with its columns, and every row of the risk classification must carry a valid tier. The other two are advisory: the mean agentic suitability score should be at least 3 of 5, and no similar agent should already exist in the portfolio. Advisory results are shown to Priya but never stop the run. The portfolio check reads synthetic sample data today because no portfolio system is connected, and the platform labels that decision synthetic wherever people see it. Results shown are the expected ones for TriageBot, not a recorded run. All four pass, so the run moves to reviewing.</aside>
+</section>

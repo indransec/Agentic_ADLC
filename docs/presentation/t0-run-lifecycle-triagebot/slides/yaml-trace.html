@@ -1,0 +1,18 @@
+<section id="yaml-trace" class="alt">
+<p class="eyebrow">Recap · How the YAML drove this run</p>
+<h2 class="title">Every decision in TriageBot’s T0 run traces to a line of the spec</h2>
+<table class="tbl" style="font-size:24px">
+<tr class="tbl-head"><th style="width:26%">YAML line</th><th style="width:42%">What happened for TriageBot</th><th style="width:32%">Recorded in</th></tr>
+<tr><td>trigger.on</td><td>usecase.submitted opened run 1</td><td>terminal_run, run_transition</td></tr>
+<tr><td>timeline (medium)</td><td>Due in 3 days; escalation timer at 7 days</td><td>timer</td></tr>
+<tr><td>prerequisites</td><td>611 characters ≥ 200; owner found</td><td>policy_decision × 2</td></tr>
+<tr><td>actors, playbooks, authorities</td><td>Reasoning-tier agent, 3 playbooks, internal data, read-only tools</td><td>model_call, tool_call, knowledge_retrieval</td></tr>
+<tr><td>evidence.artifacts</td><td>9 tables, version 1 by the agent</td><td>artifact_version, content_blob</td></tr>
+<tr><td>controls.automated</td><td>4 rules passed; one labelled synthetic</td><td>policy_decision × 4</td></tr>
+<tr><td>controls.checklist</td><td>6 items scored; recommends pass</td><td>checklist_result</td></tr>
+<tr><td>sign_off, status_rights</td><td>Only Priya’s role could decide; one approval enough</td><td>sign_off</td></tr>
+<tr><td>outcome_model.pass</td><td>Risk tier low emitted; T1 opened</td><td>ledger_record, outbox_event</td></tr>
+</table>
+<p class="callout callout-plat rise" style="--i:1">Not one of these lines exists in platform code. Engineers change services; the CoE changes YAML.</p>
+<aside>This recap is the engineer’s view of the whole happy path on one page. Each row is a line of T0.yaml, what it caused in TriageBot’s run, and where the platform recorded it. Read down the right-hand column and you have the audit trail an assessor would ask for: why the run started, what the agent was allowed to do and what it did, which rules it met, who decided and what was handed on. The point for the business is that the left-hand column is configuration owned by the ADLC CoE. To change T0, for example to add a control that every data source has an owner, the CoE edits the YAML, raises its version, and the validator and registry do the rest; no service changes.</aside>
+</section>

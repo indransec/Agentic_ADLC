@@ -1,0 +1,17 @@
+<section id="spec-map">
+<p class="eyebrow">Inside T0.yaml (version 2.0.0)</p>
+<h2 class="title">Nine sections, each read by one service at one moment</h2>
+<table class="tbl" style="font-size:24px">
+<tr class="tbl-head"><th style="width:20%">Spec section</th><th style="width:38%">What it says for TriageBot</th><th style="width:20%">Read by</th><th style="width:22%">When</th></tr>
+<tr><td>trigger</td><td>Open on usecase.submitted (and on re-entry or rework)</td><td>Orchestrator</td><td>Step 1, opening</td></tr>
+<tr><td>prerequisites</td><td>Intake ≥ 200 characters; owner is in the directory</td><td>Policy engine</td><td>Step 2</td></tr>
+<tr><td>actors</td><td>t0-intake-agent (reasoning tier), reviewer, RACI</td><td>Agent runtime, API</td><td>Steps 3, 5, 6</td></tr>
+<tr><td>authorities</td><td>Tools, data ceiling internal, sign-off by business owner</td><td>Policy engine, API</td><td>Every tool call; step 6</td></tr>
+<tr><td>playbooks</td><td>3 procedures; SharePoint, Confluence, portfolio scopes</td><td>Agent runtime</td><td>Step 3</td></tr>
+<tr><td>controls</td><td>4 automated rules; 6 checklist items</td><td>Policy engine, reviewer</td><td>Steps 4, 5</td></tr>
+<tr><td>evidence</td><td>9 mandatory tables; ledger key</td><td>Agent, policy engine, ledger</td><td>Steps 3, 4, 7</td></tr>
+<tr><td>outcome_model</td><td>pass → T1 emitting risk_tier; rework, exception, terminate</td><td>API, orchestrator</td><td>Steps 6, 7</td></tr>
+<tr><td>timeline</td><td>3 days (medium), escalate after 7 days, 3 reworks, 3 retries</td><td>Orchestrator timers</td><td>Whole run</td></tr>
+</table>
+<aside>This is the map from the YAML file to the platform. Every top-level section of T0.yaml is read by exactly one or two services, at a known step. The trigger tells the orchestrator which events open a run. Prerequisites and controls are expressions evaluated by the policy engine. Actors and playbooks configure the agent runtime: which agent, which model tier, which procedures and which knowledge scopes. Authorities are enforced twice: on every agent tool call by the policy engine and at sign-off by the API. Evidence lists the tables the agent must return and the ledger key. The outcome model tells the API which decisions are allowed and what each needs, and tells the orchestrator where each goes. Timeline drives due dates, timers and limits. A few fields are declared but not yet used at run time: subagents, reminder_after, ledger retention and the escalate rule itself, which the orchestrator hard-wires today.</aside>
+</section>

@@ -1,0 +1,44 @@
+<section id="sc-retry">
+<p class="eyebrow">Scenario 3 · Automatic retry</p>
+<h2 class="title">The agent writes an invalid tier; a blocking control sends it back</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Run page, Activity</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Run · UC-0001/T0/1 · Activity</p></div>
+<div class="sbody">
+<p class="sh">Control results</p>
+<div class="srow"><p class="sk">CTL-T0-02 tier valid</p><p class="sx bad">fail</p></div>
+<p class="sl">risk_classification row 3: tier is ‘critical’, not one of low, medium, high</p>
+<div class="srow"><p class="sk">checking → building</p><p class="sx">retry 1 of 3</p></div>
+<div class="srow"><p class="sk">risk_classification</p><p class="sx">agent v2</p></div>
+<div class="srow"><p class="sk">CTL-T0-02 tier valid</p><p class="sx ok">pass</p></div>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Policy engine</p><p class="hv">all_rows_in fails on row 3 and says why</p></div>
+<div class="hrow"><p class="hk">Orchestrator</p><p class="hv">Back to building; the failure goes into the agent’s next context</p></div>
+<div class="hrow"><p class="hk">Agent</p><p class="hv">Corrects the row; version 2 of the table is stored beside version 1</p></div>
+<div class="hrow"><p class="hk">Limit</p><p class="hv">After 3 failed retries the run escalates (scenario 4)</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · controls, timeline</p>
+<div class="yaml">
+<p class="yl">- id: CTL-T0-02</p>
+<p class="yl">&#160;&#160;rule: all_rows_in(</p>
+<p class="yl">&#160;&#160;&#160;&#160;T0.risk_classification,</p>
+<p class="yl">&#160;&#160;&#160;&#160;"tier", [low, medium, high])</p>
+<p class="yl">&#160;&#160;severity: <span class="yh">blocking</span></p>
+<p class="yl"><span class="yk">timeline:</span></p>
+<p class="yl">&#160;&#160;max_auto_retries: <span class="yh">3</span></p>
+</div>
+<p class="ynote">Nobody is asked: people only see the run once it is right, with the history kept.</p>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">building</p><p class="st onx">checking · fail</p><p class="st done">building</p><p class="st done">checking · pass</p><p class="st">reviewing</p></div>
+<aside>Agents make mistakes, so the platform checks before people spend time. Here the agent rates one dimension of the risk classification as critical, which is not a tier the platform knows. The blocking control CTL-T0-02 fails and the policy engine says exactly which row and why. The orchestrator sends the run back to building and puts that failure into the agent’s next context; the agent corrects the row, the corrected table is stored as version 2 beside version 1, and the controls run again and pass. Priya is not involved; she sees the run only when it reaches her, and the activity tab keeps the whole story. The YAML caps it at three automatic retries; after that, the run escalates to a person rather than looping. Advisory controls never cause a retry.</aside>
+</section>

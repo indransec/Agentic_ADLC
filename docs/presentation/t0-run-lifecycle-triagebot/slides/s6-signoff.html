@@ -1,0 +1,46 @@
+<section id="s6-signoff" class="alt">
+<p class="eyebrow">Step 6 · Sign-off</p>
+<h2 class="title">Priya reviews the evidence on one page and decides</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Inbox, then run page</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Inbox › Sign-offs (1) › Run</p></div>
+<div class="sbody">
+<p class="sh">Decision</p>
+<p class="sl">Outcome</p>
+<div class="opts"><p class="opt sel">pass</p><p class="opt">rework</p><p class="opt">exception</p><p class="opt">terminate</p></div>
+<p class="sl">Risk tier</p>
+<p class="sv">low</p>
+<p class="btn">Submit decision</p>
+<p class="msg-ok">Decision recorded</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood · API</p>
+<div class="hood">
+<div class="hrow"><p class="hk">GET /runs/{run_id}</p><p class="hv">Builds the form from the pinned spec: what Priya may decide, what each outcome needs</p></div>
+<div class="hrow"><p class="hk">POST …/decisions</p><p class="hv">Checks her role, the version she saw, the required fields</p></div>
+<div class="hrow"><p class="hk">Disagreeing?</p><p class="hv">Differing from the reviewer needs a reason</p></div>
+<div class="hrow"><p class="hk">Writes</p><p class="hv">sign_off row; one approver meets the rule, so the run closes</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · authorities, outcomes</p>
+<div class="yaml">
+<p class="yl"><span class="yk">sign_off:</span> {roles:</p>
+<p class="yl">&#160;&#160;[<span class="yh">business_owner</span>],</p>
+<p class="yl">&#160;&#160;min_approvers: <span class="yh">1</span>}</p>
+<p class="yl"><span class="yk">status_rights:</span> {human: [pass,</p>
+<p class="yl">&#160;&#160;rework, exception, terminate]}</p>
+<p class="yl"><span class="yk">outcome_model:</span></p>
+<p class="yl">&#160;&#160;pass: {route: <span class="yh">T1</span>,</p>
+<p class="yl">&#160;&#160;&#160;&#160;emits: [<span class="yh">risk_tier</span>, usecase_id]}</p>
+</div>
+<p class="ynote">risk_tier is not a table, so the form asks Priya to type it.</p>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">opened</p><p class="st done">building</p><p class="st done">checking</p><p class="st done">reviewing</p><p class="st onh">sign-off</p><p class="st">closed</p></div>
+<aside>The run appears in Priya’s inbox under Sign-offs, because her role is the one the YAML names for sign-off. She opens the run page, which puts everything on one screen: the nine tables with their versions, the reviewer’s recommendation and findings, the control results, and tabs for prerequisites, citations, clarifications and the timeline. She can correct a table before deciding; that adds a human version and re-runs the controls. The decision form is built from the pinned spec: the four outcomes the YAML grants people, and the fields each needs. A pass must carry the values T0 hands forward; risk_tier is not one of the tables, so the form asks her to type it, and she enters low. The API checks her role and that nobody changed the run since she opened it. One approver is enough for T0, so the run closes. Note: nothing compares the tier she types with the risk classification table; that is an open point at the end.</aside>
+</section>

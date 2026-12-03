@@ -1,0 +1,42 @@
+<section id="sc-blocked" class="alt">
+<p class="eyebrow">Scenario 2 · Blocked</p>
+<h2 class="title">A one-line intake fails the first prerequisite and the run cannot start</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Run page</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Inbox › Blocked runs (1) › Run</p></div>
+<div class="sbody">
+<div class="srow"><p class="sk">State</p><p class="badge b-esc">blocked</p></div>
+<p class="msg-err">Blocked by an unmet prerequisite (see Prerequisites). Supply the evidence, or terminate the run below.</p>
+<div class="srow"><p class="sk">PRE-T0-01 text ≥ 200</p><p class="sx bad">fail · 41</p></div>
+<div class="srow"><p class="sk">PRE-T0-02 owner in directory</p><p class="sx ok">pass</p></div>
+<div class="opts"><p class="opt sel">terminate</p></div>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Intake</p><p class="hv">“Use AI to make ticket triage smarter.” 41 characters</p></div>
+<div class="hrow"><p class="hk">Policy engine</p><p class="hv">PRE-T0-01 is false; the reason is stored with its inputs</p></div>
+<div class="hrow"><p class="hk">Orchestrator</p><p class="hv">opened → blocked; the run shows in the owner’s inbox</p></div>
+<div class="hrow"><p class="hk">Way out today</p><p class="hv">Terminate, or the 7-day escalation; no intake edit yet</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · prerequisites</p>
+<div class="yaml">
+<p class="yl">- id: PRE-T0-01</p>
+<p class="yl">&#160;&#160;evidence_ref: intake.free_text</p>
+<p class="yl">&#160;&#160;condition: size(</p>
+<p class="yl">&#160;&#160;&#160;&#160;intake.free_text) &gt;= <span class="yh">200</span></p>
+<p class="yl">&#160;&#160;on_missing: <span class="yh">block</span></p>
+<p class="yl">&#160;&#160;# warn would let it run</p>
+</div>
+<p class="ynote">The threshold is in the YAML: the CoE can change it without a release.</p>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">opened</p><p class="st onx">blocked</p><p class="st">closed · terminate</p><p class="sl">or</p><p class="st">escalated after 7d</p></div>
+<aside>Suppose someone submits a one-line intake: “Use AI to make ticket triage smarter.” That is 41 characters, and the first prerequisite asks for at least 200, because an agent cannot qualify an idea from a slogan. The policy engine records the failure with its reason and inputs, and because the YAML says on_missing: block, the run goes to blocked instead of building. It appears in the business owner’s inbox under Blocked runs, and the run page says what is missing. Today there is an honest gap: there is no way to edit the intake text of a submitted use case, so a blocked T0 can only be terminated or wait for the seven-day escalation, where a person completes it by hand. With on_missing: warn the run would carry on and only show the warning. Changing the 200 is a YAML change.</aside>
+</section>

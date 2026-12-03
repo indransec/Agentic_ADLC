@@ -1,0 +1,45 @@
+<section id="sc-rework">
+<p class="eyebrow">Scenario 5 · Rework</p>
+<h2 class="title">Priya sends T0 back with a comment; run 2 starts from her feedback</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Decision</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Run · UC-0001/T0/1 · Decision</p></div>
+<div class="sbody">
+<div class="opts"><p class="opt">pass</p><p class="opt sel">rework</p><p class="opt">exception</p><p class="opt">terminate</p></div>
+<p class="sl">Owner comment</p>
+<p class="sv">Value hypothesis needs today’s time to first assignment, not only the target.</p>
+<p class="sl">Root cause</p>
+<p class="sv">qualification</p>
+<p class="sl">The reviewer recommended pass; give your reason.</p>
+<p class="btn">Submit decision</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Close run 1</p><p class="hv">Final status rework; its own ledger record</p></div>
+<div class="hrow"><p class="hk">Route</p><p class="hv">Rework event back to T0; run 2 opens, rework count 1</p></div>
+<div class="hrow"><p class="hk">Agent</p><p class="hv">Sees run 1’s tables and Priya’s comment</p></div>
+<div class="hrow"><p class="hk">Limit</p><p class="hv">A 4th rework opens straight into escalated</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · outcome_model</p>
+<div class="yaml">
+<p class="yl"><span class="yk">rework:</span></p>
+<p class="yl">&#160;&#160;route: <span class="yh">T0</span></p>
+<p class="yl">&#160;&#160;requires: [<span class="yh">owner_comment</span>]</p>
+<p class="yl"><span class="yk">timeline:</span></p>
+<p class="yl">&#160;&#160;max_rework_cycles: <span class="yh">3</span></p>
+<p class="yl"># shared/root_causes.yaml</p>
+<p class="yl">qualification, requirement, …</p>
+</div>
+<p class="ynote">Disagreeing with the reviewer is allowed, but needs a reason: it feeds the reviewer agreement KPI.</p>
+</div>
+</div>
+<div class="strip"><p class="stl">Runs</p><p class="st done">run 1 · sign-off</p><p class="st onh">closed · rework</p><p class="st on">run 2 · opened</p><p class="st">building …</p></div>
+<aside>Priya is not happy with run 1: the value hypothesis states the target of 15 minutes to first assignment but not today’s baseline, so nobody could tell later whether TriageBot helped. She chooses rework. The YAML says a T0 rework needs an owner comment and goes back to T0, and the platform asks for a root cause from the shared catalogue. Because the reviewer had recommended pass, the form also asks her for a reason; disagreements are tracked as a KPI. Run 1 closes with status rework and gets its own ledger record, so nothing is overwritten. A rework event opens run 2, whose agent sees run 1’s tables and Priya’s comment, and the use case’s rework count goes to 1. The YAML allows three reworks; a fourth would open the next run directly as escalated. The baseline figure itself is a placeholder to fill from real data.</aside>
+</section>

@@ -1,0 +1,45 @@
+<section id="s7-close">
+<p class="eyebrow">Step 7 · Close, seal, hand off</p>
+<h2 class="title">One transaction seals the run in the ledger and opens T1</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Journey</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Delivery › Journey · UC-0001</p></div>
+<div class="sbody">
+<div class="srow"><p class="sk">Risk tier</p><p class="badge b-pass">low</p></div>
+<div class="srow"><p class="sk">T0</p><p class="badge b-pass">run 1 · pass</p></div>
+<div class="srow"><p class="sk">T1</p><p class="badge b-plat">run 1 · building</p></div>
+<div class="srow"><p class="sk">T2 … T9</p><p class="sx">not started</p></div>
+<p class="sl">Use cases › UC-0001 › Verify ledger</p>
+<p class="msg-ok">Chain intact · 1 record</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood · same transaction</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Timers</p><p class="hv">The 7-day escalation timer is cancelled</p></div>
+<div class="hrow"><p class="hk">ledger_record</p><p class="hv">UC-0001/T0/run-1: tables by hash, controls, review, decision; chained, append-only</p></div>
+<div class="hrow"><p class="hk">Profile, use case</p><p class="hv">Profile version 1; usecase.risk_tier = low</p></div>
+<div class="hrow"><p class="hk">outbox_event</p><p class="hv">T0.pass; T1 lists it, so T1 run 1 opens at tier low</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · evidence, outcome</p>
+<div class="yaml">
+<p class="yl"><span class="yk">evidence:</span></p>
+<p class="yl">&#160;&#160;ledger: {key:</p>
+<p class="yl">&#160;&#160;&#160;&#160;"<span class="yh">${usecase_id}/T0/</span></p>
+<p class="yl">&#160;&#160;&#160;&#160;<span class="yh">${run_version}</span>",</p>
+<p class="yl">&#160;&#160;&#160;&#160;immutable: <span class="yh">true</span>}</p>
+<p class="yl"><span class="yk">outcome_model:</span></p>
+<p class="yl">&#160;&#160;pass: {route: <span class="yh">T1</span>, …}</p>
+<p class="yl"># T1.yaml</p>
+<p class="yl"><span class="yk">trigger:</span> on: [<span class="yh">T0.pass</span>, …]</p>
+</div>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">opened</p><p class="st done">building</p><p class="st done">checking</p><p class="st done">reviewing</p><p class="st done">sign-off</p><p class="st end">closed · pass</p></div>
+<aside>Priya’s decision and the close happen in one database transaction, so there is never a half-closed run. The orchestrator cancels the escalation timer and the ledger writes one record for the run, keyed as the YAML says: use case, terminal and run version. It holds every table by content hash, the control results, the reviewer’s scores, Priya’s decision and the spec version used, and it is chained to the previous record of the use case. Ledger tables refuse updates and deletes for every connection, and anyone can press Verify on the use case to recompute the chain. The values T0 emits update the use case profile, and TriageBot’s risk tier is now low. Finally the event T0.pass goes into the outbox; T1’s own YAML lists it as a trigger, so T1 opens, now using low-tier durations, approvers and guardrails. The journey view shows T0 green and T1 under way.</aside>
+</section>

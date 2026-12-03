@@ -1,0 +1,16 @@
+<section id="scen-table" class="alt">
+<p class="eyebrow">Scenarios on one page</p>
+<h2 class="title">Who acts, where, and which YAML line decides it</h2>
+<table class="tbl" style="font-size:24px">
+<tr class="tbl-head"><th style="width:14%">Path</th><th style="width:25%">Triggered by</th><th style="width:20%">Run goes to</th><th style="width:21%">YAML</th><th style="width:20%">Who, on which page</th></tr>
+<tr><td>Happy path</td><td>All checks pass; Priya passes</td><td>closed · pass → T1</td><td>outcome_model.pass</td><td>Priya · run page</td></tr>
+<tr><td>Clarification</td><td>Agent lacks a fact</td><td>awaiting clarification, same run</td><td>clarification_sla, rounds</td><td>Addressed role · Clarification</td></tr>
+<tr><td>Blocked</td><td>Prerequisite false</td><td>blocked</td><td>prerequisites, on_missing</td><td>Owner · Blocked runs</td></tr>
+<tr><td>Retry</td><td>Blocking control fails</td><td>building again</td><td>controls, max_auto_retries</td><td>Nobody</td></tr>
+<tr><td>Escalation</td><td>Limits or 7 days</td><td>escalated</td><td>escalate, escalate_after</td><td>Accountable role · Escalation</td></tr>
+<tr><td>Rework</td><td>Priya decides rework</td><td>closed · rework → T0 run 2</td><td>rework, max_rework_cycles</td><td>Priya · run page</td></tr>
+<tr><td>Exception</td><td>Priya proposes a waiver</td><td>closed · exception → T1</td><td>exception.requires</td><td>Second approver · Waiver</td></tr>
+<tr><td>Terminate</td><td>Priya stops it</td><td>closed · terminate</td><td>terminate.set_by, notify</td><td>Priya · run page</td></tr>
+</table>
+<aside>This table puts the eight paths side by side for reference. Read it by column: what triggers the path, which state the run goes to, which part of the YAML decides it, and who acts on which page of the web app. Three properties hold on every row. Every path writes a transition and an activity entry, so the run’s history is complete. Every close writes exactly one ledger record, whatever the outcome. And no path lets an agent decide an outcome: agents build, check and recommend, people decide.</aside>
+</section>

@@ -1,0 +1,14 @@
+<section id="open-points">
+<p class="eyebrow">Known gaps, stated plainly</p>
+<h2 class="title">Six open points in T0 today, and the fix proposed for each</h2>
+<table class="tbl" style="font-size:24px">
+<tr class="tbl-head"><th style="width:36%">What happens today</th><th style="width:30%">Effect</th><th style="width:34%">Proposed fix</th></tr>
+<tr><td>The risk tier is typed at pass; nothing compares it with the risk table</td><td>A typo or a mismatch drives T1–T9</td><td>Take the tier from the table, rows must agree</td></tr>
+<tr><td>A T0 exception emits no risk tier (this branch)</td><td>Later terminals use medium</td><td>Exception emits what pass emits (done on another branch)</td></tr>
+<tr><td>A blocked T0 cannot be unblocked</td><td>Only terminate or the 7-day escalation</td><td>An intake edit that re-checks prerequisites</td></tr>
+<tr><td>Completing an escalation skips the controls</td><td>Sign-off can show stale results</td><td>Re-run controls before sign-off</td></tr>
+<tr><td>T0 itself always runs at tier medium</td><td>Same dates and timers for every idea</td><td>Read the default tier from the catalogue</td></tr>
+<tr><td>Duplicate check reads synthetic data</td><td>Always passes, labelled synthetic</td><td>Connect the portfolio source</td></tr>
+</table>
+<aside>We would rather show the gaps than have them found. First, the risk tier that drives all later terminals is typed by the business owner at pass and nothing checks it against the risk classification table; the proposal is to take it from the table and require the rows to agree. Second, on this branch a T0 exception sets no tier at all; that is already fixed on another branch and needs merging. Third, a blocked T0 has no way back, because a submitted intake cannot be edited. Fourth, completing an escalation goes to sign-off without re-running the controls. Fifth, T0 always runs under the default tier, because the tier is only known when T0 ends. Sixth, the duplicate-agent check runs on labelled synthetic data until a portfolio system is connected. None of these blocks the happy path; the first three can let a decision rest on values nobody checked.</aside>
+</section>

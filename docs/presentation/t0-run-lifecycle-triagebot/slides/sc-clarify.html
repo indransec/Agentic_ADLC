@@ -1,0 +1,43 @@
+<section id="sc-clarify">
+<p class="eyebrow">Scenario 1 · Clarification</p>
+<h2 class="title">The agent cannot find who owns the ticket data, so it asks Priya</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Clarification</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Inbox › Clarifications (1)</p></div>
+<div class="sbody">
+<p class="sl">Asked by t0-intake-agent · Already looked in SharePoint /policies, Confluence</p>
+<p class="sl">Answer to question 1: Who owns the ticket data, and how is it classified?</p>
+<p class="sv">Internal data owned by the IT operations director; personal data is masked.</p>
+<p class="btn">Send answers</p>
+<p class="msg-ok">Answers sent</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Agent</p><p class="hv">A mandatory table needs a fact it could not find after searching</p></div>
+<div class="hrow"><p class="hk">Orchestrator</p><p class="hv">Run waits; clarification_round written; 2-day timer starts</p></div>
+<div class="hrow"><p class="hk">POST /clarifications/…/answers</p><p class="hv">Only the addressed role may answer, once</p></div>
+<div class="hrow"><p class="hk">Resume</p><p class="hv">Same run builds again with the answer; rework count unchanged</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · timeline</p>
+<div class="yaml">
+<p class="yl"><span class="yk">timeline:</span></p>
+<p class="yl">&#160;&#160;clarification_sla: <span class="yh">2d</span></p>
+<p class="yl">&#160;&#160;max_clarification_rounds: <span class="yh">2</span></p>
+<p class="yl"><span class="yk">evidence:</span></p>
+<p class="yl">&#160;&#160;- id: <span class="yh">data_access</span></p>
+<p class="yl">&#160;&#160;&#160;&#160;columns: [data_source,</p>
+<p class="yl">&#160;&#160;&#160;&#160;classification, <span class="yh">owner</span>, …]</p>
+</div>
+<p class="ynote">A third round, or no answer within 2 days, escalates the run.</p>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">building</p><p class="st onh">awaiting clarification</p><p class="st done">building</p><p class="st">checking</p><p class="st">…</p></div>
+<aside>The intake never says who owns the ticket data, and the data access table must name an owner. The T0 playbook tells the agent to search first and ask only for what it still cannot find. So the run pauses in awaiting clarification and a request lands in Priya’s inbox under Clarifications. The page shows who asked, where the agent already looked, and the question. Priya answers with the reference answer: the tickets are internal data owned by the IT operations director, and personal data is masked. The same run then resumes building with her answer in the agent’s context; this is not a rework and does not count against the rework limit. The YAML caps it: answers are due within two days and at most two rounds are allowed; a third round or a missed deadline escalates the run. The reviewer can ask a clarification in the same way.</aside>
+</section>

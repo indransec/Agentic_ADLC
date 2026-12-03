@@ -1,0 +1,47 @@
+<section id="s5-review">
+<p class="eyebrow">Step 5 · Independent review</p>
+<h2 class="title">A second agent scores the checklist and recommends, but cannot decide</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Reviewer recommendation</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Run · UC-0001/T0/1</p></div>
+<div class="sbody">
+<p class="sh">Reviewer recommendation</p>
+<div class="srow"><p class="sk">Recommends</p><p class="badge b-pass">pass</p></div>
+<p class="sl">Checklist results</p>
+<div class="srow"><p class="sk">CHK-T0-01 problem measurable</p><p class="sx ok">met</p></div>
+<div class="srow"><p class="sk">CHK-T0-02 agent justified</p><p class="sx ok">met</p></div>
+<div class="srow"><p class="sk">CHK-T0-04 tier rationale</p><p class="sx warn">finding</p></div>
+<p class="sl">Findings: explain why 14,000 tickets a month does not raise the tier</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood · agent runtime</p>
+<div class="hood">
+<div class="hrow"><p class="hk">common-terminal-reviewer</p><p class="hv">Sees the tables, control results and clarifications; never the builder’s reasoning</p></div>
+<div class="hrow"><p class="hk">Scores</p><p class="hv">Each checklist item, with findings; one recommendation</p></div>
+<div class="hrow"><p class="hk">Writes</p><p class="hv">checklist_result × 6, terminal_run.recommendation</p></div>
+<div class="hrow"><p class="hk">Then</p><p class="hv">Run waits for a person; the orchestrator stops working it</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · checklist</p>
+<div class="yaml">
+<p class="yl"><span class="yk">actors:</span> {reviewer:</p>
+<p class="yl">&#160;&#160;<span class="yh">common-terminal-reviewer</span>}</p>
+<p class="yl"><span class="yk">controls:</span></p>
+<p class="yl">&#160;&#160;<span class="yk">checklist:</span></p>
+<p class="yl">&#160;&#160;&#160;&#160;ref: <span class="yh">checklists/t0.yaml</span></p>
+<p class="yl">&#160;&#160;&#160;&#160;version: "1.0.0"</p>
+<p class="yl">&#160;&#160;&#160;&#160;items: [CHK-T0-01 …</p>
+<p class="yl">&#160;&#160;&#160;&#160;&#160;&#160;CHK-T0-06]</p>
+<p class="yl"><span class="yk">status_rights:</span></p>
+<p class="yl">&#160;&#160;reviewer: [<span class="yh">recommend</span>]</p>
+</div>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">opened</p><p class="st done">building</p><p class="st done">checking</p><p class="st on">reviewing</p><p class="st">sign-off</p><p class="st">closed</p></div>
+<aside>Judgement that a rule cannot make goes to an independent reviewer agent. The same reviewer serves every terminal; what changes is the checklist the YAML points to, here six items for T0 such as “Agentic approach justified over simpler options” and “Risk tier rationale stated”. The reviewer sees the artifacts, the control results and any clarification answers, but not how the builder reasoned, so it checks the result rather than repeating the work. It scores each item, records findings and recommends an outcome. The YAML gives it only one status right: recommend. It can never pass or reject. The finding shown is illustrative and typical for TriageBot: its scale of 14,000 tickets a month would rate high on its own, so the rationale must say why the overall tier is low. The run now waits for Priya.</aside>
+</section>

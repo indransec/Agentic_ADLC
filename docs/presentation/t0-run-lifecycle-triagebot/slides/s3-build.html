@@ -1,0 +1,46 @@
+<section id="s3-build">
+<p class="eyebrow">Step 3 · Build</p>
+<h2 class="title">The intake agent drafts nine tables, inside the fence the YAML sets</h2>
+<div class="tri">
+<div class="rise" style="--i:0">
+<p class="colh colh-ui">On screen · Artifacts</p>
+<div class="screen">
+<div class="sbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><p class="sbt">Run · UC-0001/T0/1</p></div>
+<div class="sbody">
+<p class="sh">Artifacts</p>
+<div class="srow"><p class="sk">intake_card</p><p class="sx">agent v1</p></div>
+<div class="srow"><p class="sk">business_problem</p><p class="sx">agent v1</p></div>
+<div class="srow"><p class="sk">agentic_suitability</p><p class="sx">agent v1</p></div>
+<div class="srow"><p class="sk">value_hypothesis</p><p class="sx">agent v1</p></div>
+<div class="srow"><p class="sk">risk_classification</p><p class="sx">agent v1</p></div>
+<p class="sl">… data_access, initial_rai_security, feasibility, raci</p>
+</div>
+</div>
+</div>
+<div class="rise" style="--i:1">
+<p class="colh colh-be">Under the hood · agent runtime</p>
+<div class="hood">
+<div class="hrow"><p class="hk">Context pack</p><p class="hv">Intake, 3 playbooks with their hashes, the 9 table schemas</p></div>
+<div class="hrow"><p class="hk">Grounding</p><p class="hv">Searches SharePoint, Confluence, portfolio; only internal data comes back</p></div>
+<div class="hrow"><p class="hk">Policy engine</p><p class="hv">Authorizes every tool call: deny first, then scopes, then allow</p></div>
+<div class="hrow"><p class="hk">Writes</p><p class="hv">model_call, tool_call, knowledge_retrieval, artifact_version v1 × 9</p></div>
+</div>
+</div>
+<div class="rise" style="--i:2">
+<p class="colh colh-ya">The YAML · T0.yaml</p>
+<div class="yaml">
+<p class="yl"><span class="yk">actors:</span> {agent: {id:</p>
+<p class="yl">&#160;&#160;<span class="yh">t0-intake-agent</span>,</p>
+<p class="yl">&#160;&#160;model_tier: <span class="yh">reasoning</span>}}</p>
+<p class="yl"><span class="yk">authorities:</span></p>
+<p class="yl">&#160;&#160;data_access: {max_class: <span class="yh">internal</span>}</p>
+<p class="yl">&#160;&#160;tool_scopes: [mcp:sharepoint:read,</p>
+<p class="yl">&#160;&#160;&#160;&#160;mcp:confluence:read, …]</p>
+<p class="yl"><span class="yk">playbooks:</span> PB-T0-01 … 03</p>
+<p class="yl"><span class="yk">evidence:</span> artifacts: <span class="yh">9 tables</span></p>
+</div>
+</div>
+</div>
+<div class="strip"><p class="stl">Run state</p><p class="st done">opened</p><p class="st on">building</p><p class="st">checking</p><p class="st">reviewing</p><p class="st">sign-off</p><p class="st">closed</p></div>
+<aside>Now the agent works. The agent runtime builds a context pack from the pinned spec: the intake text, the three T0 playbooks (intake, agentic suitability rubric, risk classification), each recorded with its hash, and the column list of the nine tables it must return. The agent searches the knowledge sources the YAML allows, and only data classed internal or lower is ever returned to it. Each tool call goes through the policy engine, which applies the spec’s deny list first, then the tool scopes, then the allow list, and refuses anything else. For TriageBot it drafts, for example, a value hypothesis of 22% reassignments today against a target under 10%, and a risk classification per dimension. Every model call, search, tool call and citation is recorded, and the nine tables become version 1, produced by the agent. The database is not held open while the agent works.</aside>
+</section>

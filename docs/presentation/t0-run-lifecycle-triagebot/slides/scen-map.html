@@ -1,0 +1,15 @@
+<section id="scen-map" class="dark">
+<p class="eyebrow">Beyond the happy path</p>
+<h2 class="title">Seven other things can happen before a T0 run closes</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px;margin-top:48px">
+<div class="sc top-plat rise" style="--i:0"><p class="sc-n c-plat">1 · Clarification</p><p class="sc-h">The agent asks Priya</p><p class="sc-t">Same run waits, then resumes. Not a rework.</p></div>
+<div class="sc top-esc rise" style="--i:1"><p class="sc-n c-esc">2 · Blocked</p><p class="sc-h">A prerequisite fails</p><p class="sc-t">The run cannot start building.</p></div>
+<div class="sc top-rew rise" style="--i:2"><p class="sc-n c-rew">3 · Retry</p><p class="sc-h">A blocking control fails</p><p class="sc-t">The agent rebuilds, up to 3 times.</p></div>
+<div class="sc top-esc rise" style="--i:3"><p class="sc-n c-esc">4 · Escalation</p><p class="sc-h">The platform gives up</p><p class="sc-t">Priya completes the tables by hand.</p></div>
+<div class="sc top-rew rise" style="--i:4"><p class="sc-n c-rew">5 · Rework</p><p class="sc-h">Priya sends it back</p><p class="sc-t">Run 1 closes; run 2 opens with her comment.</p></div>
+<div class="sc top-exc rise" style="--i:5"><p class="sc-n c-exc">6 · Exception</p><p class="sc-h">Go on with a waiver</p><p class="sc-t">A second approver accepts a known gap.</p></div>
+<div class="sc top-hum rise" style="--i:6"><p class="sc-n c-hum">7 · Terminate</p><p class="sc-h">Do not build it</p><p class="sc-t">The lifecycle ends; the CoE is told.</p></div>
+<div class="sc top-plat rise" style="--i:7"><p class="sc-n c-plat">Also · Re-entry</p><p class="sc-h">T1 or T9 sends work back</p><p class="sc-t">A new T0 run sees the earlier tables.</p></div>
+</div>
+<aside>The happy path is the common case, but the run states allow seven other paths, and every one of them is decided by the same YAML. Some loop inside the run: a clarification, where the agent needs a fact from a person, and an automatic retry when a blocking control fails. Some stop and wait: blocked, when a prerequisite fails, and escalation, when the platform cannot finish. Three are Priya’s decisions at sign-off besides pass: rework, exception and terminate. Re-entry is how T0 is opened again later, by T1 asking for requalification or T9 after a strategic change. The next slides take the first seven in turn with TriageBot examples.</aside>
+</section>

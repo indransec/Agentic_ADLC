@@ -1,0 +1,18 @@
+<section id="appendix-api" class="alt">
+<p class="eyebrow">Appendix · For engineers</p>
+<h2 class="title">The API operations behind each screen of a T0 run</h2>
+<table class="tbl" style="font-size:24px">
+<tr class="tbl-head"><th style="width:30%">Screen and action</th><th style="width:46%">Operation</th><th style="width:24%">Main tables written</th></tr>
+<tr><td>New use case · Submit</td><td>POST /usecases</td><td>usecase, usecase_spec_pin, outbox_event</td></tr>
+<tr><td>Inbox</td><td>GET /inbox</td><td>none</td></tr>
+<tr><td>Clarification · Send answers</td><td>POST /clarifications/{id}/answers</td><td>clarification_answer</td></tr>
+<tr><td>Run page</td><td>GET /runs/{run_id}</td><td>none</td></tr>
+<tr><td>Run page · edit a table</td><td>PUT /runs/{run_id}/artifacts/{artifact_id}</td><td>artifact_version</td></tr>
+<tr><td>Run page · Submit decision</td><td>POST /runs/{run_id}/decisions</td><td>sign_off, waiver, ledger_record</td></tr>
+<tr><td>Escalation · Complete</td><td>POST /runs/{run_id}/escalation</td><td>artifact_version</td></tr>
+<tr><td>Waiver · Record decision</td><td>POST /waivers/{id}/decision</td><td>waiver, ledger_record</td></tr>
+<tr><td>Journey; Verify ledger</td><td>GET /dashboard/usecases/{id}/journey; POST /usecases/{id}/verify</td><td>verification record</td></tr>
+</table>
+<p class="sl" style="margin-top:20px">Full contracts: docs/api-reference.md · Action-to-operation map: SA §8.3 · Run steps and tables: docs/t0-run-lifecycle-walkthrough.md</p>
+<aside>For engineers, the operations each screen calls during a T0 run, and the main tables each writes. Every operation needs a session; writes from the browser carry the CSRF header and the run version the person saw, so two people cannot act on the same version. State changes only through orchestrator signals inside the same transaction, never by updating the run row directly. The full request and response contracts are in docs/api-reference.md, generated from the running API; the solution architecture section 8.3 maps each human action to its operation; and the T0 run lifecycle walkthrough lists every table a T0 run touches, step by step.</aside>
+</section>
