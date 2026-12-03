@@ -1,15 +1,16 @@
 <section id="rulebook">
-<p class="eyebrow" style="color:var(--platform)">How the platform drives T0</p>
-<h2 class="title">The T0 rulebook answers eight questions; the platform does what it says</h2>
-<div class="book">
-<div class="rule rise" style="--i:0"><p class="ic">1</p><div><p class="rq">When does T0 start?</p><p class="ra">When an idea is submitted, or comes back for rework.</p></div></div>
-<div class="rule rise" style="--i:1"><p class="ic">2</p><div><p class="rq">What must be true first?</p><p class="ra">A real description and a named owner in the directory.</p></div></div>
-<div class="rule rise" style="--i:2"><p class="ic">3</p><div><p class="rq">Who takes part?</p><p class="ra">The five roles, the intake agent and the reviewer.</p></div></div>
-<div class="rule rise" style="--i:3"><p class="ic">4</p><div><p class="rq">What may agents touch?</p><p class="ra">Internal knowledge, read only; their own T0 pack; nothing else.</p></div></div>
-<div class="rule rise" style="--i:4"><p class="ic">5</p><div><p class="rq">How should they work?</p><p class="ra">Playbooks for intake, suitability and risk classification.</p></div></div>
-<div class="rule rise" style="--i:5"><p class="ic">6</p><div><p class="rq">What is checked?</p><p class="ra">Pack complete, valid risk tier, suitability score, no duplicate agent.</p></div></div>
-<div class="rule rise" style="--i:6"><p class="ic">7</p><div><p class="rq">What may happen next?</p><p class="ra">Go, fix, go with conditions, stop, or escalate; who may choose each.</p></div></div>
-<div class="rule rise" style="--i:7"><p class="ic">8</p><div><p class="rq">How long may it take?</p><p class="ra">Expected days per tier, reminders, escalation, retry limits.</p></div></div>
+<p class="eyebrow" style="color:var(--platform)">Spec view · how the platform is driven</p>
+<h2 class="title">The T0 spec is the process: change a setting, and the platform behaves differently</h2>
+<div class="spec rise" style="--i:0">
+<div class="srw"><p class="k">Starts when</p><p class="v">An idea is submitted, or a later step sends it back</p><p class="cfg">Configurable</p></div>
+<div class="srw"><p class="k">Entry rules</p><p class="v">A real description; a business owner in the directory</p><p class="cfg">Configurable</p></div>
+<div class="srw"><p class="k">Who takes part</p><p class="v">Five roles; intake agent with five personas; reviewer</p><p class="cfg">Configurable</p></div>
+<div class="srw"><p class="k">Agents may</p><p class="v">Read internal knowledge; write only the T0 pack</p><p class="cfg">Configurable</p></div>
+<div class="srw"><p class="k">How to work</p><p class="v">Playbooks: intake, suitability, risk classification</p><p class="cfg">Versioned</p></div>
+<div class="srw"><p class="k">Checked</p><p class="v">Pack complete; valid risk tier; suitability ≥ 3 of 5; no duplicate</p><p class="cfg">Configurable</p></div>
+<div class="srw"><p class="k">Outcomes</p><p class="v">Go → T1 · fix → T0 · conditions → T1 · stop (owner only)</p><p class="cfg">Configurable</p></div>
+<div class="srw"><p class="k">Clock</p><p class="v">2–5 days by tier · answer in 2 days · escalate at 7</p><p class="cfg">Configurable</p></div>
 </div>
-<aside>The platform has no T0 logic of its own. It reads the T0 rulebook, a short versioned document owned by the centre of excellence, which answers eight questions. When T0 starts. What must be true before work begins: for T0, a real description of at least a few sentences and a business owner who exists in the directory. Who takes part. What the agents may touch: internal knowledge sources, read only, and their own T0 pack, never another step and never anyone outside. How they should work, through three playbooks. What is checked automatically. Which outcomes are allowed and who may choose each. And the clock. For engineering, this is the core design idea: the process is configuration, and the platform is a general engine that follows it.</aside>
+<p class="small" style="margin-top:20px">Owned and approved by the ADLC CoE · versioned · each use case keeps the version it started with</p>
+<aside>This is the spec view, the T0 rulebook as the portal can show it. Each line is one setting that the platform reads and obeys: when T0 starts, the entry rules, who takes part, what agents may touch, the playbooks they follow, the checks, the allowed outcomes and where each leads, and the clock. Every line is configuration, not code. The centre of excellence owns and approves changes, every change is a new version, and each use case keeps the version it started with, so a change never shifts the rules under an idea already in flight. For engineering, this is the core design idea: the process is configuration, and the platform is a general engine that follows it. The same shape is used for all ten terminals.</aside>
 </section>
