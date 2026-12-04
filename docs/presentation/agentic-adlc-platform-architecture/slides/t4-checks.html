@@ -1,0 +1,29 @@
+<section id="t4-checks" style="background:#F6F5F0">
+<p class="eyebrow">T4 · checks and decision</p>
+<h2 class="title">Checked on the harness record, then two people decide</h2>
+<div class="two">
+<div class="ck2 d rise" style="--i:0"><h3>Rules check the facts</h3>
+<p class="cl"><span>Every eval and RAI threshold met</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Every requirement has an executed case</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>No open critical defect</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Judge agrees with people ≥ 0.85, enough labels</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Cost in budget; p95 latency within the NFR</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>All failure modes fail safe; enough cases</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Figures equal the harness; stage ran the hash</span><span class="sv b">Blocking</span></p></div>
+<div class="ck2 r rise" style="--i:1"><h3>Reviewer agent judges the content</h3>
+<p class="cl"><span>Dataset provenance recorded</span><span></span></p>
+<p class="cl"><span>Synthetic and real split justified</span><span></span></p>
+<p class="cl"><span>Every defect has a root-cause terminal</span><span></span></p>
+<p class="cl"><span>Regression pack frozen and versioned</span><span></span></p>
+<p class="cl"><span>Results bound to the candidate hash</span><span></span></p></div>
+</div>
+<div class="grow"></div>
+<p class="gl">QA and eval lead and product owner decide, on one page of facts</p>
+<div class="outc">
+<div class="oc"><p class="on2">Pass</p><p class="od2">Results registered; T5 opens with the baseline</p></div>
+<div class="oc"><p class="on2">Rework</p><p class="od2">By cause: T3, T2 or T1, with the defect log</p></div>
+<div class="oc"><p class="on2">Exception</p><p class="od2">Only if nothing critical missed; rechecked T6, T8</p></div>
+<div class="oc"><p class="on2">Terminate</p><p class="od2">Business owner only; reason required</p></div>
+</div>
+<aside>T4 has fifteen blocking rules, grouped here into seven lines. Every evaluation and responsible-AI threshold from T1 is met; every requirement has an executed case; no critical defect is open; the judge agrees with human labels at 0.85 or more, on a large enough labelled slice; cost per task is within T2’s budget and p95 latency within T1’s requirement; every failure mode fails safe and there are enough cases for the tier; and the figures equal what the harness recorded, with the stage environment running exactly the candidate hash. The QA reviewer scores five items: dataset provenance, the synthetic and real split, a root-cause terminal for every defect, a frozen regression pack, and results bound to the hash. The QA and evaluation lead and the product owner decide. Pass registers the results and opens T5 with the evaluation baseline. Rework goes wherever the root cause is, T3, T2 or T1, carrying the defect log. Exception is allowed only when no critical threshold was missed, and T6 and T8 check it again. Terminate stays with the business owner.</aside>
+</section>

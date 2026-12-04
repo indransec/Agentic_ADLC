@@ -1,0 +1,17 @@
+<section id="t1-register" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">T1 · after sign-off</p>
+<h2 class="title">Signed off, sealed, then registered</h2>
+<div class="reg">
+<div class="vsteps">
+<div class="st p"><p class="sn">1 · Sign-off</p><p class="sd">product owner and business owner approve pack and plan</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">2 · Sealed</p><p class="sd">hashes written to the ledger: UC-0001/T1/run-2</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">3 · Registered</p><p class="sd">project folder in SharePoint or blob; attached to the ADO Epic; Features and Stories created</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st a"><p class="sn">4 · Loaded</p><p class="sd">T2 agent and people open it per their access</p></div>
+</div>
+<div class="code"><p><span class="cm"># T1 spec, proposed additions</span></p><p><span class="ky">evidence:</span></p><p>  <span class="ky">registry:</span></p><p>    targets: [sharepoint, ado]  <span class="cm"># or blob</span></p><p>    path: /adlc/${usecase_id}/T1/${run_version}</p><p>    on: [pass, exception]</p><p>  <span class="ky">work_items:</span></p><p>    register: [feature, story]</p><p>    parent: T0.epic</p><p><span class="ky">authorities:</span></p><p>  <span class="ky">humans:</span></p><p>    product_owner: [pack:edit, plan:decide]</p><p>    business_owner: [plan:approve, terminate]</p><p>    qa_eval_lead: [evals:approve]</p><p>    adlc_coe: [pack:read, audit]</p></div>
+</div>
+<aside>After both owners approve, the platform does the same three things as in T0. It seals the pack: every artifact’s hash goes to the append-only ledger, for TriageBot under UC-0001, T1, run 2, because run 1 was sent back for rework. It registers the pack in the repositories the spec names: the use case’s project folder in SharePoint, or a blob storage container, and the requirements document is attached to the use case’s Epic in Azure DevOps. The approved Features and Stories are created as work items under that Epic. Then T2’s agent loads the pack and the plan through its own access, and people open it according to their role’s access. On the right is how this could be configured in the T1 spec, as proposed additions: a registry block with the targets and the path, a work-items block that registers Features and Stories under the T0 Epic, and the rights of each human role. Sign-off by both owners needs no change; it is in the T1 spec today. Creating work items in Azure DevOps assumes a connector that is planned for later; until then they live in the platform.</aside>
+</section>

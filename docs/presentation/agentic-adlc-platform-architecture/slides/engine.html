@@ -1,0 +1,46 @@
+<section id="engine" style="background:#F6F5F0">
+<p class="eyebrow">The platform - Drives each terminal activities</p>
+<h2 class="title">One engine runs every terminal</h2>
+<div class="eng">
+<!-- Row A top 0 h180: Blocked 0,0,280 · Clarify 346,0,972 · Escalate 1384,0,280
+     Row M top 240 h150 (mid y 315): Open 0 · Build 346 · Checks 692 · Review 1038 · Decide 1384 (centres 140,486,832,1178,1524)
+     Row O top 480 h170: legend 0 · Rework 346 · Exception 692 · Terminate 1038 · Pass 1384 ; bus y 435 ; rework return x 400 -->
+<svg style="position:absolute; left:0; top:0" width="1664" height="650" viewBox="0 0 1664 650" aria-label="Main flow: run opens, agent builds, checks run, reviewer advises, human decides. Detours: blocked waits on entry rules; clarification goes between agent or reviewer and a person and back; escalation hands the work to a person before the decision. The decision branches to rework, exception, terminate or pass; rework returns to the agent.">
+<defs>
+<marker id="eg-i" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#44506A" stroke="none"/></marker>
+<marker id="eg-p" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B4501A" stroke="none"/></marker>
+<marker id="eg-b" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2B5FA6" stroke="none"/></marker>
+</defs>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path d="M280 315 L340 315" stroke="#44506A" marker-end="url(#eg-i)"/>
+<path d="M626 315 L686 315" stroke="#44506A" marker-end="url(#eg-i)"/>
+<path d="M972 315 L1032 315" stroke="#44506A" marker-end="url(#eg-i)"/>
+<path d="M1318 315 L1378 315" stroke="#44506A" marker-end="url(#eg-i)"/>
+<path d="M140 186 L140 234" stroke="#2B5FA6" stroke-dasharray="8 8" marker-start="url(#eg-b)" marker-end="url(#eg-b)"/>
+<path d="M486 186 L486 234" stroke="#B4501A" stroke-dasharray="8 8" marker-start="url(#eg-p)" marker-end="url(#eg-p)"/>
+<path d="M1178 186 L1178 234" stroke="#B4501A" stroke-dasharray="8 8" marker-start="url(#eg-p)" marker-end="url(#eg-p)"/>
+<path d="M1524 180 L1524 234" stroke="#2B5FA6" marker-end="url(#eg-b)"/>
+<path d="M1524 390 L1524 474" stroke="#44506A" marker-end="url(#eg-i)"/>
+<path d="M1524 435 L486 435" stroke="#44506A"/>
+<path d="M486 435 L486 474" stroke="#44506A" marker-end="url(#eg-i)"/>
+<path d="M832 435 L832 474" stroke="#44506A" marker-end="url(#eg-i)"/>
+<path d="M1178 435 L1178 474" stroke="#44506A" marker-end="url(#eg-i)"/>
+<path d="M400 480 L400 396" stroke="#B4501A" marker-end="url(#eg-p)"/>
+</g>
+</svg>
+<div class="nb dash" style="left:0px; top:0px; height:180px"><p class="nn">Blocked</p><p class="nd">entry rule unmet; owner told, run waits</p></div>
+<div class="nb p soft dash" style="left:346px; top:0px; width:972px; height:180px"><p class="nn">Clarification · agent and person together</p><p class="nd">The agent or the reviewer asks a named person for a missing fact. The answer resumes the same run and is kept as evidence; it does not count as rework.</p></div>
+<div class="nb dash" style="left:1384px; top:0px; height:180px"><p class="nn">Escalation</p><p class="nd">after 3 reworks or a breach, a person takes over</p></div>
+<div class="nb" style="left:0px; top:240px; height:150px"><p class="nn">Run opens</p><p class="nd">event starts it; entry rules checked</p></div>
+<div class="nb a" style="left:346px; top:240px; height:150px"><p class="nn">Agent builds</p><p class="nd">drafts from the context pack</p></div>
+<div class="nb" style="left:692px; top:240px; height:150px"><p class="nn">Checks run</p><p class="nd">fail → agent retries, no human</p></div>
+<div class="nb a" style="left:1038px; top:240px; height:150px"><p class="nn">Reviewer</p><p class="nd">a second agent scores, recommends</p></div>
+<div class="nb p" style="left:1384px; top:240px; height:150px"><p class="nn">Human decides</p><p class="nd">named role signs off</p></div>
+<div class="legend" style="left:0px; top:480px"><p class="chip chip-p">People decide</p><p class="chip chip-a">Agents prepare</p><p class="chip chip-pl">Platform runs it</p></div>
+<div class="nb p" style="left:346px; top:480px; height:170px"><p class="nn">Rework</p><p class="nd">agent fixes it with the comment, at the cause</p></div>
+<div class="nb p" style="left:692px; top:480px; height:170px"><p class="nn">Exception</p><p class="nd">proceed on a waiver with owner and expiry</p></div>
+<div class="nb p" style="left:1038px; top:480px; height:170px"><p class="nn">Terminate</p><p class="nd">only a person can stop the lifecycle</p></div>
+<div class="nb p" style="left:1384px; top:480px; height:170px"><p class="nn">Pass</p><p class="nd">evidence sealed; the next terminal opens</p></div>
+</div>
+<aside>This is the engine underneath every terminal, T0 to T9; only the rulebook for each terminal changes. Read the middle row left to right. A run opens when an event arrives, and the platform checks the entry rules. The agent drafts the work from a context pack the platform assembles. Automated checks run; if a blocking check fails, the work goes straight back to the agent to retry, with no person involved. A second, independent reviewer agent scores the work and recommends an outcome. A named person decides. The top row shows the three detours. Blocked: an entry rule is not met, so the owner is told and the run waits. Clarification is where agents and people collaborate mid-run: the agent or the reviewer asks a named person for a missing fact, and the answer resumes the same run, kept as evidence and not counted as rework. Escalation is raised only by the platform, after three reworks or a time or budget breach, and hands the work to a person, who completes it before the decision. The bottom row is the decision. Rework sends the comment back to the agent at the terminal that caused the problem, which can be an earlier one. Exception lets work proceed on a waiver with an owner, an expiry and a compensating control, rechecked later. Terminate is a human-only decision that ends the lifecycle. Pass seals the evidence and opens the next terminal. Agents never choose an outcome.</aside>
+</section>

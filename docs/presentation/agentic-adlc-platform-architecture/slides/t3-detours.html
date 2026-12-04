@@ -1,0 +1,46 @@
+<section id="t3-detours" style="background:#F6F5F0">
+<p class="eyebrow">T3 · detours</p>
+<h2 class="title">Detours that get the build right</h2>
+<div class="eng">
+<!-- Row A top 0 h180: Blocked 0 · Clarify 346 w972 · Escalate 1384
+     Row M top 230 h170 (mid y 315): Open 0 · Build 346 · Checks 692 · Review 1038 · Decide 1384 (centres 140,486,832,1178,1524)
+     Row O top 480 h170: legend 0 · Rework 346 · Exception 692 · Terminate 1038 · Pass 1384 ; bus y 440 ; rework return x 400 -->
+<svg style="position:absolute; left:0; top:0" width="1664" height="650" viewBox="0 0 1664 650" aria-label="T3 main flow: T2 pass opens the run, agents build, rules check CI record, reviewer scores, engineering lead signs. Detours: blocked on entry rules; waiting on a person's Task; escalation. Outcomes rework, exception, terminate, pass.">
+<defs>
+<marker id="t3d-i" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#44506A" stroke="none"/></marker>
+<marker id="t3d-p" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B4501A" stroke="none"/></marker>
+<marker id="t3d-b" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2B5FA6" stroke="none"/></marker>
+</defs>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path d="M280 315 L340 315" stroke="#44506A" marker-end="url(#t3d-i)"/>
+<path d="M626 315 L686 315" stroke="#44506A" marker-end="url(#t3d-i)"/>
+<path d="M972 315 L1032 315" stroke="#44506A" marker-end="url(#t3d-i)"/>
+<path d="M1318 315 L1378 315" stroke="#44506A" marker-end="url(#t3d-i)"/>
+<path d="M140 186 L140 224" stroke="#2B5FA6" stroke-dasharray="8 8" marker-start="url(#t3d-b)" marker-end="url(#t3d-b)"/>
+<path d="M486 186 L486 224" stroke="#B4501A" stroke-dasharray="8 8" marker-start="url(#t3d-p)" marker-end="url(#t3d-p)"/>
+<path d="M1178 186 L1178 224" stroke="#B4501A" stroke-dasharray="8 8" marker-start="url(#t3d-p)" marker-end="url(#t3d-p)"/>
+<path d="M1524 180 L1524 224" stroke="#2B5FA6" marker-end="url(#t3d-b)"/>
+<path d="M1524 400 L1524 474" stroke="#44506A" marker-end="url(#t3d-i)"/>
+<path d="M1524 440 L486 440" stroke="#44506A"/>
+<path d="M486 440 L486 474" stroke="#44506A" marker-end="url(#t3d-i)"/>
+<path d="M832 440 L832 474" stroke="#44506A" marker-end="url(#t3d-i)"/>
+<path d="M1178 440 L1178 474" stroke="#44506A" marker-end="url(#t3d-i)"/>
+<path d="M400 480 L400 406" stroke="#B4501A" marker-end="url(#t3d-p)"/>
+</g>
+</svg>
+<div class="nb dash" style="left:0px; top:0px; height:180px"><p class="nn">Blocked</p><p class="nd">contracts missing, landing zone not ready, or template not pinned</p></div>
+<div class="nb p soft dash" style="left:346px; top:0px; width:972px; height:180px"><p class="nn">Waiting on a person’s Task</p><p class="nd">Tests need an ITSM service account agents may not create. The ITSM admin creates it; the same run resumes building. Questions work the same way: 2 rounds, 5 days each.</p></div>
+<div class="nb dash" style="left:1384px; top:0px; height:180px"><p class="nn">Escalation</p><p class="nd">4th rework or 20 days open: a person completes it</p></div>
+<div class="nb" style="left:0px; top:230px; height:170px"><p class="nn">Run opens</p><p class="nd">T2 pass triggers it; 4 entry rules checked</p></div>
+<div class="nb a" style="left:346px; top:230px; height:170px"><p class="nn">Agents build</p><p class="nd">31 Tasks; branch, CI, dev; 9 artifacts</p></div>
+<div class="nb" style="left:692px; top:230px; height:170px"><p class="nn">Rules check</p><p class="nd">12 blocking on CI’s record; retries up to 3</p></div>
+<div class="nb a" style="left:1038px; top:230px; height:170px"><p class="nn">Reviewer</p><p class="nd">scores 6 checklist items, recommends</p></div>
+<div class="nb p" style="left:1384px; top:230px; height:170px"><p class="nn">Sign-off</p><p class="nd">engineering lead; architect on deviation</p></div>
+<div class="legend" style="left:0px; top:480px"><p class="chip chip-p">People decide</p><p class="chip chip-a">Agents prepare</p><p class="chip chip-pl">Platform runs it</p></div>
+<div class="nb p" style="left:346px; top:480px; height:170px"><p class="nn">Rework</p><p class="nd">by cause: T3 reruns, or back to T2</p></div>
+<div class="nb p" style="left:692px; top:480px; height:170px"><p class="nn">Exception</p><p class="nd">to T4 on a waiver; rechecked at T6</p></div>
+<div class="nb p" style="left:1038px; top:480px; height:170px"><p class="nn">Terminate</p><p class="nd">business owner only, with a reason</p></div>
+<div class="nb p" style="left:1384px; top:480px; height:170px"><p class="nn">Pass</p><p class="nd">sha256:7f3a… sealed; T4 opens</p></div>
+</div>
+<aside>The same engine with T3’s rules. The middle row: T2’s pass opens the run and four entry rules are checked; the agents plan 31 Tasks, build on a branch, run CI and produce nine artifacts; twelve blocking rules check what CI recorded, with up to three automatic retries; the reviewer scores six items; the engineering lead signs, and the architect too because of the deviation. The top row: blocked if the contracts are missing, the landing zone is not ready or the template is not pinned. The middle detour in T3 is usually a wait on a person’s Task rather than a question: the tests needed an ITSM service account agents may not create, so the run waited for the ITSM admin and then resumed. Questions follow the same path, two rounds with five days each. Escalation on the fourth rework or after twenty days. The bottom row: rework by cause, T3 or back to T2; exception to T4 on a waiver, checked again at T6; terminate with the business owner. TriageBot’s first T3 run passed with hash 7f3a. When T4 later finds a defect, T3 run 2 builds a new hash.</aside>
+</section>

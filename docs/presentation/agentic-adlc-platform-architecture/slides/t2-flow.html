@@ -1,0 +1,44 @@
+<section id="t2-flow" style="background:#F6F5F0">
+<p class="eyebrow">T2 · the run</p>
+<h2 class="title">TriageBot through T2, step by step</h2>
+<div class="lanes7">
+<p></p>
+<p class="lh"><span class="n">1</span>Triggered</p>
+<p class="lh"><span class="n">2</span>Entry checks</p>
+<p class="lh"><span class="n">3</span>Build</p>
+<p class="lh"><span class="n">4</span>Vet, enablers</p>
+<p class="lh"><span class="n">5</span>Two-way check</p>
+<p class="lh"><span class="n">6</span>Sign-off</p>
+<p class="lh"><span class="n">7</span>Register</p>
+
+<p class="ln ln-p">Humans</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-0"></p>
+<p class="cell cell-p">Data owner answers a retention question</p>
+<p class="cell cell-p">Leads vet their rows; architect rules on enablers</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-p">Solution architect and security officer sign</p>
+<p class="cell cell-p">Each role opens the pack per its access</p>
+
+<p class="ln ln-a">Agents</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-0"></p>
+<p class="cell cell-a">Lead loads T0–T1 packs; personas draft 14 artifacts</p>
+<p class="cell cell-a">Lead writes the document; links Stories, groups enablers</p>
+<p class="cell cell-a">Reviewer scores 6 items, recommends</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-a">T3 agent loads design and enablers</p>
+
+<p class="ln ln-pl">Platform</p>
+<p class="cell cell-pl">T1 pass opens the T2 run</p>
+<p class="cell cell-pl">T1 passed? NFRs and autonomy levels there?</p>
+<p class="cell cell-pl">Grants read access set in the spec</p>
+<p class="cell cell-pl">Notifies people; records each edit</p>
+<p class="cell cell-pl">5 rules run, all blocking</p>
+<p class="cell cell-pl">Records both decisions</p>
+<p class="cell cell-pl">Stores pack; registers enablers; T3 opens</p>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">Same engine, same pattern as T0 and T1. Design may add technical work, never user scope: that goes back to T1.</p>
+<aside>One T2 run for TriageBot, in seven steps. One: T1’s pass opens the run. Two: the platform checks the three entry rules in the T2 spec: T1 passed or passed on a waiver, and the non-functional requirements and the autonomy levels exist, since the design is built against both. Three: the platform grants the read access the spec sets; the lead architect agent loads the registered T0 and T1 packs, and the four personas draft the fourteen design artifacts. No document said how long incident records are kept, so the agent asked the data owner and the same run resumed with the answer. Four: the lead agent writes the architecture document, links every Story to its design decisions, and merges the personas’ enabler Stories. The platform notifies each human counterpart: the engineering lead, the security officer, the data owner and the QA lead vet their rows, and the solution architect rules on the enablers. Five: five deterministic rules, all blocking, and the reviewer’s six checklist scores. Six: the solution architect and the security officer sign off. Seven: the platform stores the sealed pack, registers the approved enabler Stories as work items, and T3 opens. Design can add technical work and re-order Features for technical reasons, but a missing user requirement goes back to T1 as rework.</aside>
+</section>

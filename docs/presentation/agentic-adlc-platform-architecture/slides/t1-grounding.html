@@ -1,0 +1,17 @@
+<section id="t1-grounding" style="background:#F6F5F0">
+<p class="eyebrow">T1 · grounding and access</p>
+<h2 class="title">Built on the T0 pack and our own processes</h2>
+<div class="cards3">
+<div class="kc rise" style="--i:0"><p class="ks">SharePoint · registered T0 pack</p><h3>What T0 agreed</h3><p class="kx">Loaded by the lead requirements agent</p><p class="kq">UC-0001/T0/run-1: problem, value, tier low, data access</p><p class="kx">Feeds traceability, KPIs and the tier’s limits</p></div>
+<div class="kc rise" style="--i:1"><p class="ks">Confluence · /process-docs, /sops</p><h3>How the work is done</h3><p class="kx">Used by the lead agent and the QA lead</p><p class="kq">Service desk SOP › ticket priority P1 to P4</p><p class="kx">Feeds requirements, scenarios and handoffs</p></div>
+<div class="kc rise" style="--i:2"><p class="ks">Jira · related epics</p><h3>What exists already</h3><p class="kx">Used by the AI architect</p><p class="kq">Epics that touch ITSM resolver groups</p><p class="kx">Feeds NFRs and autonomy: writes need approval</p></div>
+</div>
+<div class="grow"></div>
+<div class="acc">
+<div class="ab y"><p class="at">Allowed, this run only</p><p class="ad">Read T0 evidence and the knowledge base; write T1 artifacts; data up to internal</p></div>
+<div class="ab n"><p class="at">Denied</p><p class="ad">Change any T0 evidence; write to any other terminal; anything not granted</p></div>
+<div class="ab c"><p class="at">Procedures</p><p class="ad">PB-T1-01 requirements · PB-T1-02 autonomy levels · PB-T1-03 metric catalogue</p></div>
+</div>
+<p style="font-size:26px; line-height:1.35; color:#44506A; margin-top:24px">Enterprise guardrails set the floor: tier low allows autonomy up to level 2 and needs 15 or more test scenarios.</p>
+<aside>T1 starts from what T0 agreed. The lead requirements agent loads the registered T0 pack: the problem, the value hypothesis, the risk tier and the data access table. The spec gives T1 read access to T0’s evidence and denies any change to it, so requirements trace back to T0 but cannot rewrite it. Then two knowledge sources the T1 spec names. Confluence process documents and SOPs: for TriageBot, the service desk SOP on ticket priorities P1 to P4 shapes the requirements, the test scenarios and when the agent must hand over to a person. Jira related epics: the AI architect finds existing work on ITSM resolver groups; writing to ITSM is a change to a live system, so routing needs a person’s approval. Access is for this run only, with data up to internal. Three versioned procedures guide the agents: the requirements playbook, the autonomy level scale and the metric catalogue. Enterprise guardrails set limits the agents cannot relax: for a low-tier use case, no action above autonomy level 2, which is act with a person’s approval, and at least 15 test scenarios. Loading the T0 pack from SharePoint assumes the proposed T0 registry; the queries shown are illustrative.</aside>
+</section>

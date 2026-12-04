@@ -1,0 +1,19 @@
+<section id="t2-access" style="background:#F6F5F0">
+<p class="eyebrow">T2 · access by spec</p>
+<h2 class="title">Who can touch what, agent or human</h2>
+<table class="tbl">
+<tr><th style="width:330px">Actor</th><th>Repo, registry, Confluence</th><th>T0–T1 packs</th><th>T2 artifacts</th><th>Enablers, spikes</th><th>Registered pack</th></tr>
+<tr class="grp"><td colspan="6">Agents</td></tr>
+<tr><td class="ra">Lead agent, personas</td><td>read, scoped</td><td>read only</td><td>draft</td><td>propose, link</td><td class="na">—</td></tr>
+<tr><td class="ra">Reviewer agent</td><td class="na">—</td><td>read</td><td>read</td><td>read</td><td class="na">—</td></tr>
+<tr><td class="ra">T3 agent, next</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td>read approved</td><td>read</td></tr>
+<tr class="grp"><td colspan="6">Humans</td></tr>
+<tr><td class="rp">Solution architect</td><td class="na">—</td><td>read</td><td>edit, sign off</td><td>decide</td><td>read</td></tr>
+<tr><td class="rp">Security officer</td><td class="na">—</td><td>read</td><td>edit security, sign off</td><td>tool scopes</td><td>read</td></tr>
+<tr><td class="rp">Eng lead, data owner, QA</td><td class="na">—</td><td>read</td><td>vet own rows</td><td>read</td><td>read</td></tr>
+<tr><td class="rp">Product owner, CoE</td><td class="na">—</td><td>read</td><td>read</td><td>read</td><td>read; CoE audits</td></tr>
+</table>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">— means not granted. No agent may provision infrastructure in T2. Agent rows are in the spec today; human rows are proposed.</p>
+<aside>The same footing for agents and humans, from the T2 spec. The lead architect agent and its personas read the architecture repository, the MCP registry, Confluence platform standards and SharePoint, limited to the scopes the spec names; they read the T0 and T1 evidence but may not change it; they draft T2 artifacts and propose and link enablers. The spec explicitly denies provisioning infrastructure: nothing gets built in design. The reviewer reads what it judges; the T3 agent reads the registered pack and the approved enablers. Humans: the solution architect edits, decides enablers and signs off; the security officer edits the security rows, rules on tool scopes and signs off; the engineering lead, the data owner and the QA lead vet their own rows; the product owner and the CoE read, and the CoE audits. The agent rows match today’s spec; the human rows are proposed.</aside>
+</section>

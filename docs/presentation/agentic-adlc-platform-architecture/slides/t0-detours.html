@@ -1,0 +1,46 @@
+<section id="t0-detours" style="background:#F6F5F0">
+<p class="eyebrow">T0 · detours</p>
+<h2 class="title">Detours that get the pack right</h2>
+<div class="eng">
+<!-- Row A top 0 h180: Blocked 0 · Clarify 346 w972 · Escalate 1384
+     Row M top 230 h170 (mid y 315): Open 0 · Build 346 · Checks 692 · Review 1038 · Decide 1384 (centres 140,486,832,1178,1524)
+     Row O top 480 h170: legend 0 · Rework 346 · Exception 692 · Terminate 1038 · Pass 1384 ; bus y 440 ; rework return x 400 -->
+<svg style="position:absolute; left:0; top:0" width="1664" height="650" viewBox="0 0 1664 650" aria-label="T0 main flow: TriageBot submitted, agents build, rules check, reviewer scores, business owner decides. Detours: blocked on entry rules; clarification between agent and owner and back; escalation hands the pack to a person. The decision branches to rework, exception, terminate or pass; rework returns to the agents.">
+<defs>
+<marker id="t0d-i" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#44506A" stroke="none"/></marker>
+<marker id="t0d-p" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B4501A" stroke="none"/></marker>
+<marker id="t0d-b" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2B5FA6" stroke="none"/></marker>
+</defs>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path d="M280 315 L340 315" stroke="#44506A" marker-end="url(#t0d-i)"/>
+<path d="M626 315 L686 315" stroke="#44506A" marker-end="url(#t0d-i)"/>
+<path d="M972 315 L1032 315" stroke="#44506A" marker-end="url(#t0d-i)"/>
+<path d="M1318 315 L1378 315" stroke="#44506A" marker-end="url(#t0d-i)"/>
+<path d="M140 186 L140 224" stroke="#2B5FA6" stroke-dasharray="8 8" marker-start="url(#t0d-b)" marker-end="url(#t0d-b)"/>
+<path d="M486 186 L486 224" stroke="#B4501A" stroke-dasharray="8 8" marker-start="url(#t0d-p)" marker-end="url(#t0d-p)"/>
+<path d="M1178 186 L1178 224" stroke="#B4501A" stroke-dasharray="8 8" marker-start="url(#t0d-p)" marker-end="url(#t0d-p)"/>
+<path d="M1524 180 L1524 224" stroke="#2B5FA6" marker-end="url(#t0d-b)"/>
+<path d="M1524 400 L1524 474" stroke="#44506A" marker-end="url(#t0d-i)"/>
+<path d="M1524 440 L486 440" stroke="#44506A"/>
+<path d="M486 440 L486 474" stroke="#44506A" marker-end="url(#t0d-i)"/>
+<path d="M832 440 L832 474" stroke="#44506A" marker-end="url(#t0d-i)"/>
+<path d="M1178 440 L1178 474" stroke="#44506A" marker-end="url(#t0d-i)"/>
+<path d="M400 480 L400 406" stroke="#B4501A" marker-end="url(#t0d-p)"/>
+</g>
+</svg>
+<div class="nb dash" style="left:0px; top:0px; height:180px"><p class="nn">Blocked</p><p class="nd">idea under 200 characters or owner not found</p></div>
+<div class="nb p soft dash" style="left:346px; top:0px; width:972px; height:180px"><p class="nn">Clarification · agent asks, person answers</p><p class="nd">“Who owns ticket data, and is personal data masked?” Owner: internal, IT Ops, masked. The same run resumes; not rework. Up to 2 rounds, 2 days each.</p></div>
+<div class="nb dash" style="left:1384px; top:0px; height:180px"><p class="nn">Escalation</p><p class="nd">4th rework or 7 days open: a person completes it</p></div>
+<div class="nb" style="left:0px; top:230px; height:170px"><p class="nn">Run opens</p><p class="nd">TriageBot submitted; entry rules checked</p></div>
+<div class="nb a" style="left:346px; top:230px; height:170px"><p class="nn">Agents build</p><p class="nd">personas draft 9 artifacts, propose spikes</p></div>
+<div class="nb" style="left:692px; top:230px; height:170px"><p class="nn">Rules check</p><p class="nd">fail → agent retries, up to 3 times</p></div>
+<div class="nb a" style="left:1038px; top:230px; height:170px"><p class="nn">Reviewer</p><p class="nd">scores 6 checklist items, recommends</p></div>
+<div class="nb p" style="left:1384px; top:230px; height:170px"><p class="nn">Sign-off</p><p class="nd">product owner and business owner sign</p></div>
+<div class="legend" style="left:0px; top:480px"><p class="chip chip-p">People decide</p><p class="chip chip-a">Agents prepare</p><p class="chip chip-pl">Platform runs it</p></div>
+<div class="nb p" style="left:346px; top:480px; height:170px"><p class="nn">Rework</p><p class="nd">comment goes back; T0 reruns, at most 3 times</p></div>
+<div class="nb p" style="left:692px; top:480px; height:170px"><p class="nn">Exception</p><p class="nd">to T1 on a waiver: owner, expiry, control</p></div>
+<div class="nb p" style="left:1038px; top:480px; height:170px"><p class="nn">Terminate</p><p class="nd">owner only, with a reason; CoE told</p></div>
+<div class="nb p" style="left:1384px; top:480px; height:170px"><p class="nn">Pass</p><p class="nd">pack registered; T1 opens with tier low</p></div>
+</div>
+<aside>This is the same engine as the platform section, now with T0’s own rules and TriageBot’s run. The middle row is the main path: TriageBot is submitted and the entry rules are checked; the lead agent and three personas draft the nine artifacts; rules check them, and a blocking failure goes straight back to the agents, up to three retries; the reviewer scores the six checklist items and recommends; the product owner and the business owner sign off. The top row shows the detours where agents and people loop to get the pack right. Blocked: if the idea is under 200 characters or the owner is not in the directory, the owner is told and the run waits. Clarification: for TriageBot the agent could not find who owns ticket data, so it asked; the owner answered internal, owned by IT operations, with personal data masked. The same run resumed, and it does not count as rework. T0 allows two rounds, with two days to answer each. Escalation: on the fourth rework, or once the run is seven days old, the platform hands the pack to a person to complete before the decision. The bottom row is the decision: rework sends the owner’s comment back and T0 reruns, at most three times before escalation; exception proceeds to T1 on a waiver with an owner, expiry and compensating control; terminate is the business owner’s alone, with a reason, and the CoE is told; pass seals the pack, registers it in the artifact repository and opens T1 with tier low. The clarification question is paraphrased from the reference case.</aside>
+</section>

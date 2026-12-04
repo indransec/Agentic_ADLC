@@ -1,0 +1,46 @@
+<section id="t1-detours" style="background:#F6F5F0">
+<p class="eyebrow">T1 · detours</p>
+<h2 class="title">Detours that get the requirements right</h2>
+<div class="eng">
+<!-- Row A top 0 h180: Blocked 0 · Clarify 346 w972 · Escalate 1384
+     Row M top 230 h170 (mid y 315): Open 0 · Build 346 · Checks 692 · Review 1038 · Decide 1384 (centres 140,486,832,1178,1524)
+     Row O top 480 h170: legend 0 · Rework 346 · Exception 692 · Terminate 1038 · Pass 1384 ; bus y 440 ; rework return x 400 -->
+<svg style="position:absolute; left:0; top:0" width="1664" height="650" viewBox="0 0 1664 650" aria-label="T1 main flow: T0 pass opens the run, agents build, rules check, reviewer scores, both owners sign. Detours: blocked on entry rules; clarification between agent and owner; escalation to a person. The decision branches to rework, exception, terminate or pass; rework returns to the agents, or to T0 by cause.">
+<defs>
+<marker id="t1d-i" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#44506A" stroke="none"/></marker>
+<marker id="t1d-p" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#B4501A" stroke="none"/></marker>
+<marker id="t1d-b" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#2B5FA6" stroke="none"/></marker>
+</defs>
+<g fill="none" stroke-width="3" stroke-linecap="round">
+<path d="M280 315 L340 315" stroke="#44506A" marker-end="url(#t1d-i)"/>
+<path d="M626 315 L686 315" stroke="#44506A" marker-end="url(#t1d-i)"/>
+<path d="M972 315 L1032 315" stroke="#44506A" marker-end="url(#t1d-i)"/>
+<path d="M1318 315 L1378 315" stroke="#44506A" marker-end="url(#t1d-i)"/>
+<path d="M140 186 L140 224" stroke="#2B5FA6" stroke-dasharray="8 8" marker-start="url(#t1d-b)" marker-end="url(#t1d-b)"/>
+<path d="M486 186 L486 224" stroke="#B4501A" stroke-dasharray="8 8" marker-start="url(#t1d-p)" marker-end="url(#t1d-p)"/>
+<path d="M1178 186 L1178 224" stroke="#B4501A" stroke-dasharray="8 8" marker-start="url(#t1d-p)" marker-end="url(#t1d-p)"/>
+<path d="M1524 180 L1524 224" stroke="#2B5FA6" marker-end="url(#t1d-b)"/>
+<path d="M1524 400 L1524 474" stroke="#44506A" marker-end="url(#t1d-i)"/>
+<path d="M1524 440 L486 440" stroke="#44506A"/>
+<path d="M486 440 L486 474" stroke="#44506A" marker-end="url(#t1d-i)"/>
+<path d="M832 440 L832 474" stroke="#44506A" marker-end="url(#t1d-i)"/>
+<path d="M1178 440 L1178 474" stroke="#44506A" marker-end="url(#t1d-i)"/>
+<path d="M400 480 L400 406" stroke="#B4501A" marker-end="url(#t1d-p)"/>
+</g>
+</svg>
+<div class="nb dash" style="left:0px; top:0px; height:180px"><p class="nn">Blocked</p><p class="nd">T0 not passed, or tier or value hypothesis missing</p></div>
+<div class="nb p soft dash" style="left:346px; top:0px; width:972px; height:180px"><p class="nn">Clarification · agent asks, person answers</p><p class="nd">“May TriageBot route P1 tickets itself?” Product owner: no, a person routes every P1. Becomes a behavioural rule. Same run resumes; up to 2 rounds, 2 days each.</p></div>
+<div class="nb dash" style="left:1384px; top:0px; height:180px"><p class="nn">Escalation</p><p class="nd">4th rework or 10 days open: a person completes it</p></div>
+<div class="nb" style="left:0px; top:230px; height:170px"><p class="nn">Run opens</p><p class="nd">T0 pass triggers it; entry rules checked</p></div>
+<div class="nb a" style="left:346px; top:230px; height:170px"><p class="nn">Agents build</p><p class="nd">personas draft 9 artifacts, Features, Stories</p></div>
+<div class="nb" style="left:692px; top:230px; height:170px"><p class="nn">Rules check</p><p class="nd">6 blocking; fail → agent retries up to 3</p></div>
+<div class="nb a" style="left:1038px; top:230px; height:170px"><p class="nn">Reviewer</p><p class="nd">scores 5 checklist items, recommends</p></div>
+<div class="nb p" style="left:1384px; top:230px; height:170px"><p class="nn">Sign-off</p><p class="nd">product owner and business owner sign</p></div>
+<div class="legend" style="left:0px; top:480px"><p class="chip chip-p">People decide</p><p class="chip chip-a">Agents prepare</p><p class="chip chip-pl">Platform runs it</p></div>
+<div class="nb p" style="left:346px; top:480px; height:170px"><p class="nn">Rework</p><p class="nd">run 1: owner overrules a pass; baselines guessed</p></div>
+<div class="nb p" style="left:692px; top:480px; height:170px"><p class="nn">Exception</p><p class="nd">to T2 on a waiver: owner, expiry, control</p></div>
+<div class="nb p" style="left:1038px; top:480px; height:170px"><p class="nn">Terminate</p><p class="nd">business owner only, with a reason</p></div>
+<div class="nb p" style="left:1384px; top:480px; height:170px"><p class="nn">Pass</p><p class="nd">run 2: pack and plan registered; T2 opens</p></div>
+</div>
+<aside>The same engine again, with T1’s rules and TriageBot’s two T1 runs. The middle row is the main path: T0’s pass opens the run and the three entry rules are checked; the lead agent and personas draft the nine artifacts and the Features and Stories; six blocking rules check them, and a failure goes back to the agents for up to three retries; the reviewer scores five checklist items and recommends; both owners sign. The top row is the detours. Blocked: if T0 has not passed, or the tier or value hypothesis is missing, the run waits. Clarification: the agents could not tell whether TriageBot may route P1 tickets itself, so they asked; the product owner said no, a person routes every P1, and that became a behavioural requirement. The same run resumed; two rounds, two days each. Escalation: on the fourth rework, or after ten days, a person completes the pack. The bottom row is the decision, and TriageBot shows a real one. In run 1 the reviewer recommended pass, but SPK-1 was still open, so the KPI baselines were estimates. The product owner overruled the reviewer and chose rework with root cause requirement: close the spike first. The platform records the disagreement and its reason. Rework is routed by cause: a requirement problem reruns T1, as here; a qualification problem goes back to T0. Run 2 had measured baselines and passed: the pack and plan are registered and T2 opens. Exception would go to T2 on a waiver; terminate is the business owner’s alone. The run 1 rework is from the TriageBot journey; the P1 clarification is illustrative.</aside>
+</section>

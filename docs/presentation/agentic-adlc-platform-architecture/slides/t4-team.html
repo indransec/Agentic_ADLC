@@ -1,0 +1,16 @@
+<section id="t4-team" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">T4 · who takes part</p>
+<h2 class="title">A lead agent for the QA lead, four personas</h2>
+<table class="tbl">
+<tr><th style="width:360px">Agent persona</th><th style="width:380px">Covers (spec subagents)</th><th>Builds</th><th style="width:320px">Human counterpart</th></tr>
+<tr><td class="ra">Lead QA eval agent</td><td>Judge; coordinates</td><td>Judge calibration, regression pack, the QA document</td><td class="rp">QA and eval lead · A, signs</td></tr>
+<tr><td class="ra">Infra agent</td><td>(new) stage provisioning</td><td>Stage environment for the candidate hash</td><td class="rp">SRE</td></tr>
+<tr><td class="ra">Functional and trajectory</td><td>Test runner</td><td>Case results, quality against thresholds</td><td class="rp">QA and eval lead</td></tr>
+<tr><td class="ra">Red-team and runtime trust</td><td>Failure-mode tester</td><td>RAI against thresholds, failure modes</td><td class="rp">QA lead; RAI officer</td></tr>
+<tr><td class="ra">AI quality engineer</td><td>Dataset curator, cost-latency profiler</td><td>Golden set register, cost and latency, defect log</td><td class="rp">Data owner · C</td></tr>
+<tr><td class="ra">Independent QA reviewer</td><td>Common reviewer</td><td>Checklist scores and a recommendation</td><td class="rp">Product owner · R, signs</td></tr>
+</table>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">The T4 spec has the QA lead and the product owner sign. The personas and the stage infra agent are proposed.</p>
+<aside>The T4 cast, as you described it. The lead QA evaluation agent works for the QA and evaluation lead: it covers the judge, calibrates it against human labels, freezes the regression pack and writes the QA and evaluation document. The infra agent provisions the stage environment for the exact candidate hash; this is new, since today’s spec has the platform deploy the test environment, and its counterpart is the SRE. The functional and trajectory agent covers the test runner: end-to-end accuracy, retrieval fidelity and multi-step tool trajectories against live stage integrations. The red-team and runtime trust agent covers the failure-mode tester: safety, privacy limits and fault recovery; for a low-tier case red teaming is a smoke level. The AI quality engineer covers the dataset curator and the cost and latency profiler, and keeps the defect log; the data owner is consulted on the golden set. The independent reviewer scores and recommends. You said the QA lead decides; the T4 spec today also requires the product owner, which keeps the business view in the release decision, so I have shown both.</aside>
+</section>

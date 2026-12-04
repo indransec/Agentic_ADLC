@@ -1,0 +1,22 @@
+<section id="t3-tasks" style="background:#F6F5F0">
+<p class="eyebrow">T3 · Tasks</p>
+<h2 class="title">Stories become Tasks, in dependency order</h2>
+<div class="sflow">
+<div class="st a rise" style="--i:0"><p class="sn">Personas propose</p><p class="sd">Tasks per Story, each with a reason and dependencies</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st a rise" style="--i:1"><p class="sn">Lead agent orders</p><p class="sd">merges, sequences, marks Tasks only a person can do</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st p rise" style="--i:2"><p class="sn">Engineering lead approves</p><p class="sd">the plan once; Tasks within authority then just run</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st rise" style="--i:3"><p class="sn">Platform registers</p><p class="sd">Tasks under Stories; tracks each to done</p></div>
+</div>
+<div class="grow"></div>
+<div class="cards3">
+<div class="kc rise" style="--i:4"><p class="ks">Task 1 · infra agent</p><h3>Build dev from the template</h3><p class="kx">Infra pull request; engineering lead merges</p><p class="kq">Built and verified</p></div>
+<div class="kc rise" style="--i:5"><p class="ks">Human Task · ITSM admin</p><h3>Create the service account</h3><p class="kx">Agents may not create accounts</p><p class="kq">Run waited, then resumed</p></div>
+<div class="kc rise" style="--i:6"><p class="ks">SPK-3 closed · platform engineer</p><h3>ITSM API can write routing</h3><p class="kx">One technical Story added</p><p class="kq">Changed the design: architect signs</p></div>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">31 Tasks proposed for TriageBot, in order. A new user-facing Story goes back to T1; a design change needs the architect.</p>
+<aside>T3’s work items are Tasks. Each persona proposes Tasks for the Stories in its area, each with a reason and its dependencies. The lead agent merges and orders them and marks the ones only a person can do. The engineering lead approves the plan once; after that, Tasks within the terminal’s authority run without approval one by one, and people approve at the existing points, such as merging a pull request and signing off. The platform registers the Tasks under their Stories and tracks each to done. For TriageBot, 31 Tasks. Task one: the infra agent builds the dev environment from the pinned template through a pull request the engineering lead merges, then verifies it. A human Task: the tests need an ITSM service account that agents may not create, so the ITSM admin creates it; the run waits as it would for a clarification, then resumes. And SPK-3, rolled over from T2, is closed: the ITSM API can write routing fields. That adds one technical Story, which changes the design, so the solution architect signs T3 as well. A new user-facing Story would go back to T1 instead. This follows the TriageBot journey deck.</aside>
+</section>

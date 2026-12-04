@@ -1,0 +1,19 @@
+<section id="t4-access" style="background:#F6F5F0">
+<p class="eyebrow">T4 · access by spec</p>
+<h2 class="title">Who can touch what, agent or human</h2>
+<table class="tbl">
+<tr><th style="width:330px">Actor</th><th>Harness, stage</th><th>Datasets</th><th>Code, package</th><th>T1 thresholds</th><th>Registered results</th></tr>
+<tr class="grp"><td colspan="6">Agents</td></tr>
+<tr><td class="ra">Lead agent, personas</td><td>run; stage only</td><td>read approved</td><td class="na">—</td><td>read only</td><td class="na">—</td></tr>
+<tr><td class="ra">QA reviewer agent</td><td>read results</td><td class="na">—</td><td class="na">—</td><td>read</td><td class="na">—</td></tr>
+<tr><td class="ra">T5 agent, next</td><td class="na">—</td><td class="na">—</td><td>read, by hash</td><td>read</td><td>read</td></tr>
+<tr class="grp"><td colspan="6">Humans</td></tr>
+<tr><td class="rp">QA and eval lead</td><td>read, label</td><td>read</td><td class="na">—</td><td>read</td><td>read, sign off</td></tr>
+<tr><td class="rp">Product owner</td><td>read</td><td class="na">—</td><td class="na">—</td><td>read</td><td>read, sign off</td></tr>
+<tr><td class="rp">Data owner</td><td class="na">—</td><td>approve</td><td class="na">—</td><td class="na">—</td><td>read</td></tr>
+<tr><td class="rp">Eng lead, CoE</td><td>read</td><td class="na">—</td><td class="na">—</td><td>read</td><td>read; CoE audits</td></tr>
+</table>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">— means not granted. Nobody in T4 can change the code, the package or the thresholds it is judged against. Human rows are proposed.</p>
+<aside>T4 is where separation of duties matters most: the evaluator can never improve what it is grading. The lead agent and its personas run the harness in stage only, read approved datasets and read T1’s thresholds, but cannot write code, the package or the thresholds, and cannot deploy anywhere. The reviewer reads results. T5’s agent reads the package by its hash and the registered results. Humans: the QA and evaluation lead reads, labels the calibration slice and signs off; the product owner reads and signs off; the data owner approves datasets; the engineering lead and CoE read, and the CoE audits. Not even people change thresholds in T4: that is rework to T1. The agent rows match today’s T4 spec; the human rows are proposed.</aside>
+</section>

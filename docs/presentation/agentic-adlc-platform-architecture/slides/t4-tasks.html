@@ -1,0 +1,22 @@
+<section id="t4-tasks" style="background:#F6F5F0">
+<p class="eyebrow">T4 · Tasks and Bugs</p>
+<h2 class="title">Evaluation Tasks in, Bugs out</h2>
+<div class="sflow">
+<div class="st a rise" style="--i:0"><p class="sn">Personas propose</p><p class="sd">evaluation Tasks from T1 thresholds and the tier</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st a rise" style="--i:1"><p class="sn">Lead agent orders</p><p class="sd">merges; marks people’s Tasks: dataset, labels</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st p rise" style="--i:2"><p class="sn">QA lead approves</p><p class="sd">the plan once; defects reviewed as Bugs</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st rise" style="--i:3"><p class="sn">Platform registers</p><p class="sd">Tasks; Bugs linked to Story and root cause</p></div>
+</div>
+<div class="grow"></div>
+<div class="cards3">
+<div class="kc rise" style="--i:4"><p class="ks">Human Task · data owner</p><h3>Approve the golden set</h3><p class="kx">Needed before the run can start</p><p class="kq">Approved</p></div>
+<div class="kc rise" style="--i:5"><p class="ks">Human Task · QA lead</p><h3>Label a calibration slice</h3><p class="kx">So the LLM judge can be trusted</p><p class="kq">Agreement at least 0.85</p></div>
+<div class="kc rise" style="--i:6"><p class="ks">BUG-1 · run 1</p><h3>Tool timeout under load</h3><p class="kx">Linked to its FEAT-2 Story; cause T3</p><p class="kq">Rework → T3 run 2, new hash</p></div>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">T4 adds no Features or Stories: it verifies one fixed build. Fixes always go back through rework, then a new hash is tested from scratch.</p>
+<aside>From T4 on, nothing new comes into scope: these terminals verify and release one fixed build. So T4’s work items are Tasks and Bugs. The personas propose evaluation Tasks from T1’s thresholds and the tier’s requirements. The lead agent merges them and marks the Tasks only a person can do. The QA lead approves the plan once. Every defect found becomes a Bug, linked to the Story it affects and to the terminal where the root cause lies. TriageBot has two human Tasks: the data owner approves the golden set, which the run needs to start, and the QA lead labels a slice of cases so the LLM judge can be calibrated to at least 0.85 agreement. And in run 1, BUG-1: under load an ITSM tool call timed out and tickets went unrouted. It is linked to its routing Story and its root cause is in T3, so the QA lead sends it back as rework. T3 run 2 fixes it with a timeout and retry and builds a new hash, which T4 evaluates from scratch. Linking BUG-1 to a FEAT-2 Story is my inference from the routing feature.</aside>
+</section>

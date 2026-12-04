@@ -1,0 +1,17 @@
+<section id="t0-register" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">T0 · after sign-off</p>
+<h2 class="title">Signed off, sealed, then registered</h2>
+<div class="reg">
+<div class="vsteps">
+<div class="st p"><p class="sn">1 · Sign-off</p><p class="sd">product owner and business owner approve the pack</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">2 · Sealed</p><p class="sd">hashes written to the ledger: UC-0001/T0/run-1</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">3 · Registered</p><p class="sd">pack stored in SharePoint or blob storage</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st a"><p class="sn">4 · Loaded</p><p class="sd">T1 agent and people open it per their access</p></div>
+</div>
+<div class="code"><p><span class="cm"># T0 spec, proposed additions</span></p><p><span class="ky">evidence:</span></p><p>  <span class="ky">registry:</span></p><p>    target: sharepoint   <span class="cm"># or blob</span></p><p>    path: /adlc/${usecase_id}/T0/${run_version}</p><p>    on: [pass, exception]</p><p><span class="ky">authorities:</span></p><p>  <span class="ky">sign_off:</span></p><p>    roles: [product_owner, business_owner]</p><p>  <span class="ky">humans:</span></p><p>    product_owner: [pack:edit, spikes:decide]</p><p>    business_owner: [pack:read, terminate]</p><p>    rai_officer: [pack:read]</p><p>    adlc_coe: [pack:read, audit]</p></div>
+</div>
+<aside>Once the product owner and the business owner have both approved, three things happen, all done by the platform. The pack is sealed: the content hash of every artifact is written to the append-only ledger, keyed by use case, terminal and run, for TriageBot UC-0001 slash T0 slash run 1. Then the pack is registered: stored in the artifact repository the spec names, a SharePoint library or a blob storage container, at a path built from the use case and run. Then it is loaded: the T1 agent reads it through its own access, and each person opens it according to the access the spec gives their role. On the right is how that could be configured in the T0 spec. These are proposed additions, since today’s spec is a proof-of-concept sample: a registry block naming the target and path and the outcomes that trigger registration, sign-off by both owners, and a humans block giving each role its rights on the pack and the spikes. The repository copy is for people to use; the ledger hash is what proves it has not changed.</aside>
+</section>

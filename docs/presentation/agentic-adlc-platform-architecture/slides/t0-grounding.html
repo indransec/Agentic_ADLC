@@ -1,0 +1,17 @@
+<section id="t0-grounding" style="background:#F6F5F0">
+<p class="eyebrow">T0 · grounding and access</p>
+<h2 class="title">Grounded in our own knowledge, read-only</h2>
+<div class="cards3">
+<div class="kc rise" style="--i:0"><p class="ks">SharePoint · /strategy, /policies</p><h3>Policies and strategy</h3><p class="kx">Used by the risk &amp; governance lead and the AI architect</p><p class="kq">sharepoint_read(“policies/ai-use-policy.md”, “Risk tiers”)</p><p class="kx">Feeds the risk tier rationale and data handling</p></div>
+<div class="kc rise" style="--i:1"><p class="ks">Confluence · /business-capabilities</p><h3>Business capabilities</h3><p class="kx">Used by the business analyst</p><p class="kq">IT service management › ticket routing</p><p class="kx">Feeds the business problem and value hypothesis</p></div>
+<div class="kc rise" style="--i:2"><p class="ks">Portfolio · existing agents</p><h3>Duplicate check</h3><p class="kx">Used by the lead intake agent</p><p class="kq">Is there already an agent like TriageBot?</p><p class="kx">Feeds the duplicate rule: similarity under 0.85</p></div>
+</div>
+<div class="grow"></div>
+<div class="acc">
+<div class="ab y"><p class="at">Allowed, this run only</p><p class="ad">Read the knowledge base and portfolio; write T0 artifacts; data up to internal</p></div>
+<div class="ab n"><p class="at">Denied</p><p class="ad">Write to any other terminal; contact external parties; anything not granted</p></div>
+<div class="ab c"><p class="at">Procedures</p><p class="ad">PB-T0-01 intake · PB-T0-02 suitability rubric · PB-T0-03 risk classification</p></div>
+</div>
+<p style="font-size:26px; line-height:1.35; color:#44506A; margin-top:24px">No source has the fact? The agent asks a person and says where it looked. It never guesses.</p>
+<aside>This is where retrieval and tools come in. In T0 the agents are grounded only in the organisation’s own knowledge, through three read-only sources named in the T0 spec. SharePoint strategy and policies: the risk and governance lead and the AI architect read, for example, the risk tiers section of the AI use policy; the platform records the citation against the risk classification row it supports. Confluence business capabilities: the business analyst finds the capability TriageBot would serve, IT service management and ticket routing, to frame the problem and the value. The agent portfolio: the lead agent checks whether an agent like TriageBot already exists; an advisory rule flags anything at 0.85 similarity or above. Access is granted for this run only: read the knowledge base and the portfolio, write T0 artifacts, and no data above internal. Writing to any other terminal and contacting external parties are denied, and anything not granted is refused. Three versioned procedures guide the agents: the intake playbook, the suitability rubric and the risk classification method. When no source has a fact, the agent does not guess: it asks the right person and says where it looked. The Confluence query shown is illustrative; the SharePoint call matches the shape of the recorded demo.</aside>
+</section>

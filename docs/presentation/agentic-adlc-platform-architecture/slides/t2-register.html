@@ -1,0 +1,17 @@
+<section id="t2-register" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">T2 · after sign-off</p>
+<h2 class="title">Signed off, sealed, then registered</h2>
+<div class="reg">
+<div class="vsteps">
+<div class="st p"><p class="sn">1 · Sign-off</p><p class="sd">solution architect and security officer approve</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">2 · Sealed</p><p class="sd">hashes written to the ledger: UC-0001/T2/run-1</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">3 · Registered</p><p class="sd">project folder in SharePoint or blob; document on the ADO Epic; enablers created</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st a"><p class="sn">4 · Loaded</p><p class="sd">T3 agent and people open it per their access</p></div>
+</div>
+<div class="code"><p><span class="cm"># T2 spec, proposed additions</span></p><p><span class="ky">evidence:</span></p><p>  <span class="ky">registry:</span></p><p>    targets: [sharepoint, ado]  <span class="cm"># or blob</span></p><p>    path: /adlc/${usecase_id}/T2/${run_version}</p><p>    on: [pass, exception]</p><p>  <span class="ky">work_items:</span></p><p>    register: [enabler_story, spike]</p><p>    parent: T1.feature</p><p><span class="ky">authorities:</span></p><p>  <span class="ky">humans:</span></p><p>    solution_architect: [pack:edit, enablers:decide]</p><p>    security_officer: [rows:security, scopes:decide]</p><p>    engineering_lead: [rows:vet]</p><p>    product_owner: [pack:read]</p></div>
+</div>
+<aside>After the solution architect and the security officer approve, the platform seals the pack, with every artifact’s hash written to the ledger under UC-0001, T2, run 1. It registers the pack in the use case’s project folder in SharePoint, or in blob storage; attaches the architecture document to the Epic in Azure DevOps; and creates the approved enabler Stories under their Features, with the rolled-over spike. Then T3’s agent loads the design through its own access, and people open it according to their role’s access. On the right, how the T2 spec could configure it: the registry targets and path, enabler Stories and spikes registered under T1’s Features, and the rights of each human role. Sign-off by the architect and security officer is in the spec today; the rest is proposed. As in T1, creating work items in Azure DevOps assumes the connector planned for later.</aside>
+</section>

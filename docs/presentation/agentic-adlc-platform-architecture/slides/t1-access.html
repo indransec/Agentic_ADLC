@@ -1,0 +1,19 @@
+<section id="t1-access" style="background:#F6F5F0">
+<p class="eyebrow">T1 · access by spec</p>
+<h2 class="title">Who can touch what, agent or human</h2>
+<table class="tbl">
+<tr><th style="width:330px">Actor</th><th>Confluence, Jira</th><th>T0 pack</th><th>T1 artifacts</th><th>Features, Stories</th><th>Registered pack</th></tr>
+<tr class="grp"><td colspan="6">Agents</td></tr>
+<tr><td class="ra">Lead agent, personas</td><td>read, scoped paths</td><td>read only</td><td>draft</td><td>propose, group</td><td class="na">—</td></tr>
+<tr><td class="ra">Reviewer agent</td><td class="na">—</td><td>read</td><td>read</td><td>read</td><td class="na">—</td></tr>
+<tr><td class="ra">T2 agent, next</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td>read approved</td><td>read</td></tr>
+<tr class="grp"><td colspan="6">Humans</td></tr>
+<tr><td class="rp">Product owner</td><td class="na">—</td><td>read</td><td>edit, sign off</td><td>decide, edit</td><td>read</td></tr>
+<tr><td class="rp">Business owner</td><td class="na">—</td><td>read</td><td>read, sign off</td><td>approve</td><td>read</td></tr>
+<tr><td class="rp">QA lead, architect, RAI</td><td class="na">—</td><td>read</td><td>vet own rows</td><td>QA lead: evals</td><td>read</td></tr>
+<tr><td class="rp">ADLC CoE</td><td class="na">—</td><td>read</td><td>read</td><td>read</td><td>read, audit</td></tr>
+</table>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">— means not granted. Agent rows are in the T1 spec today; human rows are proposed. Nobody in T1 can change T0’s evidence.</p>
+<aside>The same footing for agents and humans, now from the T1 spec. Agents: the lead requirements agent and its personas read Confluence, Jira and SharePoint, limited to the paths the spec names; they read the T0 pack but the spec denies any change to it; they draft T1 artifacts and propose and group Features and Stories. The reviewer agent only reads what it judges. The T2 agent reads the registered pack and the approved plan, nothing else. Humans: the product owner edits artifacts, decides on the plan and signs off; the business owner approves the plan, signs off and alone can terminate; the QA lead, the solution architect and the RAI officer vet their own rows, and the QA lead approves the use-case evaluations; the ADLC CoE reads everything for audit. People’s own access to Confluence and Jira stays with the enterprise; the platform governs only what they do through it. The agent rows match today’s T1 spec; the human rows are proposed additions, as for T0.</aside>
+</section>

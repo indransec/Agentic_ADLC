@@ -1,0 +1,19 @@
+<section id="t0-access" style="background:#F6F5F0">
+<p class="eyebrow">T0 · access by spec</p>
+<h2 class="title">Who can touch what, agent or human</h2>
+<table class="tbl">
+<tr><th style="width:330px">Actor</th><th>SharePoint, Confluence</th><th>Portfolio</th><th>T0 artifacts</th><th>Spikes</th><th>Registered pack</th></tr>
+<tr class="grp"><td colspan="6">Agents</td></tr>
+<tr><td class="ra">Intake agent, personas</td><td>read, scoped paths</td><td>read</td><td>draft</td><td>propose, merge</td><td class="na">—</td></tr>
+<tr><td class="ra">Reviewer agent</td><td class="na">—</td><td class="na">—</td><td>read</td><td>read</td><td class="na">—</td></tr>
+<tr><td class="ra">T1 agent, next</td><td class="na">—</td><td class="na">—</td><td class="na">—</td><td>read roll-overs</td><td>read</td></tr>
+<tr class="grp"><td colspan="6">Humans</td></tr>
+<tr><td class="rp">Product owner</td><td class="na">—</td><td class="na">—</td><td>edit, sign off</td><td>decide</td><td>read</td></tr>
+<tr><td class="rp">Business owner</td><td class="na">—</td><td class="na">—</td><td>read, sign off</td><td>read</td><td>read</td></tr>
+<tr><td class="rp">Architect, RAI officer</td><td class="na">—</td><td class="na">—</td><td>vet own rows</td><td>read</td><td>read</td></tr>
+<tr><td class="rp">ADLC CoE</td><td class="na">—</td><td class="na">—</td><td>read</td><td>read</td><td>read, audit</td></tr>
+</table>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">— means not granted. Each cell is one line of T0 spec config; the platform checks it on every call and refuses anything else.</p>
+<aside>This puts agents and humans on the same footing: every actor’s access comes from the T0 spec, and the platform enforces it on every call. Agents: the intake agent and its personas read the knowledge sources, limited to the paths the spec names, and the portfolio; they draft T0 artifacts and propose and merge spikes; they cannot touch the registered pack or any other terminal. The reviewer agent only reads the artifacts and spikes it judges. The T1 agent, next in line, reads the registered pack and the rolled-over spikes, nothing else from T0. Humans: the product owner edits artifacts, decides spikes and signs off; the business owner reads and signs off, and alone can terminate; the solution architect and the RAI officer vet their own rows; the ADLC CoE reads everything for audit. Humans’ own access to SharePoint and Confluence stays with the enterprise; the platform governs only what they can do through it. The dash means not granted. Changing who can do what is a reviewed spec change, not a code change. The human rows are proposed additions to today’s proof-of-concept spec.</aside>
+</section>

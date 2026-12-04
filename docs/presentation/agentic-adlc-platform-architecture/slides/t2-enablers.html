@@ -1,0 +1,22 @@
+<section id="t2-enablers" style="background:#F6F5F0">
+<p class="eyebrow">T2 · enabler Stories</p>
+<h2 class="title">The technical work no user Story owns</h2>
+<div class="sflow">
+<div class="st a rise" style="--i:0"><p class="sn">Personas propose</p><p class="sd">enablers from their rows: tools, data, observability</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st a rise" style="--i:1"><p class="sn">Lead agent merges</p><p class="sd">links each to the Stories it enables; may re-order</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st p rise" style="--i:2"><p class="sn">People decide</p><p class="sd">architect approves; security officer on tool scopes</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="st rise" style="--i:3"><p class="sn">Platform registers</p><p class="sd">after sign-off: enablers under their Features</p></div>
+</div>
+<div class="grow"></div>
+<div class="cards3">
+<div class="kc rise" style="--i:4"><p class="ks">Enabler · AI engineering lead</p><h3>New ITSM routing tool</h3><p class="kx">Not in the MCP registry, so flagged new</p><p class="kq">Security officer narrowed its write scope</p></div>
+<div class="kc rise" style="--i:5"><p class="ks">Enabler · data owner</p><h3>Ticket-history retrieval</h3><p class="kx">Both Features need it</p><p class="kq">Moved into FEAT-1 for technical order</p></div>
+<div class="kc rise" style="--i:6"><p class="ks">Enabler · RAI lead and QA lead</p><h3>Kill switch and metrics</h3><p class="kx">Stop the agent; emit what T4 and T8 measure</p><p class="kq">Kept as proposed</p></div>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">SPK-3, “Can the ITSM API write routing fields?”, rolls over to T3: nothing T3 must have depends on it. No new user scope: that is rework to T1.</p>
+<aside>Like spikes in T0 and Features and Stories in T1, T2 has its own kind of work item: enabler Stories, the technical work that no user Story owns. Each persona proposes enablers from its own rows: new tools, data access, observability. The lead agent merges them, links each to the Stories it enables, and may re-order Features for technical reasons. The solution architect approves them, and the security officer rules on anything that touches tool scopes. After sign-off the platform registers them as work items under their Features. TriageBot gets three. A new ITSM routing tool, because the MCP registry has no approved tool that writes routing fields; the security officer narrowed its write scope, which is an artifact edit, so the rules run again before sign-off. Ticket-history retrieval, which both Features need, so the agent moved it into FEAT-1. And the kill switch with its metrics, so the agent can be stopped and so evaluation and operations can measure it. The agent also raised spike SPK-3: can the ITSM API write routing fields? The architect rolled it over to T3, because no mandatory T3 input depends on it. Design never adds user scope; a missing requirement goes back to T1. All of this follows the TriageBot journey deck.</aside>
+</section>

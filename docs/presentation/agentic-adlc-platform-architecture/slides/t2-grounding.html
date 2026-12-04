@@ -1,0 +1,17 @@
+<section id="t2-grounding" style="background:#F6F5F0">
+<p class="eyebrow">T2 · grounding and access</p>
+<h2 class="title">Designed from approved patterns and tools</h2>
+<div class="cards3">
+<div class="kc rise" style="--i:0"><p class="ks">Architecture repo · reference, ADRs</p><h3>Patterns we trust</h3><p class="kx">Used by the lead architect agent</p><p class="kq">Reference: retrieval plus tool-calling agent</p><p class="kx">Feeds the pattern and design decisions</p></div>
+<div class="kc rise" style="--i:1"><p class="ks">MCP registry · approved servers</p><h3>Tools we allow</h3><p class="kx">Used by the AI engineering lead</p><p class="kq">Is there an approved ITSM write tool? No</p><p class="kx">Flagged as new: becomes an enabler Story</p></div>
+<div class="kc rise" style="--i:2"><p class="ks">Confluence · /platform-standards</p><h3>Standards we follow</h3><p class="kx">Used by the data owner and RAI lead</p><p class="kq">Logging, retention and kill-switch standards</p><p class="kx">Feeds data, memory and security rows</p></div>
+</div>
+<div class="grow"></div>
+<div class="acc">
+<div class="ab y"><p class="at">Allowed, this run only</p><p class="ad">Read T0–T1 evidence, architecture repo, component catalogue; write T2 artifacts</p></div>
+<div class="ab n"><p class="at">Denied</p><p class="ad">Change T0–T1 evidence; provision any infrastructure; anything not granted</p></div>
+<div class="ab c"><p class="at">Procedures</p><p class="ad">PB-T2-01 architecture · PB-T2-02 agentic patterns · PB-T2-03 reference architectures</p></div>
+</div>
+<p style="font-size:26px; line-height:1.35; color:#44506A; margin-top:24px">The T0 and T1 packs load from SharePoint. Tier low means a lightweight threat model and no architecture board.</p>
+<aside>T2 designs from what the enterprise already trusts, through the read-only sources the T2 spec names. The architecture repository holds reference architectures and decision records: the lead agent starts from the reference for a retrieval and tool-calling agent, which shapes the pattern and the design decisions. The MCP registry lists approved servers and tools: the AI engineering lead finds no approved tool that writes routing fields in ITSM, so the contract is flagged as new; a rule allows that only when flagged, and building it becomes an enabler Story. Confluence platform standards cover logging, retention and the kill switch, which shape the data, memory and security rows. The registered T0 and T1 packs load from SharePoint; the spec lets T2 read their evidence but never change it. Agents may not provision infrastructure in T2; that waits for T3, through a pull request a person merges. Three versioned procedures guide the work. Tiering applies too: a low-tier case like TriageBot needs a lightweight threat model and no architecture board review. The queries are illustrative; the flagged ITSM tool is from the TriageBot journey.</aside>
+</section>

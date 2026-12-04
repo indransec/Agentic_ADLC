@@ -1,0 +1,17 @@
+<section id="t3-register" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">T3 · after sign-off</p>
+<h2 class="title">Signed off, sealed, then registered</h2>
+<div class="reg">
+<div class="vsteps">
+<div class="st p"><p class="sn">1 · Sign-off</p><p class="sd">engineering lead, and the architect for the deviation</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">2 · Sealed</p><p class="sd">package hash and artifacts to the ledger: UC-0001/T3/run-1</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">3 · Registered</p><p class="sd">package in the artifact store; document in SharePoint or blob and on the ADO Epic; Tasks closed</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st a"><p class="sn">4 · Loaded</p><p class="sd">T4 agent and people open it per their access</p></div>
+</div>
+<div class="code"><p><span class="cm"># T3 spec, proposed additions</span></p><p><span class="ky">evidence:</span></p><p>  <span class="ky">registry:</span></p><p>    targets: [sharepoint, ado]  <span class="cm"># or blob</span></p><p>    path: /adlc/${usecase_id}/T3/${run_version}</p><p>    package: artifact_store</p><p>  <span class="ky">work_items:</span></p><p>    register: [task, story]</p><p>    parent: T1.story</p><p><span class="ky">authorities:</span></p><p>  <span class="ky">humans:</span></p><p>    engineering_lead: [tasks:approve, merge]</p><p>    sre: [infra:merge, access:grant]</p><p>    solution_architect: [deviation:sign]</p><p>    qa_eval_lead: [pack:read]</p></div>
+</div>
+<aside>After sign-off the platform seals the candidate package hash and every artifact under UC-0001, T3, run 1. The package goes to the artifact store; the build and unit test document goes to the project folder in SharePoint or blob storage and onto the Epic in Azure DevOps; the Tasks are closed under their Stories, with the one added technical Story recorded. T4’s agent then loads the candidate by its hash, and people open the pack according to their role’s access. On the right, how the T3 spec could configure it: the registry, where the package lives, Tasks and technical Stories registered under T1’s Stories, and the rights of each human role. The sign-off rule with the architect on deviation is in the spec today; the rest is proposed. When T4 later sends TriageBot back, T3 run 2 is sealed beside run 1, never over it, with a new hash.</aside>
+</section>

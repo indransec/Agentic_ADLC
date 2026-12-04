@@ -1,0 +1,19 @@
+<section id="notify" style="background:#F6F5F0">
+<p class="eyebrow">Seeing it work · notifications</p>
+<h2 class="title">The right person is told, at the right moment</h2>
+<table class="tbl sm">
+<tr><th style="width:420px">When</th><th style="width:420px">Who is told</th><th>TriageBot example</th></tr>
+<tr><td>Blocked at entry</td><td class="rp">Submitter or owner</td><td>Golden set not yet approved: data owner, T4</td></tr>
+<tr><td>An artifact lands for vetting</td><td class="rp">Its human counterpart</td><td>RAI officer: risk classification ready, T0</td></tr>
+<tr><td>An agent asks a question</td><td class="rp">The named role, with an SLA</td><td>Data owner: incident retention, T2</td></tr>
+<tr><td>Items proposed: spikes, Stories, enablers, Tasks</td><td class="rp">The deciding role</td><td>Engineering lead: 31 Tasks to approve, T3</td></tr>
+<tr><td>Waiting on a person’s Task</td><td class="rp">That person, then their lead</td><td>ITSM admin: service account, T3</td></tr>
+<tr><td>Ready for sign-off</td><td class="rp">Signing roles</td><td>QA lead and product owner: T4 run 2</td></tr>
+<tr><td>Reminder, then escalation</td><td class="rp">Owner, then the CoE</td><td>Reminder at 2 days in T1; escalation at 10</td></tr>
+<tr><td>Rework or a Bug</td><td class="rp">Lead of the terminal that fixes it</td><td>Engineering lead: BUG-1 back to T3</td></tr>
+<tr><td>Pack registered, next terminal opens</td><td class="rp">Next roles; informed roles</td><td>T1 roles when the T0 pack is registered</td></tr>
+</table>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">Recipients come from each spec’s human roles. A notification links to the run; no decision is taken from an email.</p>
+<aside>People should never have to watch a dashboard to know something is waiting on them. The platform notifies at nine moments, and the recipients come from the human roles in each terminal’s spec, so changing who is told is configuration. Blocked at entry tells the submitter or owner what is missing. Each artifact, as it lands, goes to its human counterpart to vet. A question goes to the named role with an answer deadline. Proposed work items, spikes, Stories, enablers or Tasks, go to the role that decides them. A wait on a person’s Task goes to that person, then their lead. Sign-off goes to the signing roles with the pack, the rule results and the reviewer’s recommendation. Reminders and escalations follow each terminal’s timeline, first the owner and then the CoE. Rework and Bugs go to the lead of the terminal that fixes them. And when a pack is registered, the next terminal’s roles and the informed roles are told. Each notification links to the run page with the evidence; no decision is taken from an email. The examples follow TriageBot through T0 to T4.</aside>
+</section>

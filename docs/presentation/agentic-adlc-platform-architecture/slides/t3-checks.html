@@ -1,0 +1,30 @@
+<section id="t3-checks" style="background:#F6F5F0">
+<p class="eyebrow">T3 · checks and decision</p>
+<h2 class="title">Checked on CI’s record, then the engineering lead decides</h2>
+<div class="two">
+<div class="ck2 d rise" style="--i:0"><h3>Rules check the facts</h3>
+<p class="cl"><span>CI green; unit coverage at least 80%</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>No critical or high scan findings; no secrets</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Every requirement traced to a test</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Traces and RAI metrics emitting in dev</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Every prompt and tool versioned</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Figures and hash equal CI’s; dev runs it</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>SBOM generated, licences approved</span><span class="sv">Advisory</span></p></div>
+<div class="ck2 r rise" style="--i:1"><h3>Reviewer agent judges the content</h3>
+<p class="cl"><span>Build reproducible from the manifest</span><span></span></p>
+<p class="cl"><span>Design deviations documented and approved</span><span></span></p>
+<p class="cl"><span>Token budget enforced in code</span><span></span></p>
+<p class="cl"><span>Kill switch implemented</span><span></span></p>
+<p class="cl"><span>Human approval hooks as T2 designed</span><span></span></p>
+<p class="cl"><span>Change log complete</span><span></span></p></div>
+</div>
+<div class="grow"></div>
+<p class="gl">Engineering lead decides; the architect too if the design changed</p>
+<div class="outc">
+<div class="oc"><p class="on2">Pass</p><p class="od2">Hash sealed; T4 opens with the candidate</p></div>
+<div class="oc"><p class="on2">Rework</p><p class="od2">By cause: T3 reruns, or back to T2</p></div>
+<div class="oc"><p class="on2">Exception</p><p class="od2">T4 on a waiver; rechecked at T6</p></div>
+<div class="oc"><p class="on2">Terminate</p><p class="od2">Business owner only; reason required</p></div>
+</div>
+<aside>T3 has the most rules so far, thirteen, grouped here into seven lines; twelve are blocking and one advisory. CI must be green with unit coverage of at least 80 percent; no critical or high static-analysis findings and no secrets; every requirement traced to a test; traces and responsible-AI metrics emitting in dev; every prompt and tool with a registry version; and the test, scan and signal figures and the package hash must equal what CI recorded, with dev running that exact package. The software bill of materials is advisory. The reviewer agent scores six checklist items: the build is reproducible from the manifest, deviations are documented and approved, the token budget is enforced in code, the kill switch is implemented, the human approval hooks match T2’s design, and the change log is complete. The engineering lead decides, with the solution architect when the design changed. Pass seals the hash and opens T4. Rework is routed by cause: implementation reruns T3, design goes back to T2. Exception proceeds to T4 on a waiver that T6 checks again before release. Terminate stays with the business owner.</aside>
+</section>

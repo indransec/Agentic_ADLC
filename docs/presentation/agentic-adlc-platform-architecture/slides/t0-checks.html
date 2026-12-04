@@ -1,0 +1,28 @@
+<section id="t0-checks" style="background:#F6F5F0">
+<p class="eyebrow">T0 · checks and decision</p>
+<h2 class="title">Two independent checks, then a person decides</h2>
+<div class="two">
+<div class="ck2 d rise" style="--i:0"><h3>Rules check the facts</h3>
+<p class="cl"><span>All nine artifacts present</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Risk tier is low, medium or high</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Suitability averages 3 of 5 or more</span><span class="sv">Advisory</span></p>
+<p class="cl"><span>No near-duplicate agent (under 0.85)</span><span class="sv">Advisory</span></p>
+<p style="font-size:24px; line-height:1.3; color:#44506A; margin-top:8px">A blocking fail goes straight back to the agent, up to 3 retries.</p></div>
+<div class="ck2 r rise" style="--i:1"><h3>Reviewer agent judges the content</h3>
+<p class="cl"><span>Problem is measurable</span><span></span></p>
+<p class="cl"><span>Agentic approach justified over simpler options</span><span></span></p>
+<p class="cl"><span>Value hypothesis has a metric</span><span></span></p>
+<p class="cl"><span>Risk tier rationale stated</span><span></span></p>
+<p class="cl"><span>Data sources and owners named</span><span></span></p>
+<p class="cl"><span>RACI has one A per activity</span><span></span></p></div>
+</div>
+<div class="grow"></div>
+<p class="gl">Product owner and business owner decide, on one page of facts</p>
+<div class="outc">
+<div class="oc"><p class="on2">Pass</p><p class="od2">Pack registered; T1 opens with the risk tier</p></div>
+<div class="oc"><p class="on2">Rework</p><p class="od2">T0 reruns with the owner’s comment</p></div>
+<div class="oc"><p class="on2">Exception</p><p class="od2">T1 opens on a waiver: owner, expiry, control</p></div>
+<div class="oc"><p class="on2">Terminate</p><p class="od2">Stops here; reason required, CoE told</p></div>
+</div>
+<aside>Once the pack is built it goes through two independent checks. On the left, deterministic rules in the platform check the facts: all nine artifacts are present, and the risk tier is one of low, medium or high; both are blocking, so a failure goes straight back to the agent, which retries up to three times with no person involved. Two advisory rules flag, without stopping, a suitability average under three of five and a near-duplicate in the portfolio. On the right, the independent reviewer agent judges the content against the six T0 checklist items, from whether the problem is measurable to whether the RACI has one accountable role per activity, and recommends an outcome. The product owner and the business owner then see the pack, the rule results and the reviewer’s recommendation on one page, and decide. Pass registers the pack in the artifact repository and opens T1 with the risk tier and use-case id. Rework reruns T0 with the owner’s comment. Exception lets it proceed to T1 on a waiver with an owner, an expiry and a compensating control. Terminate stops the use case, with a reason, and the CoE is told. Both sign, as proposed for the updated spec; terminate stays with the business owner.</aside>
+</section>

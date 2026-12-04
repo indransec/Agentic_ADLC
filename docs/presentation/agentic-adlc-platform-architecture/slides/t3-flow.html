@@ -1,0 +1,44 @@
+<section id="t3-flow" style="background:#F6F5F0">
+<p class="eyebrow">T3 · the run</p>
+<h2 class="title">TriageBot through T3, step by step</h2>
+<div class="lanes7">
+<p></p>
+<p class="lh"><span class="n">1</span>Triggered</p>
+<p class="lh"><span class="n">2</span>Entry checks</p>
+<p class="lh"><span class="n">3</span>Plan Tasks</p>
+<p class="lh"><span class="n">4</span>Build, vet</p>
+<p class="lh"><span class="n">5</span>Two-way check</p>
+<p class="lh"><span class="n">6</span>Sign-off</p>
+<p class="lh"><span class="n">7</span>Register</p>
+
+<p class="ln ln-p">Humans</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-0"></p>
+<p class="cell cell-p">Engineering lead approves Tasks; merges infra PR</p>
+<p class="cell cell-p">ITSM admin creates service account; leads vet</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-p">Engineering lead signs; architect too, on deviation</p>
+<p class="cell cell-p">Each role opens the pack per its access</p>
+
+<p class="ln ln-a">Agents</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-0"></p>
+<p class="cell cell-a">Personas split Stories into 31 Tasks; infra agent builds dev</p>
+<p class="cell cell-a">Build on a branch, run CI; lead writes build and test doc</p>
+<p class="cell cell-a">Reviewer scores 6 items, recommends</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-a">T4 agent loads the candidate</p>
+
+<p class="ln ln-pl">Platform</p>
+<p class="cell cell-pl">T2 pass opens the T3 run</p>
+<p class="cell cell-pl">T2 passed? Contracts? Landing zone? Template pinned?</p>
+<p class="cell cell-pl">Grants branch, CI and dev access</p>
+<p class="cell cell-pl">Notifies people; run waits on a person’s Task</p>
+<p class="cell cell-pl">13 rules run on CI’s record</p>
+<p class="cell cell-pl">Records the decisions</p>
+<p class="cell cell-pl">Stores pack; seals the hash; T4 opens</p>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">Agents write to a branch and open pull requests. Only people merge to main, hold secrets or deploy beyond dev.</p>
+<aside>One T3 run for TriageBot. One: T2’s pass opens the run. Two: the platform checks four entry rules: T2 passed, the tool contracts exist, the landing zone is ready, and the template version is pinned. Three: the platform grants the access the T3 spec sets: write to a feature branch, run CI, write the prompt registry, and reach the dev environment only. The personas break each Story into Tasks with dependencies, 31 for TriageBot, and the engineering lead approves them. Task one is the dev environment: the infra agent opens an infrastructure pull request from the pinned template, the engineering lead merges it, and the agent verifies it. Four: the personas build on the branch and run CI. The tests need an ITSM service account the agent may not create, so the run waits on a person’s Task; when the ITSM admin is done, the same run resumes. The lead agent writes the build and unit test document. Five: thirteen rules run on what CI recorded, not on what the agent says, and the reviewer scores six checklist items. Six: the engineering lead signs; because an added Story changed the design, the solution architect signs too. Seven: the platform stores the pack, seals the package hash, and T4 opens. The Tasks, the infra pull request, the wait and the extra signature follow the TriageBot journey deck.</aside>
+</section>

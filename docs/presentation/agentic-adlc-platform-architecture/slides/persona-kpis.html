@@ -1,0 +1,22 @@
+<section id="persona-kpis" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">Seeing it work · agent personas</p>
+<h2 class="title">How each agent persona is performing</h2>
+<table class="tbl sm">
+<tr><th style="width:400px">Persona · terminal</th><th>Accepted as is</th><th>Rules, first try</th><th>Reviewer agrees</th><th>Questions per run</th><th style="width:300px">Stage</th></tr>
+<tr><td class="ra">Business analyst · T0</td><td>90%</td><td>95%</td><td>88%</td><td>0.5</td><td>2 · Proposes</td></tr>
+<tr><td class="ra">Requirements lead · T1</td><td>72%</td><td>80%</td><td>76%</td><td>1.0</td><td>1 · Drafts</td></tr>
+<tr><td class="ra">AI engineering lead · T2</td><td>88%</td><td>100%</td><td>90%</td><td>0.2</td><td>2 · Proposes</td></tr>
+<tr><td class="ra">Agent developer · T3</td><td>94%</td><td>85%</td><td>86%</td><td>0.1</td><td>3 · Runs routine work</td></tr>
+<tr><td class="ra">Infra agent · T3, T4</td><td>100%</td><td>100%</td><td>95%</td><td>0</td><td>3 · Runs routine work</td></tr>
+<tr><td class="ra">Red-team agent · T4</td><td>75%</td><td>100%</td><td>78%</td><td>0.3</td><td>1 · Drafts</td></tr>
+</table>
+<div class="grow"></div>
+<div class="acc">
+<div class="ab c"><p class="at">Frequent edits</p><p class="ad">Sharpen the playbook; add a source to its RAG</p></div>
+<div class="ab n"><p class="at">Rules often failed</p><p class="ad">Add a tool or harness check for that persona</p></div>
+<div class="ab y"><p class="at">Steady and accurate</p><p class="ad">CoE may promote it a stage, by spec change</p></div>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">Illustrative figures. Measured per persona from its proposals, edits, rejections and checks; never self-reported.</p>
+<aside>Platform KPIs also go down to each agent persona, because that is how autonomy is earned. For each persona the platform measures how much of what it proposes people accept as is, how often its artifacts pass the rules first time, how often the reviewer agrees with it, and how many questions it needs to ask per run. That gives its stage on the ladder we showed earlier. The figures here are illustrative. A persona like the infra agent, which produces the same kind of environment every time, earns a high stage quickly. One like the T1 requirements lead, whose work depends on judgement and on business context, stays at drafting longer. The response is specific: frequent edits mean sharpening its playbook or adding a knowledge source; frequent rule failures mean adding a tool or a harness check; steady and accurate work lets the CoE promote it a stage, through a reviewed spec change. Every figure comes from what people did with the persona’s output, never from the agent’s own account.</aside>
+</section>

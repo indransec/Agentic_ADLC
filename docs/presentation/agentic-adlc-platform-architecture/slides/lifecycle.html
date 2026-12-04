@@ -1,0 +1,38 @@
+<section id="lifecycle" style="background:#F6F5F0">
+<p class="eyebrow">The platform</p>
+<h2 class="title">One governed path from idea to retirement</h2>
+<div class="lc">
+<!-- P1 0,0,296,280  P2 342,0,296,280  P3 684,0,296,280  P4 1026,0,296,280  P5 1368,0,296,280 ; rework rail y=330 (490→220) ; re-entry rail y=390 (1516→100) -->
+<div class="ph" style="left:0px"><p class="pn">1 · Ideate</p><p class="pq">Is it worth building, and how?</p><p class="pt"><span class="tc">T0</span> Intake</p><p class="pt"><span class="tc">T1</span> Requirements</p><p class="pt"><span class="tc">T2</span> Design</p></div>
+<div class="ph" style="left:342px"><p class="pn">2 · Build</p><p class="pq">Does it work, and is it safe?</p><p class="pt"><span class="tc">T3</span> Build</p><p class="pt"><span class="tc">T4</span> Evaluation</p><p class="pt"><span class="tc">T5</span> Assurance</p></div>
+<div class="ph" style="left:684px"><p class="pn">3 · Deploy</p><p class="pq">Is it ready, and did it land?</p><p class="pt"><span class="tc">T6</span> Readiness</p><p class="pt"><span class="tc">T7</span> Deployment</p></div>
+<div class="ph" style="left:1026px"><p class="pn">4 · Operate</p><p class="pq">Is it healthy and still paying off?</p><p class="pt"><span class="tc">T8</span> Operate &amp; observe</p></div>
+<div class="ph" style="left:1368px"><p class="pn">5 · Evolve</p><p class="pq">Improve it, or retire it?</p><p class="pt"><span class="tc">T9</span> Evolve / retire</p></div>
+<x-connector x1="296" y1="140" x2="342" y2="140" style="color:#44506A; border-width:3px"></x-connector>
+<x-connector x1="638" y1="140" x2="684" y2="140" style="color:#44506A; border-width:3px"></x-connector>
+<x-connector x1="980" y1="140" x2="1026" y2="140" style="color:#44506A; border-width:3px"></x-connector>
+<x-connector x1="1322" y1="140" x2="1368" y2="140" style="color:#44506A; border-width:3px"></x-connector>
+<x-connector x1="490" y1="280" x2="490" y2="330" head="none" style="color:#B4501A; border-width:3px"></x-connector>
+<x-connector x1="490" y1="330" x2="220" y2="330" head="none" style="color:#B4501A; border-width:3px"></x-connector>
+<x-connector x1="220" y1="330" x2="220" y2="280" style="color:#B4501A; border-width:3px"></x-connector>
+<x-connector x1="1516" y1="280" x2="1516" y2="390" head="none" style="color:#2B5FA6; border-width:3px"></x-connector>
+<x-connector x1="1516" y1="390" x2="100" y2="390" head="none" style="color:#2B5FA6; border-width:3px"></x-connector>
+<x-connector x1="100" y1="390" x2="100" y2="280" style="color:#2B5FA6; border-width:3px"></x-connector>
+<p class="lbl lbl-rw" style="left:512px; top:314px; width:960px">Rework: back to the terminal that caused it, with the human’s comment</p>
+<p class="lbl lbl-re" style="left:124px; top:404px; width:1370px">Re-entry: a change found in operation returns to T1, T2 or T3 · or the agent is retired, evidence kept</p>
+</div>
+<div class="grow"></div>
+<p class="gl">Inside every terminal, the same gate</p>
+<div class="gate">
+<div class="gs a"><p class="gn">Agent builds</p><p class="gd">drafts every artifact</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="gs"><p class="gn">Controls check</p><p class="gd">rules in code, not prompts</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="gs a"><p class="gn">Reviewer advises</p><p class="gd">a second, independent agent</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="gs p"><p class="gn">Human decides</p><p class="gd">pass, rework, waive or stop</p></div>
+<x-shape kind="arrow-right"></x-shape>
+<div class="gs"><p class="gn">Evidence sealed</p><p class="gd">hashed, append-only record</p></div>
+</div>
+<aside>This is the whole platform on one page. Every AI agent the organisation builds travels one governed path, in five phases and ten steps we call terminals. Ideate: is the idea worth building, what must it achieve, and how will it be designed (T0 to T2). Build: build it, prove it works against agreed thresholds, and prove it is safe and compliant (T3 to T5). Deploy: confirm it is ready, then release it in stages (T6 and T7). Operate: watch its health, cost and value in production (T8). Evolve: decide whether to improve it or retire it (T9). The path is not a one-way conveyor. When a check fails, the work goes back to the terminal that caused the problem, carrying the human reviewer’s comment, so the agent fixes rather than restarts. When operations spot a change, it re-enters at requirements, design or build, without starting a new project; or the agent is retired with access revoked and its evidence kept. The bottom row is the point for leadership: inside every terminal the same five steps run. An agent drafts, rules check it, a second independent agent advises, a named person decides, and the decision is sealed in a tamper-evident record. Agents never approve their own work.</aside>
+</section>

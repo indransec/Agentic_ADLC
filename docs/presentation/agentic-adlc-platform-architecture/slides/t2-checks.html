@@ -1,0 +1,28 @@
+<section id="t2-checks" style="background:#F6F5F0">
+<p class="eyebrow">T2 · checks and decision</p>
+<h2 class="title">Two independent checks, then two people decide</h2>
+<div class="two">
+<div class="ck2 d rise" style="--i:0"><h3>Rules check the facts</h3>
+<p class="cl"><span>Every T1 requirement maps to a design decision</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Every tool is in the registry, or flagged new</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Token budget within T1’s cost requirement</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>No data above what T0 approved</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Every action needing a person has an approver</span><span class="sv b">Blocking</span></p></div>
+<div class="ck2 r rise" style="--i:1"><h3>Reviewer agent judges the content</h3>
+<p class="cl"><span>Pattern justified over a simpler option</span><span></span></p>
+<p class="cl"><span>Model fallback defined</span><span></span></p>
+<p class="cl"><span>Tool contracts have auth and error handling</span><span></span></p>
+<p class="cl"><span>Memory retention matches the data strategy</span><span></span></p>
+<p class="cl"><span>Environments POC, dev, test, prod defined</span><span></span></p>
+<p class="cl"><span>Kill switch designed</span><span></span></p></div>
+</div>
+<div class="grow"></div>
+<p class="gl">Solution architect and security officer decide, on one page of facts</p>
+<div class="outc">
+<div class="oc"><p class="on2">Pass</p><p class="od2">Pack and enablers registered; T3 opens</p></div>
+<div class="oc"><p class="on2">Rework</p><p class="od2">By cause: T2 reruns, or back to T1</p></div>
+<div class="oc"><p class="on2">Exception</p><p class="od2">T3 opens on a waiver: owner, expiry, control</p></div>
+<div class="oc"><p class="on2">Terminate</p><p class="od2">Business owner only; reason required</p></div>
+</div>
+<aside>The same two independent checks. On the left, five deterministic rules, all blocking, and each one ties the design back to an earlier terminal: every T1 requirement maps to at least one design decision; every tool is in the approved MCP registry or flagged as new; the token budget per task stays within T1’s cost requirement; no data class is above what T0 approved; and every action T1 marked as needing a person has an approver, a trigger and a timeout in the design. A failure goes back to the agents, up to three retries. On the right, the reviewer agent scores the six T2 checklist items: the pattern is justified against a simpler option, the model has a fallback, tool contracts define authentication and errors, memory retention matches the data strategy, all four environments are defined, and a kill switch is designed. Then the solution architect and the security officer decide, as the T2 spec requires. Pass registers the pack and enablers and opens T3 with the design decisions, tool contracts and token budget. Rework is routed by cause: a design problem reruns T2; a requirement problem goes back to T1. Exception proceeds on a waiver. Terminate stays with the business owner.</aside>
+</section>

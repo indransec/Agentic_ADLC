@@ -1,0 +1,17 @@
+<section id="t4-register" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">T4 · after sign-off</p>
+<h2 class="title">Signed off, sealed, then registered</h2>
+<div class="reg">
+<div class="vsteps">
+<div class="st p"><p class="sn">1 · Sign-off</p><p class="sd">QA and eval lead and product owner approve run 2</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">2 · Sealed</p><p class="sd">bound to sha256:b91d…, ledger key UC-0001/T4/run-2</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st"><p class="sn">3 · Registered</p><p class="sd">results in the eval store; QA document in SharePoint or blob and on the ADO Epic; Bugs closed</p></div>
+<x-shape kind="arrow-down"></x-shape>
+<div class="st a"><p class="sn">4 · Loaded</p><p class="sd">T5 agent and people open it per their access</p></div>
+</div>
+<div class="code"><p><span class="cm"># T4 spec, proposed additions</span></p><p><span class="ky">evidence:</span></p><p>  <span class="ky">registry:</span></p><p>    targets: [sharepoint, ado]  <span class="cm"># or blob</span></p><p>    path: /adlc/${usecase_id}/T4/${run_version}</p><p>    results: eval_store</p><p>  <span class="ky">work_items:</span></p><p>    register: [task, bug]</p><p>    bug_link: [story, root_cause_terminal]</p><p><span class="ky">authorities:</span></p><p>  <span class="ky">humans:</span></p><p>    qa_eval_lead: [tasks:approve, labels]</p><p>    product_owner: [pack:read]</p><p>    data_owner: [dataset:approve]</p><p>    engineering_lead: [bugs:read]</p></div>
+</div>
+<aside>After the QA and evaluation lead and the product owner approve run 2, the platform seals the pack bound to the candidate hash b91d, under UC-0001, T4, run 2, beside run 1 and never over it. The results go to the evaluation store, which T8 later compares live behaviour against; the QA and evaluation document goes to the project folder in SharePoint or blob storage and onto the Epic in Azure DevOps; BUG-1 is closed against the new hash. T5’s agent then loads the results, and people open them according to their role’s access. On the right, how the T4 spec could configure it: the registry, Tasks and Bugs with each Bug linked to its Story and root-cause terminal, and the rights of each human role. The sign-off rule is in the spec today; the rest is proposed.</aside>
+</section>

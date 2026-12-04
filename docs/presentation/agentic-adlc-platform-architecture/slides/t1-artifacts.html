@@ -1,0 +1,18 @@
+<section id="t1-artifacts" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">T1 · the requirements pack</p>
+<h2 class="title">Nine artifacts, each built and vetted</h2>
+<div class="tiles">
+<div class="tl"><p class="tn">Functional requirements</p><p class="tb">Lead agent → product owner</p><p class="te">FR-01, must: suggest category and priority for each new ticket</p></div>
+<div class="tl"><p class="tn">User experience</p><p class="tb">Lead agent → product owner</p><p class="te">Suggestion shown in the ticket; error and handoff states</p></div>
+<div class="tl"><p class="tn">KPIs</p><p class="tb">Lead agent → product owner</p><p class="te">Routing time: measured baseline [__] → target [__] min</p></div>
+<div class="tl"><p class="tn">Non-functional</p><p class="tb">AI architect → solution architect</p><p class="te">Response time and cost per ticket, each a number</p></div>
+<div class="tl"><p class="tn">Autonomy levels</p><p class="tb">AI architect → solution architect</p><p class="te">Suggest: level 1. Route to a group: level 2, approved each time</p></div>
+<div class="tl"><p class="tn">Behavioural</p><p class="tb">RAI officer persona → RAI officer</p><p class="te">Unsure or P1: hand to a person. Never close a ticket</p></div>
+<div class="tl"><p class="tn">Eval thresholds</p><p class="tb">QA lead → QA and eval lead</p><p class="te">Routing accuracy ≥ 90%; P1 under-call rate ≤ 1%</p></div>
+<div class="tl"><p class="tn">RAI thresholds</p><p class="tb">RAI officer persona → RAI officer</p><p class="te">Personal data in outputs: 0, across all tickets</p></div>
+<div class="tl"><p class="tn">Acceptance and failure</p><p class="tb">QA lead → QA and eval lead</p><p class="te">15+ scenarios; a fifth are failure or adversarial</p></div>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">Plus one requirements document the lead agent writes from these rows, for people to read. The rows stay the source of truth.</p>
+<aside>The output of T1 is nine requirement artifacts, all mandatory in the T1 spec, each built by an agent persona and vetted by its human counterpart. The lead agent writes the functional requirements, each with an id, a priority and a testable acceptance criterion; for TriageBot the first must-have is to suggest a category and priority for every new ticket. It also writes the user experience, including error and handoff states, and the KPIs, whose baselines are now measured because SPK-1 was closed. The AI architect writes the non-functional requirements, each a number, and the autonomy level of every action: suggesting is level 1; routing to a resolver group writes to ITSM, so it is level 2, a person approves each one, within the low tier’s maximum. The RAI officer persona writes the behavioural requirements: when unsure, or for a P1, hand to a person, and never close a ticket; and the responsible-AI thresholds, such as no personal data in outputs. The QA lead writes the evaluation thresholds, routing accuracy at least 90 percent and a P1 under-call rate at most 1 percent, and at least 15 test scenarios. From these rows the lead agent writes one requirements document for people to read; the rows remain what the checks run on. The two evals come from the TriageBot journey; the figures in brackets are placeholders, and the other examples are illustrative. The requirements document is a proposed addition to the spec.</aside>
+</section>

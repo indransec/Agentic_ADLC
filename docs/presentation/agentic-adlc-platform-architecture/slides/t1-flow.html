@@ -1,0 +1,44 @@
+<section id="t1-flow" style="background:#F6F5F0">
+<p class="eyebrow">T1 · the run</p>
+<h2 class="title">TriageBot through T1, step by step</h2>
+<div class="lanes7">
+<p></p>
+<p class="lh"><span class="n">1</span>Triggered</p>
+<p class="lh"><span class="n">2</span>Entry checks</p>
+<p class="lh"><span class="n">3</span>Build</p>
+<p class="lh"><span class="n">4</span>Vet, plan</p>
+<p class="lh"><span class="n">5</span>Two-way check</p>
+<p class="lh"><span class="n">6</span>Sign-off</p>
+<p class="lh"><span class="n">7</span>Register</p>
+
+<p class="ln ln-p">Humans</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-0"></p>
+<p class="cell cell-p">Owner answers, if asked; data owner closes SPK-1</p>
+<p class="cell cell-p">QA lead, architect, RAI officer vet; owners rule on plan</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-p">Product owner and business owner sign</p>
+<p class="cell cell-p">Each role opens the pack per its access</p>
+
+<p class="ln ln-a">Agents</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-0"></p>
+<p class="cell cell-a">Lead loads T0 pack; personas draft 9 artifacts</p>
+<p class="cell cell-a">Lead writes the document; groups Stories into Features</p>
+<p class="cell cell-a">Reviewer scores 5 items, recommends</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-a">T2 agent loads pack and plan</p>
+
+<p class="ln ln-pl">Platform</p>
+<p class="cell cell-pl">T0 pass opens the T1 run</p>
+<p class="cell cell-pl">T0 passed? Tier set? Value hypothesis there?</p>
+<p class="cell cell-pl">Grants read access set in the spec</p>
+<p class="cell cell-pl">Notifies people; records each edit</p>
+<p class="cell cell-pl">6 rules run, all blocking</p>
+<p class="cell cell-pl">Records both decisions</p>
+<p class="cell cell-pl">Stores pack; registers Features, Stories; T2 opens</p>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">Same engine, same pattern as T0. What every agent and person may read, write or approve comes from the T1 spec.</p>
+<aside>One T1 run for TriageBot, in seven steps. One: T0’s pass opens the T1 run; no one has to start it. Two: the platform checks three entry rules from the T1 spec: T0 passed or passed on a waiver, the risk tier is set, and the value hypothesis exists. Any gap blocks the run. Three: the platform grants the read access the T1 spec sets. The lead requirements agent loads the registered T0 pack, including the spike rolled over from T0; the three personas draft the nine requirement artifacts. If a target or rule is missing they ask the owner; for TriageBot the data owner closes SPK-1, so baselines can be measured. Four: the lead agent writes the requirements document from those rows and groups the Stories into Features. The platform notifies each human counterpart: the QA lead, the solution architect and the RAI officer vet their parts, and the product owner and business owner rule on the plan, with every edit recorded. Five: six deterministic rules, all blocking, and the reviewer agent’s five checklist scores and recommendation. Six: both owners sign off; the T1 spec already requires both. Seven: the platform stores the sealed pack, registers the approved Features and Stories as work items, and T2 opens for its agent to load the pack and plan.</aside>
+</section>

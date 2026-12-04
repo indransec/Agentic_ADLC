@@ -1,0 +1,17 @@
+<section id="t4-grounding" style="background:#F6F5F0">
+<p class="eyebrow">T4 · grounding and access</p>
+<h2 class="title">Tested on approved data, in stage only</h2>
+<div class="cards3">
+<div class="kc rise" style="--i:0"><p class="ks">Dataset registry · approved sets</p><h3>What we test with</h3><p class="kx">Used by the AI quality engineer</p><p class="kq">Golden set: T1 scenarios plus masked real tickets</p><p class="kx">Feeds the golden set register</p></div>
+<div class="kc rise" style="--i:1"><p class="ks">Harness · stage environment</p><h3>Where we test</h3><p class="kx">Used by the functional and red-team agents</p><p class="kq">Run evals on the stage build of sha256:7f3a…</p><p class="kx">Feeds results, RAI, failure modes</p></div>
+<div class="kc rise" style="--i:2"><p class="ks">Eval store · prior runs</p><h3>What we saw before</h3><p class="kx">Used by the lead QA eval agent</p><p class="kq">Run 1 results, when evaluating run 2</p><p class="kx">Feeds regressions and the baseline</p></div>
+</div>
+<div class="grow"></div>
+<div class="acc">
+<div class="ab y"><p class="at">Allowed, this run only</p><p class="ad">Run the harness, write the eval store, read datasets, use stage; masked confidential data</p></div>
+<div class="ab n"><p class="at">Denied</p><p class="ad">Write code or the package; change T1 thresholds; deploy anywhere</p></div>
+<div class="ab c"><p class="at">Procedures</p><p class="ad">PB-T4-01 evaluation · PB-T4-02 golden dataset · PB-T4-03 judge calibration</p></div>
+</div>
+<p style="font-size:26px; line-height:1.35; color:#44506A; margin-top:24px">Enterprise guardrails set the minimum cases, the judge agreement of 0.85 and, for tier low, smoke-level red teaming.</p>
+<aside>T4 tests with approved data in a controlled place. The dataset registry holds approved datasets: the AI quality engineer builds the golden set from T1’s scenarios plus masked real tickets, and the data owner approves it before the run can start. The harness runs the evaluations against the stage build of the exact candidate hash; T4 may use stage and nothing else. The evaluation store holds prior runs for this use case, so run 2 can be compared with run 1 for regressions. Access allows running the harness, writing the eval store, reading datasets and using stage, with confidential data only when masked. Writing code or the package, changing T1’s thresholds and deploying anywhere are all denied: the evaluator can never improve what it is grading. Three procedures guide it: evaluation, the golden dataset and judge calibration. Enterprise guardrails set the minimum number of cases, an agreement of at least 0.85 between the LLM judge and human labels, and, for a low-tier case, smoke-level red teaming. The stage environment by name is your framing; the spec today calls it test.</aside>
+</section>

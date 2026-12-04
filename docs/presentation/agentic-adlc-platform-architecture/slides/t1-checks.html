@@ -1,0 +1,28 @@
+<section id="t1-checks" style="background:#F6F5F0">
+<p class="eyebrow">T1 · checks and decision</p>
+<h2 class="title">Two independent checks, then two owners decide</h2>
+<div class="two">
+<div class="ck2 d rise" style="--i:0"><h3>Rules check the facts</h3>
+<p class="cl"><span>Every requirement has id, priority, acceptance</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Every KPI has a numeric baseline and target</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Every threshold is a number with an operator</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>Every agent action has an autonomy level</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>No level above the tier’s maximum: 2</span><span class="sv b">Blocking</span></p>
+<p class="cl"><span>At least 15 test scenarios for tier low</span><span class="sv b">Blocking</span></p></div>
+<div class="ck2 r rise" style="--i:1"><h3>Reviewer agent judges the content</h3>
+<p class="cl"><span>Requirements trace to the T0 problem</span><span></span></p>
+<p class="cl"><span>Failure limits cover out-of-scope and unsafe requests</span><span></span></p>
+<p class="cl"><span>A person approves every irreversible action</span><span></span></p>
+<p class="cl"><span>Thresholds realistic against the baseline</span><span></span></p>
+<p class="cl"><span>UX covers error and handoff states</span><span></span></p></div>
+</div>
+<div class="grow"></div>
+<p class="gl">Product owner and business owner decide, on one page of facts</p>
+<div class="outc">
+<div class="oc"><p class="on2">Pass</p><p class="od2">Pack and plan registered; T2 opens with the targets</p></div>
+<div class="oc"><p class="on2">Rework</p><p class="od2">By cause: T1 reruns, or back to T0</p></div>
+<div class="oc"><p class="on2">Exception</p><p class="od2">T2 opens on a waiver: owner, expiry, control</p></div>
+<div class="oc"><p class="on2">Terminate</p><p class="od2">Business owner only; reason required</p></div>
+</div>
+<aside>The same two independent checks as T0, with T1’s own rules. On the left, six deterministic rules, all blocking: every requirement has an id, a priority and an acceptance criterion; every KPI has a numeric baseline and target; every evaluation and responsible-AI threshold is a number with an operator; every agent action has an autonomy level; no level exceeds the tier’s maximum, two for a low-tier case like TriageBot; and there are at least fifteen test scenarios. A failure goes straight back to the agents, up to three retries, with no person involved. On the right, the independent reviewer agent scores the five T1 checklist items: traceability to the T0 problem, failure limits for out-of-scope and unsafe requests, a person approving every irreversible action, thresholds that are realistic against the baseline, and a user experience that covers errors and handoffs. Then the product owner and the business owner decide, and the spec requires both. Pass registers the pack and the plan and opens T2 with the thresholds, KPIs and autonomy levels. Rework is routed by root cause: a requirement problem reruns T1; a qualification problem goes back to T0. Exception proceeds to T2 on a waiver. Terminate is the business owner’s alone, with a reason.</aside>
+</section>

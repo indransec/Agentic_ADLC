@@ -1,0 +1,18 @@
+<section id="t3-artifacts" class="alt" style="background:#EAE7DD">
+<p class="eyebrow">T3 · the build pack</p>
+<h2 class="title">Nine artifacts and one fingerprint</h2>
+<div class="tiles">
+<div class="tl"><p class="tn">Candidate package</p><p class="tb">Lead agent → engineering lead</p><p class="te">sha256:7f3a…, the build every later terminal tests</p></div>
+<div class="tl"><p class="tn">Build manifest</p><p class="tb">Agent developer → engineering lead</p><p class="te">Every prompt and tool with its registry version and hash</p></div>
+<div class="tl"><p class="tn">Change log</p><p class="tb">Lead agent → engineering lead</p><p class="te">Each change linked to a requirement and a pull request</p></div>
+<div class="tl"><p class="tn">Design conformance</p><p class="tb">Platform engineer → solution architect</p><p class="te">One approved deviation: the Story added after SPK-3</p></div>
+<div class="tl"><p class="tn">Config register</p><p class="tb">Infra agent → SRE</p><p class="te">Settings per environment, autonomy-related ones flagged</p></div>
+<div class="tl"><p class="tn">Security build checks</p><p class="tb">Security and telemetry → SRE</p><p class="te">No critical or high findings; no secrets</p></div>
+<div class="tl"><p class="tn">Observability check</p><p class="tb">Security and telemetry → SRE</p><p class="te">Traces and RAI metrics emitting in dev, sample trace</p></div>
+<div class="tl"><p class="tn">Test results</p><p class="tb">AI quality engineer → engineering lead</p><p class="te">Unit coverage at least 80%, as CI recorded</p></div>
+<div class="tl"><p class="tn">Traceability matrix</p><p class="tb">AI quality engineer → engineering lead</p><p class="te">Every requirement → component, prompt, tool, test</p></div>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">Plus one build and unit test document for people to read. Results are copied from CI and checked against CI’s own record.</p>
+<aside>T3 produces nine artifacts, all mandatory, and one fingerprint. The candidate package and its content hash, sha256 7f3a for TriageBot’s first build, is the thing every later terminal tests, assures and ships. The build manifest lists every prompt and tool with its registry version. The change log links every change to a requirement and a pull request. Design conformance records each design decision as implemented or deviated; TriageBot has one approved deviation, the Story added when spike SPK-3 was closed. The config register lists settings per environment and flags the ones that affect autonomy. The security build checks show no critical or high static-analysis findings and no secrets. The observability check proves traces and responsible-AI metrics are emitting in dev. Test results show unit coverage of at least 80 percent. The traceability matrix maps every requirement to a component, prompt, tool and test. The lead agent writes one build and unit test document from these, for people to read. Test, scan and signal figures are copied from CI, and rules check them against CI’s own record, so an agent cannot report a better result than CI saw. The hash and the deviation are from the TriageBot journey; the other examples are illustrative.</aside>
+</section>

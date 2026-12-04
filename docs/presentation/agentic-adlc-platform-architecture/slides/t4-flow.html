@@ -1,0 +1,44 @@
+<section id="t4-flow" style="background:#F6F5F0">
+<p class="eyebrow">T4 · the run</p>
+<h2 class="title">TriageBot through T4, step by step</h2>
+<div class="lanes7">
+<p></p>
+<p class="lh"><span class="n">1</span>Triggered</p>
+<p class="lh"><span class="n">2</span>Entry checks</p>
+<p class="lh"><span class="n">3</span>Stage, Tasks</p>
+<p class="lh"><span class="n">4</span>Evaluate, vet</p>
+<p class="lh"><span class="n">5</span>Two-way check</p>
+<p class="lh"><span class="n">6</span>Sign-off</p>
+<p class="lh"><span class="n">7</span>Register</p>
+
+<p class="ln ln-p">Humans</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-p">Data owner approves the golden set</p>
+<p class="cell cell-p">QA lead approves eval Tasks</p>
+<p class="cell cell-p">QA lead labels a slice; vets results and Bugs</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-p">QA lead and product owner sign</p>
+<p class="cell cell-p">Each role opens the pack per its access</p>
+
+<p class="ln ln-a">Agents</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-0"></p>
+<p class="cell cell-a">Infra agent builds stage for the hash; personas plan Tasks</p>
+<p class="cell cell-a">Functional, trajectory, red-team runs; lead writes QA doc</p>
+<p class="cell cell-a">QA reviewer scores 5 items, recommends</p>
+<p class="cell cell-0"></p>
+<p class="cell cell-a">T5 agent loads results</p>
+
+<p class="ln ln-pl">Platform</p>
+<p class="cell cell-pl">T3 pass opens the T4 run</p>
+<p class="cell cell-pl">Hash? Thresholds? Golden set approved?</p>
+<p class="cell cell-pl">Grants harness, datasets, stage access</p>
+<p class="cell cell-pl">Notifies people; Bugs linked to Stories</p>
+<p class="cell cell-pl">15 rules run on the harness record</p>
+<p class="cell cell-pl">Records both decisions</p>
+<p class="cell cell-pl">Stores pack; freezes regression pack; T5 opens</p>
+</div>
+<div class="grow"></div>
+<p style="font-size:26px; line-height:1.35; color:#44506A">The evaluators cannot touch the code or the package, or change T1’s thresholds. What was tested is the hash that ships.</p>
+<aside>One T4 run for TriageBot. One: T3’s pass opens the run. Two: entry rules check the candidate hash, T1’s thresholds and the golden dataset; the data owner approves the golden set, which is a person’s Task. Three: the platform grants access to the harness, the approved datasets and the stage environment. The infra agent provisions stage bound to the candidate hash, and the personas propose evaluation Tasks, which the QA lead approves. Four: the functional and trajectory agent runs end-to-end accuracy, retrieval fidelity and multi-step tool trajectories against the live stage integrations; the red-team and runtime trust agent tests safety, privacy limits and recovery from faults; the AI quality engineer checks cost, latency and the defect log. The QA lead labels a slice of cases by hand so the LLM judge can be calibrated, and vets the results and any Bugs. The lead agent writes the QA and evaluation document. Five: fifteen blocking rules run on the harness’s own record, and the independent reviewer scores five checklist items. Six: the QA lead and the product owner sign. Seven: the platform stores the pack, freezes the regression pack, and T5 opens. In TriageBot’s first T4 run, step six was a rework to T3; the detours slide shows it.</aside>
+</section>
