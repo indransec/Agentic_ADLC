@@ -1,0 +1,24 @@
+<section id="roles" class="foot">
+<div class="head">
+<p class="eyebrow">WHO DOES WHAT</p>
+<h2 class="title">Agents prepare in every terminal; named people own every gate</h2>
+</div>
+<table class="raci">
+<tr><th style="width:304px; text-align:left">Role</th><th>T0</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th></tr>
+<tr><td class="r">Agent team</td><td class="agt">Lead +5</td><td class="agt">Lead +5</td><td class="agt">Lead +7</td><td class="agt">Lead +7</td><td class="agt">Lead +5</td><td class="agt">Lead +6</td><td class="agt">Lead +5</td><td class="agt">Lead +5</td><td class="agt">Lead +8</td><td class="agt">Lead +5</td></tr>
+<tr><td class="r">Business owner</td><td class="dec">Decides</td><td class="dec">Decides</td><td></td><td></td><td></td><td></td><td class="dec">Decides</td><td></td><td></td><td class="dec">Decides</td></tr>
+<tr><td class="r">Product owner</td><td class="con">Consulted</td><td class="dec">Decides</td><td class="con">Consulted</td><td></td><td class="dec">Decides</td><td></td><td></td><td></td><td class="con">Consulted</td><td class="dec">Decides</td></tr>
+<tr><td class="r">AI architect</td><td class="con">Consulted</td><td class="con">Consulted</td><td class="dec">Decides</td><td class="apr">Approves</td><td></td><td></td><td></td><td></td><td></td><td class="con">Consulted</td></tr>
+<tr><td class="r">Security officer</td><td class="con">Consulted</td><td></td><td class="dec">Decides</td><td class="con">Consulted</td><td></td><td class="dec">Decides</td><td class="con">Consulted</td><td></td><td></td><td></td></tr>
+<tr><td class="r">Data owner</td><td></td><td></td><td class="con">Consulted</td><td></td><td class="apr">Approves</td><td class="con">Consulted</td><td></td><td></td><td></td><td class="apr">Approves</td></tr>
+<tr><td class="r">AI Eng lead</td><td></td><td></td><td class="con">Consulted</td><td class="dec">Decides</td><td class="con">Consulted</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="r">QA and eval lead</td><td></td><td class="con">Consulted</td><td></td><td class="con">Consulted</td><td class="dec">Decides</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="r">SRE</td><td></td><td></td><td></td><td class="apr">Approves</td><td></td><td></td><td class="con">Consulted</td><td class="op">Operates</td><td class="op">Operates</td><td></td></tr>
+<tr><td class="r">Privacy, RAI, compliance</td><td class="con">Consulted</td><td class="con">Consulted</td><td></td><td></td><td></td><td class="dec">Decides</td><td></td><td></td><td class="con">Consulted</td><td></td></tr>
+<tr><td class="r">Risk owner</td><td></td><td></td><td></td><td></td><td></td><td class="apr">Approves</td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="r">Release manager</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="dec">Decides</td><td class="dec">Decides</td><td></td><td></td></tr>
+<tr><td class="r">Service owner</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="dec">Decides</td><td class="dec">Decides</td><td class="dec">Decides</td><td class="apr">Approves</td></tr>
+</table>
+<p class="footnote">Decides = signs the gate. Approves = one item: design deviation, infra change, golden set, residual risk, retirement. Officers decide T5 from medium tier.</p>
+<aside>One grid for the whole lifecycle. The top row is the agent team in each terminal: a lead agent plus its specialist personas, from five to eight. Below are the people. Orange cells are the people who sign the gate; gold cells approve one specific item, such as the SRE approving infrastructure changes in T3, the data owner approving the golden dataset in T4, the risk owner accepting residual risk in T5, or the data owner signing off a retirement in T9. No agent ever signs a gate. For low-risk use cases the security officer signs T5 alone; from medium tier the privacy, RAI and compliance officers sign too.</aside>
+</section>

@@ -1,0 +1,58 @@
+<section id="engine" data-transition="fade">
+<div class="head">
+<p class="eyebrow">HOW CONTROL WORKS</p>
+<h2 class="title">One engine runs every terminal, timeboxed at three levels</h2>
+</div>
+<div class="flow">
+<div class="step s-agent a" style="--i:0"><p class="k">1 · Agents do the work</p><p class="d">Draft, build, test and compile evidence from the context pack</p></div>
+<x-connector class="af" style="--i:1"></x-connector>
+<div class="step s-plat a" style="--i:1"><p class="k">2 · Rules check</p><p class="d">Deterministic: facts checked on the record; up to 3 retries</p></div>
+<x-connector class="af" style="--i:2"></x-connector>
+<div class="step s-agent a" style="--i:2"><p class="k">3 · AI reviewer advises</p><p class="d">AI judgement: an independent agent scores the checklist</p></div>
+<x-connector class="af" style="--i:3"></x-connector>
+<div class="step s-human a" style="--i:3"><p class="k">4 · Person decides</p><p class="d">Pass, rework, exception or terminate</p></div>
+<x-connector class="af" style="--i:4"></x-connector>
+<div class="step s-plat a" style="--i:4"><p class="k">5 · Evidence sealed</p><p class="d">Hashed and signed; the next terminal opens</p></div>
+</div>
+<svg class="af" style="--i:5" width="1664" height="40" viewBox="0 0 1664 40" aria-label="A marker travels through the five steps, from the agents' work to sealed evidence">
+<line x1="134" y1="20" x2="1530" y2="20" stroke="#CFC8BA" stroke-width="4"/>
+<circle cx="134" cy="20" r="12" fill="#1D6A61"/>
+<circle cx="483" cy="20" r="12" fill="#2C5291"/>
+<circle cx="832" cy="20" r="12" fill="#1D6A61"/>
+<circle cx="1181" cy="20" r="12" fill="#A94B14"/>
+<circle cx="1530" cy="20" r="12" fill="#2C5291"/>
+<circle cx="134" cy="20" r="8" fill="#14213D"><animateMotion dur="5s" begin="1.2s" repeatCount="3" path="M0 0 L1396 0"/></circle>
+</svg>
+<div class="levels">
+<div class="level a" style="--i:6">
+<h3>Within each step</h3>
+<p class="tag">⏱ Seconds to minutes</p>
+<ul>
+<li>Tools scoped by the spec; deny by default</li>
+<li>The build fingerprint is bound by the platform, not chosen by the agent</li>
+<li>Automatic retries, up to 3, then a person</li>
+</ul>
+</div>
+<div class="level a" style="--i:7">
+<h3>Within each terminal</h3>
+<p class="tag">⏱ Days, by risk tier</p>
+<ul>
+<li>Entry rules block a run that isn’t ready</li>
+<li>Questions go to a named person: 2 rounds, 1–5 days each</li>
+<li>Reminder, then escalation at day 7–20</li>
+<li>Rework capped at 3 cycles</li>
+</ul>
+</div>
+<div class="level a" style="--i:8">
+<h3>Across the lifecycle</h3>
+<p class="tag">⏱ Months to years</p>
+<ul>
+<li>Rework sent back to its cause</li>
+<li>Live monitors raise events to T5, T7 or T9</li>
+<li>Waivers carry an owner and an expiry</li>
+<li>An append-only, hashed ledger for audit</li>
+</ul>
+</div>
+</div>
+<aside>Every terminal runs the same five steps. Agents do the bulk of the work. Then two kinds of check: deterministic rules test the facts against the recorded results, such as CI and harness figures, and always give the same answer; and an independent AI reviewer judges the quality of the content against a checklist, which rules cannot do. A named person then decides, and the evidence is sealed. The moving marker traces one pass through the five steps; green dots are agents, blue the platform, orange the person. Control works at three levels, each with its own clock. Within a step, tools are scoped and the agent cannot choose which build it works on; failures retry automatically up to three times. Within a terminal, entry rules block unready runs, questions to people have deadlines, overdue work is escalated, and rework is capped. Across the lifecycle, rework returns to its cause, live monitors raise events, every waiver has an owner and an expiry, and the ledger cannot be changed.</aside>
+</section>
