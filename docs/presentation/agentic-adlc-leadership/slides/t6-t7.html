@@ -1,43 +1,42 @@
-<section id="release" data-transition="fade">
+<section id="t6-t7" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">PHASE 3 · RELEASE</p>
-<h2 class="title">Release: ready, then live in stages, inside the window</h2>
+<p class="eyebrow">TERMINALS T6 · T7</p>
+<h2 class="title">Get ready, then go live with only the authorised build</h2>
 </div>
 <div class="fhead af" style="--i:0">
 <div class="c-lab"><p class="muted">Terminal</p></div>
 <div class="c-in"><p class="h-in">In</p></div><div class="c-gap"></div>
-<div class="c-ag"><p class="h-ag">Agents do the work</p></div><div class="c-gap"></div>
-<div class="c-ck"><p class="h-ck">Automated checks</p></div><div class="c-gap"></div>
+<div class="c-ag"><p class="h-ag">Agent team, per need</p></div><div class="c-gap"></div>
+<div class="c-ck"><p class="h-ck">Automated checks + AI reviewer</p></div><div class="c-gap"></div>
 <div class="c-pe"><p class="h-pe">People decide</p></div><div class="c-gap"></div>
 <div class="c-out"><p class="h-out">Out</p></div>
 </div>
 <div class="lanes">
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p3 a" style="--i:0"><p class="tid">T6</p><p class="tnm">Readiness</p><p class="tqq">Is everything ready for production?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:0"><p class="tid">T6</p><p class="tnm">Release Readiness</p><p class="tqq">Ready to go live?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:1">T0–T5 passed, attestation</p></div>
 <x-connector class="af" style="--i:2"></x-connector>
 <div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Readiness lead</b> + evidence, runbook, rollout, ops, change</p><p class="fnote a" style="--i:3"><b>Tools:</b> ServiceNow change · CMDB · monitoring · Confluence</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:3">3 entry · 7 blocking, incl. change approved · AI review</p><p class="fnote a" style="--i:4">⏱ 2–5 days · escalate day 7</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:3"><b>Start:</b> T0–T5 passed<br><b>Must pass:</b> same fingerprint, rollback tested, on-call named, alerts set, change approved</p><p class="fnote a" style="--i:4">⏱ 2–5 days · escalate day 7</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:4"><b>Decide:</b> release manager, service owner, BO; CAB by tier</p><p class="fnote ask a" style="--i:5">“Who is on call out of hours?” → service owner</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:5">Runbook, rollout and rollback plan, release authorisation</p><p class="fnote ben a" style="--i:6">Benefit: 30–50% less release preparation</p></div>
 </div>
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p3 a" style="--i:1"><p class="tid">T7</p><p class="tnm">Deployment</p><p class="tqq">Can we put it live safely?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:1"><p class="tid">T7</p><p class="tnm">Deployment &amp; Transition</p><p class="tqq">Go live safely</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:2">Go, change window, same fingerprint</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Deployment lead</b> + verifier, rollout, smoke, hypercare, registrar</p><p class="fnote a" style="--i:4"><b>Tools:</b> CD pipeline · traffic manager · observability · registry</p></div>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Deployment lead</b> + verify, rollout, smoke, hypercare, registry</p><p class="fnote a" style="--i:4"><b>Tools:</b> CD pipeline · traffic manager · observability · registry</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:4">3 entry · 9 blocking · automatic rollback on breach</p><p class="fnote a" style="--i:5">⏱ 1–5 days · inside the change window</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:4"><b>Start:</b> release signed, in window<br><b>Must pass:</b> authorised build only, canary in baseline, smoke 100%, registered</p><p class="fnote a" style="--i:5">⏱ 1–5 days · auto-rollback on breach</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:5"><b>Decide:</b> release manager + service owner; SRE operates</p><p class="fnote ask a" style="--i:6">“Is a misrouted VPN ticket a sev3?” → service owner</p></div>
 <x-connector class="af" style="--i:6"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:6">Live agent, stage metrics, registry entry, handover</p><p class="fnote ben a" style="--i:7">Benefit: Only the authorised build goes live</p></div>
 </div>
 </div>
-<div class="spacer"></div>
 <div class="band a" style="--i:9"><p class="bk">Guardrails</p><p class="bt">The agent raises the change but cannot approve it · it deploys only the authorised fingerprint, only inside the change window · it rolls back on its own at any breach · full traffic needs the service owner</p></div>
-<aside>Phase three releases the assured build. In T6 the agents audit the whole evidence chain, write the runbook and the rollout and rollback plan, configure the alerts operations will rely on, and raise the change request; they cannot approve it. The release manager, service owner and business owner give the go, with the change advisory board for medium and high risk. In T7 the deployment agent can deploy only the authorised fingerprint, only inside the change window, and rolls back on its own at any breach; going to full traffic needs the service owner. After hypercare, the service owner accepts the handover.</aside>
+<aside>T6 and T7 take the assured build live. In T6 the agents audit the whole evidence chain, write the runbook and the rollout and rollback plan, set up the alerts operations will rely on and raise the change request, which they cannot approve. In T7 the deployment agent can deploy only the authorised fingerprint, only inside the change window, and rolls back on its own at any breach. Going to full traffic needs the service owner.</aside>
 </section>

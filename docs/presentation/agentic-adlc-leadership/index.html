@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agentic ADLC: one governed path from idea to retirement</title>
+<title>Agentic ADLC platform: governed AI agents, from first idea to full autonomy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600;700&display=swap">
 <style>
@@ -261,223 +261,394 @@ td.op { background: var(--platform-bg); color: var(--platform); font-weight: 600
 .band .bk { font-size: 24px; font-weight: 700; color: var(--human); white-space: nowrap; }
 .band .bt { font-size: 24px; line-height: 1.3; }
 
+/* ---------- v2: target-state deck ---------- */
+section.tight { padding: 96px 128px 72px; gap: 20px; }
+
+/* cover: ten terminals, one colour, no grouping */
+.tgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.tchip2 { font-size: 24px; line-height: 1.2; padding: 12px 16px; border-radius: 10px; background: #22325A; color: var(--paper); border-left: 6px solid var(--gold); }
+.tchip2 b { color: var(--gold); font-family: 'Space Grotesk', Arial, sans-serif; margin-right: 8px; }
+
+/* intents */
+.intents { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.intent { border-radius: 16px; padding: 28px 26px; background: #FBFAF7; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
+.intent svg { width: 56px; height: 56px; }
+.intent .kw { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; line-height: 1; }
+.intent .st { font-size: 28px; line-height: 1.25; font-weight: 600; }
+.intent ul { font-size: 24px; line-height: 1.3; padding-left: 26px; }
+.intent .inst { font-size: 24px; line-height: 1.25; color: var(--muted); font-style: italic; border-top: 2px solid var(--line); padding-top: 12px; margin-top: auto; }
+.k1 .kw, .k1 svg { color: var(--platform); }
+.k2 .kw, .k2 svg { color: var(--agent); }
+.k3 .kw, .k3 svg { color: #8A5A12; }
+.k4 .kw, .k4 svg { color: var(--human); }
+.motto { border-radius: 14px; background: var(--ink); color: var(--paper); padding: 22px 32px; display: flex; gap: 28px; align-items: center; justify-content: center; }
+.motto p { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; }
+.motto .dot { color: var(--gold); }
+
+/* generic pinned diagram host */
+.dhost { position: relative; width: 1664px; }
+.dhost > svg { position: absolute; left: 0; top: 0; }
+.legend3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.lg { border-radius: 12px; padding: 14px 20px; background: var(--paper2); display: flex; flex-direction: column; gap: 4px; }
+.lg p { font-size: 24px; line-height: 1.25; }
+.lg .lk { font-weight: 700; }
+
+/* engine */
+.eng { display: grid; grid-template-columns: 1092px 1fr; gap: 40px; }
+.estack { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+.packs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.pack { font-size: 24px; font-weight: 600; padding: 12px 14px; border-radius: 10px; background: #FBFAF7; border: 2px solid var(--line); border-top: 6px solid var(--agent); text-align: center; }
+.pack.p-b { border-top-color: var(--platform); }
+.pack.p-c { border-top-color: #8A5A12; }
+.pack.p-d { border-top-color: var(--human); }
+.down { height: 44px; display: flex; justify-content: space-around; align-items: center; }
+.down svg { width: 28px; height: 40px; }
+.slabel { font-size: 24px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.engine { border-radius: 18px; background: var(--ink); color: var(--paper); padding: 22px 26px; display: grid; grid-template-columns: 1fr 360px; gap: 28px; }
+.engine h3 { color: var(--gold); grid-column: 1 / 3; }
+.engine .sub { font-size: 24px; color: var(--soft); margin-bottom: 10px; }
+.knobs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.knob { font-size: 24px; padding: 8px 12px; border-radius: 8px; background: #22325A; border-left: 5px solid var(--gold); }
+.cycle { position: relative; display: flex; flex-direction: column; gap: 8px; padding-left: 30px; }
+.cycle p { font-size: 24px; padding: 5px 12px; border-radius: 8px; background: #22325A; }
+.cycle p.ag { background: var(--agent); }
+.cycle p.hu { background: var(--human); }
+.cycle .rail { position: absolute; left: 8px; top: 18px; bottom: 18px; width: 4px; background: #3A4A70; border-radius: 2px; }
+.cycle .bead { position: absolute; left: 2px; top: 10px; width: 16px; height: 16px; border-radius: 8px; background: var(--gold); animation: bead 6s ease-in-out 1.2s 3 both; }
+@keyframes bead { 0% { top: 10px; } 90% { top: 268px; } 100% { top: 268px; } }
+.entband { border-radius: 16px; background: var(--platform-bg); padding: 16px 22px; display: flex; flex-direction: column; gap: 10px; }
+.entband .slabel { color: var(--platform); margin: 0; }
+.ents { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.ents p { font-size: 24px; padding: 6px 12px; border-radius: 8px; background: #FBFAF7; }
+.whys { display: flex; flex-direction: column; gap: 20px; }
+.wcard { border-left: 6px solid var(--platform); padding: 6px 0 6px 20px; display: flex; flex-direction: column; gap: 6px; }
+.wcard h3 { font-size: 32px; }
+.wcard p { font-size: 24px; line-height: 1.3; color: var(--muted); }
+.wcard.w2 { border-left-color: var(--agent); }
+.wcard.w3 { border-left-color: var(--human); }
+
+/* topology */
+.tchain { display: flex; align-items: center; }
+.tc { width: 136px; height: 64px; box-sizing: border-box; border-radius: 10px; background: var(--platform-bg); color: var(--platform); font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.tc.on { background: var(--ink); color: var(--gold); }
+.gate { width: 33.8px; display: flex; justify-content: center; }
+.gate i { display: block; width: 14px; height: 14px; background: var(--human); transform: rotate(45deg); }
+.capl { font-size: 24px; color: var(--muted); }
+.capl b { color: var(--ink); }
+
+/* holonic */
+.holo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.hpanel { border-radius: 16px; background: #FBFAF7; border: 2px solid var(--line); padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 6px; }
+.hpanel svg { width: 488px; height: 300px; }
+.hpanel h3 { font-size: 32px; }
+.hpanel p { font-size: 24px; line-height: 1.25; color: var(--muted); }
+.hprin { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.hp { border-top: 4px solid var(--agent); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.hp p { font-size: 24px; line-height: 1.25; }
+.hp .hk { font-weight: 700; color: var(--agent); }
+
+/* terminal lanes, v2 widths */
+.c-lab { width: 200px; }
+.c-in { width: 170px; }
+.c-ag { width: 300px; }
+.c-ck { width: 340px; }
+.c-pe { width: 270px; }
+.c-out { width: 220px; }
+.c-gap { width: 41px; }
+.lane x-connector { width: 41px; }
+.lab2.tl { background: #E1E7F4; color: #2C467F; }
+.f-ck b { color: var(--platform); }
+
+/* autonomy */
+.stairs { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; align-items: end; height: 500px; }
+.stp { display: flex; flex-direction: column; gap: 10px; }
+.scard { border-radius: 14px; padding: 16px 18px; background: #FBFAF7; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+.scard .lv { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; color: var(--platform); }
+.scard p { font-size: 24px; line-height: 1.22; }
+.scard .who { font-weight: 700; }
+.scard .who.ag { color: var(--agent); }
+.scard .who.hu { color: var(--human); }
+.scard.end { background: var(--ink); border-color: var(--ink); }
+.scard.end p { color: var(--paper); }
+.scard.end .lv { color: var(--gold); }
+.scard.end .who.ag { color: #7FD1C3; }
+.scard.end .who.hu { color: #F2B48C; }
+.split { display: flex; height: 18px; border-radius: 6px; overflow: hidden; }
+.split .h { background: var(--human); }
+.split .g { background: var(--agent); flex: 1; }
+.riser { border-radius: 10px 10px 0 0; background: var(--paper2); }
+.slegend { display: flex; gap: 32px; font-size: 24px; color: var(--muted); align-items: center; }
+.slegend span.sw { display: inline-block; width: 28px; height: 16px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+.twocards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tcard { border-radius: 14px; padding: 16px 22px; background: var(--paper2); display: flex; flex-direction: column; gap: 4px; }
+.tcard p { font-size: 24px; line-height: 1.3; }
+.tcard .tk { font-weight: 700; color: var(--ink); }
+
+/* control tower */
+.tower { border-radius: 18px; background: var(--ink); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.ttop { display: flex; align-items: center; gap: 16px; }
+.ttop .tt { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; color: var(--gold); }
+.ttop .fl { font-size: 24px; color: var(--soft); padding: 4px 12px; border: 2px solid #3A4A70; border-radius: 8px; }
+.ttop .sp { flex: 1; }
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.kpi { background: #22325A; border-radius: 10px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.kpi .kv { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 36px; font-weight: 700; color: var(--paper); line-height: 1.1; }
+.kpi .kl { font-size: 24px; color: var(--soft); line-height: 1.2; }
+.tmain { display: grid; grid-template-columns: 1fr 470px; gap: 14px; }
+.apanel { background: var(--paper); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.ahead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.ahead .an { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; }
+.ahead .am { font-size: 24px; color: var(--muted); }
+.onto { display: flex; gap: 8px; flex-wrap: wrap; }
+.onto p { font-size: 24px; padding: 2px 10px; border-radius: 6px; background: var(--platform-bg); color: var(--platform); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tile { border-radius: 10px; background: #FBFAF7; border: 2px solid var(--line); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-height: 150px; box-sizing: border-box; }
+.tile .tl2 { font-size: 24px; font-weight: 700; }
+.tile p { font-size: 24px; line-height: 1.22; }
+.tile .m { color: var(--muted); }
+.tile svg { display: block; }
+.hbar { position: relative; height: 16px; background: var(--paper2); border-radius: 5px; }
+.hbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; animation: grow 1.2s ease-out both; animation-delay: calc(var(--i) * 120ms); transform-origin: left; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.alerts { background: #22325A; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.alerts .ah { font-size: 24px; font-weight: 700; color: var(--gold); }
+.al { border-radius: 8px; background: var(--paper); padding: 8px 12px; border-left: 6px solid var(--human); font-size: 24px; line-height: 1.22; }
+.al .to { color: var(--platform); font-weight: 600; }
+.al.ok { border-left-color: var(--agent); }
+.al.warn { border-left-color: #C9902A; }
+.split i { display: block; }
+.pulse { animation: pulse 1.6s ease-in-out 1s 6; }
+@keyframes pulse { 50% { stroke-width: 9px; } }
+.c-lab { width: 190px; }
+.c-in { width: 160px; }
+.c-ag { width: 280px; }
+.c-ck { width: 400px; }
+.c-pe { width: 270px; }
+.c-out { width: 200px; }
+.stairs { height: auto; }
+/* value v2 */
+.vgrid { grid-template-columns: 520px 1fr; }
+.brow, .scalehead { grid-template-columns: 370px 300px 1fr; }
+.brow { padding: 4px 0; }
+/* ask v2 */
+.road4 { display: flex; align-items: stretch; }
+.road4 x-connector { width: 40px; align-self: center; color: var(--ink); border-width: 3px; }
+.rc { flex: 1; border-radius: 14px; padding: 18px 20px; background: #FBFAF7; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.rc .rn { font-size: 24px; font-weight: 700; color: var(--human); }
+.rc .rw { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; }
+.rc ul { font-size: 24px; line-height: 1.3; padding-left: 26px; }
+.rc .lvl { margin-top: auto; font-size: 24px; font-weight: 600; color: var(--agent); background: var(--agent-bg); border-radius: 8px; padding: 4px 10px; }
+.rc.end { background: var(--ink); border-color: var(--ink); }
+.rc.end .rn { color: var(--gold); }
+.rc.end .rw, .rc.end ul { color: var(--paper); }
+.asks ol.two { columns: 2; column-gap: 48px; }
+.asks ol.two li { break-inside: avoid; margin-top: 0; margin-bottom: 12px; }
+/* control tower v2: one-shot view */
+.lens { position: absolute; width: 500px; height: 96px; box-sizing: border-box; border-radius: 14px; background: #FBFAF7; border: 2px solid var(--line); border-left: 8px solid var(--platform); padding: 12px 20px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.lens.r { border-left: 2px solid var(--line); border-right: 8px solid var(--agent); }
+.lens .lt { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; line-height: 1.1; }
+.lens .ld { font-size: 24px; color: var(--muted); line-height: 1.2; }
+.alertflow { display: flex; align-items: center; gap: 0; border-radius: 16px; background: var(--paper2); padding: 20px 24px; }
+.alertflow .afk { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; color: var(--human); width: 380px; }
+.alertflow .afs { flex: 1; font-size: 24px; font-weight: 600; text-align: center; padding: 12px 10px; border-radius: 10px; background: #FBFAF7; }
+.alertflow .afs.end { background: var(--ink); color: var(--paper); }
+.alertflow x-connector { width: 44px; color: var(--ink); border-width: 3px; }
+
 </style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
 <section id="cover" class="dark" data-transition="fade">
-<p class="eyebrow">AGENTIC ADLC FRAMEWORK</p>
-<h1 class="hero">One governed path from idea to retirement</h1>
-<p class="lede">AI agents prepare the work. People decide at every gate. Every decision is sealed as evidence, the same way for every use case.</p>
+<p class="eyebrow">AGENTIC ADLC PLATFORM · TARGET STATE</p>
+<h1 class="hero">Governed AI agents, from first idea to full autonomy</h1>
+<p class="lede">One platform to build, run and retire AI agents: controls built in, people in charge where it matters, and a control tower over every agent in production.</p>
 <div class="spacer"></div>
-<div class="chain">
-<p class="chip ph1">T0</p><p class="chip ph1">T1</p><p class="chip ph1">T2</p><p class="chip ph2">T3</p><p class="chip ph2">T4</p><p class="chip ph2">T5</p><p class="chip ph3">T6</p><p class="chip ph3">T7</p><p class="chip ph4">T8</p><p class="chip ph5">T9</p>
-</div>
+<div class="tgrid"><p class="tchip2 a" style="--i:2"><b>T0</b>Intake &amp; Qualification</p><p class="tchip2 a" style="--i:3"><b>T1</b>Requirements &amp; Outcome</p><p class="tchip2 a" style="--i:4"><b>T2</b>Architecture &amp; Design</p><p class="tchip2 a" style="--i:5"><b>T3</b>Build &amp; Integration</p><p class="tchip2 a" style="--i:6"><b>T4</b>Evaluation</p><p class="tchip2 a" style="--i:7"><b>T5</b>Trust, Risk &amp; Assurance</p><p class="tchip2 a" style="--i:8"><b>T6</b>Release Readiness</p><p class="tchip2 a" style="--i:9"><b>T7</b>Deployment &amp; Transition</p><p class="tchip2 a" style="--i:10"><b>T8</b>Operate &amp; Observe</p><p class="tchip2 a" style="--i:11"><b>T9</b>Evolve / Retire</p></div>
 <p class="byline">[Presenter name], Principal Architect · December 2026</p>
-<aside>This is the framework we propose for building, assuring and running AI agents across the business. One path, ten terminals, from the first idea to retirement. In every terminal, agents prepare the deliverables, rules check the facts, an independent reviewer agent advises, and a named person decides. Everything is sealed as evidence. The coloured chips are the ten terminals in five phases, which the next slides walk through.</aside>
+<aside>This is the platform we intend to build for AI agents across the business. Every agent goes through the same ten terminals, from intake to retirement, shown here by their names. Agents do the work, controls are built into the path, and people decide where it matters. Over time agents earn more autonomy, and a control tower gives us a complete view of every agent in production. The rest of the deck shows what we intend, how the platform works, what happens in each terminal, the control tower, the value and what we need from you.</aside>
 </section>
 
-<section id="why" class="foot">
+<section id="intents">
 <div class="head">
-<p class="eyebrow">WHY CHANGE</p>
-<h2 class="title">From hand-built agents to a governed, agent-assisted lifecycle</h2>
+<p class="eyebrow">WHAT WE INTEND</p>
+<h2 class="title">Four intents shape the platform</h2>
 </div>
-<div class="compare">
-<div class="panel before">
-<h3>Today: each agent built by hand</h3>
-<ul class="big-list">
-<li>Handoffs by email and gate meetings</li>
-<li>Every team follows its own steps</li>
-<li>Evidence assembled at the end, for audit</li>
-<li>Risk and quality checks vary by team</li>
-<li>Slow to start, slow to change</li>
-</ul>
+<div class="intents">
+<div class="intent k1 a" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><p class="kw">Uniform</p><p class="st">Every agent built the same way, with controls built in and people overseeing</p><ul><li>One path of ten terminals</li><li>Controls run inside the path, not after it</li></ul><p class="inst">Instead of each team building agents its own way</p></div>
+<div class="intent k2 a" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><p class="kw">Standard</p><p class="st">One governance model across the lifecycle and across teams</p><ul><li>Same gates, evidence and roles everywhere</li><li>Audit-ready by design</li></ul><p class="inst">Instead of governance that varies by team and project</p></div>
+<div class="intent k3 a" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/></svg><p class="kw">Flowing</p><p class="st">No bottlenecks: every decision is asked for, timeboxed and escalated</p><ul><li>Agents ask people precise questions</li><li>Reminders and escalation run themselves</li></ul><p class="inst">Instead of work waiting in inboxes and gate meetings</p></div>
+<div class="intent k4 a" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><p class="kw">Proactive</p><p class="st">Alerts before issues land, routed to the right owner</p><ul><li>Drift, cost, safety and SLAs watched all the time</li><li>Each alert opens the right terminal</li></ul><p class="inst">Instead of finding out from users or the audit</p></div>
 </div>
-<div class="mid"><x-shape kind="arrow-right"></x-shape></div>
-<div class="panel after">
-<h3>With Agentic ADLC</h3>
-<ul class="big-list">
-<li>Agents draft every deliverable</li>
-<li>One path, the same for every use case</li>
-<li>Evidence sealed as the work happens</li>
-<li>Agents prepare, automated checks verify, people approve</li>
-<li>Changes flow back to the right step</li>
-</ul>
-</div>
-</div>
-<div class="stats">
-<div class="stat"><p class="big">20–30%</p><p class="muted">shorter idea-to-live time (target, to prove in the pilot)</p></div>
-<div class="stat"><p class="big">Every gate</p><p class="muted">decided by a named person; no agent passes its own work</p></div>
-<div class="stat"><p class="big">One fingerprint</p><p class="muted">the build that was tested is the build that ships</p></div>
-</div>
-<p class="footnote">Target range from industry evidence on end-to-end lifecycle redesign (Bain 2025, McKinsey 2025–26); see the value slide.</p>
-<aside>Today every agent is built by hand. Handoffs happen in emails and gate meetings, each team follows its own steps, and evidence for audit is pulled together at the end. The framework changes that: agents draft every deliverable and do the bulk of the work, such as drafting, testing, scanning and compiling evidence; rules check their output against the record; and named people take every decision. Evidence is sealed as the work happens. Three things to remember: a target of 20 to 30 percent shorter idea-to-live time, which we will prove in the pilot; every gate decided by a person; and one build fingerprint from test to production.</aside>
+<div class="motto af" style="--i:5"><p>Agents prepare</p><p class="dot">·</p><p>automated checks verify</p><p class="dot">·</p><p>people approve</p><p class="dot">·</p><p>evidence is sealed</p></div>
+<aside>Four intents drive the platform. Uniform: every agent is built the same way, along one path of ten terminals, with the controls running inside the path and people overseeing it. Standard: one governance model for the whole lifecycle and for every team, so evidence is audit-ready by design. Flowing: no bottlenecks. When an agent needs a person, it asks a precise question with a deadline, and reminders and escalation happen on their own. Proactive: the platform watches drift, cost, safety and service levels all the time, and an alert opens the right terminal with the right owner before users notice. In one line: agents prepare, automated checks verify, people approve, and the evidence is sealed.</aside>
 </section>
 
-<section id="lifecycle" data-transition="fade">
+<section id="routing" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">THE FRAMEWORK</p>
-<h2 class="title">Ten terminals in five phases, with loops back when things change</h2>
+<p class="eyebrow">THE LIFECYCLE</p>
+<h2 class="title">Ten terminals, with each use case routed by what it needs</h2>
 </div>
-<!-- phases: lefts 0,342,684,1026,1368 width 296 top 0 height 380; centres 148,490,832,1174,1516 -->
-<div class="host">
-<svg class="af" style="position:absolute; left:0; top:0; --i:7" width="1664" height="700" viewBox="0 0 1664 700" aria-label="Markers travel along the two loops: live events from Operate back to Build, and re-entry from Evolve back to Ideate">
-<circle cx="1174" cy="380" r="11" fill="#A94B14"><animateMotion dur="3s" begin="1.4s" repeatCount="3" path="M0 0 L0 60 L-684 60 L-684 0"/></circle>
-<circle cx="1516" cy="380" r="11" fill="#A94B14"><animateMotion dur="4s" begin="1.8s" repeatCount="3" path="M0 0 L0 160 L-1368 160 L-1368 0"/></circle>
+<div class="dhost" style="height:550px">
+<svg width="1664" height="550" viewBox="0 0 1664 550" aria-label="Ten terminals. T0 routes each use case; T4 and T5 run in parallel; a fast lane skips to T3; T8 events go to T9, which sends changes back to T3 or T2, or retires the agent. Moving dots trace the routes.">
+<defs><marker id="routing-ah" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#14213D"/></marker><marker id="routing-al" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94B14"/></marker><marker id="routing-af" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A5A12"/></marker></defs>
+<g class="af" style="--i:10"><path d="M184.0 210 H211.4" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M395.4 210 H422.9" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M606.9 210 H634.3" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M818.3 210 H832.0 V120 H845.7" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M818.3 210 H832.0 V300 H845.7" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M1029.7 120 H1043.4 V210 H1057.2" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M1029.7 300 H1043.4 V210" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M1241.2 210 H1268.6" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M1452.6 210 H1480.0" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M1572.0 270 V390" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/><path d="M62.0 30 V150" fill="none" stroke="#14213D" stroke-width="3" marker-end="url(#routing-ah)"/></g>
+<g class="af" style="--i:11"><path d="M62.0 270 V375 H686.3 V270" fill="none" stroke="#8A5A12" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#routing-af)"/></g>
+<g class="af" style="--i:12"><path d="M1480.0 450 H726.3 V270" fill="none" stroke="#A94B14" stroke-width="3" marker-end="url(#routing-al)"/><path d="M726.3 450 H514.9 V270" fill="none" stroke="#A94B14" stroke-width="3" marker-end="url(#routing-al)"/></g>
+<g class="af" style="--i:0"><rect x="0.0" y="150" width="184" height="120" rx="12" fill="#E0E8F5" stroke="#14213D" stroke-width="2"/><text x="14.0" y="188" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T0</text><text x="14.0" y="222" font-family="Inter, Arial" font-size="24" fill="#14213D">Intake &amp;</text><text x="14.0" y="250" font-family="Inter, Arial" font-size="24" fill="#14213D">Qualification</text></g>
+<g class="af" style="--i:1"><rect x="211.4" y="150" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="225.4" y="188" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T1</text><text x="225.4" y="222" font-family="Inter, Arial" font-size="24" fill="#14213D">Requirements</text><text x="225.4" y="250" font-family="Inter, Arial" font-size="24" fill="#14213D">&amp; Outcome</text></g>
+<g class="af" style="--i:2"><rect x="422.9" y="150" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="436.9" y="188" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T2</text><text x="436.9" y="222" font-family="Inter, Arial" font-size="24" fill="#14213D">Architecture</text><text x="436.9" y="250" font-family="Inter, Arial" font-size="24" fill="#14213D">&amp; Design</text></g>
+<g class="af" style="--i:3"><rect x="634.3" y="150" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="648.3" y="188" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T3</text><text x="648.3" y="222" font-family="Inter, Arial" font-size="24" fill="#14213D">Build &amp;</text><text x="648.3" y="250" font-family="Inter, Arial" font-size="24" fill="#14213D">Integration</text></g>
+<g class="af" style="--i:4"><rect x="845.7" y="60" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="859.7" y="98" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T4</text><text x="859.7" y="132" font-family="Inter, Arial" font-size="24" fill="#14213D">Evaluation</text></g>
+<g class="af" style="--i:5"><rect x="845.7" y="240" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="859.7" y="278" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T5</text><text x="859.7" y="312" font-family="Inter, Arial" font-size="24" fill="#14213D">Trust, Risk &amp;</text><text x="859.7" y="340" font-family="Inter, Arial" font-size="24" fill="#14213D">Assurance</text></g>
+<g class="af" style="--i:6"><rect x="1057.2" y="150" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="1071.2" y="188" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T6</text><text x="1071.2" y="222" font-family="Inter, Arial" font-size="24" fill="#14213D">Release</text><text x="1071.2" y="250" font-family="Inter, Arial" font-size="24" fill="#14213D">Readiness</text></g>
+<g class="af" style="--i:7"><rect x="1268.6" y="150" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="1282.6" y="188" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T7</text><text x="1282.6" y="222" font-family="Inter, Arial" font-size="24" fill="#14213D">Deployment &amp;</text><text x="1282.6" y="250" font-family="Inter, Arial" font-size="24" fill="#14213D">Transition</text></g>
+<g class="af" style="--i:8"><rect x="1480.0" y="150" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="1494.0" y="188" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T8</text><text x="1494.0" y="222" font-family="Inter, Arial" font-size="24" fill="#14213D">Operate &amp;</text><text x="1494.0" y="250" font-family="Inter, Arial" font-size="24" fill="#14213D">Observe</text></g>
+<g class="af" style="--i:9"><rect x="1480.0" y="390" width="184" height="120" rx="12" fill="#FBFAF7" stroke="#14213D" stroke-width="2"/><text x="1494.0" y="428" font-family="Space Grotesk, Arial" font-size="30" font-weight="700" fill="#2C5291">T9</text><text x="1494.0" y="462" font-family="Inter, Arial" font-size="24" fill="#14213D">Evolve /</text><text x="1494.0" y="490" font-family="Inter, Arial" font-size="24" fill="#14213D">Retire</text></g>
+<g class="af" style="--i:12"><text x="78.0" y="56" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#14213D">Use case in: T0 sets its route</text><text x="937.7" y="218" text-anchor="middle" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#1D6A61">in parallel</text><text x="96.0" y="360" font-family="Inter, Arial" font-size="24" fill="#8A5A12">Low risk, known pattern: fast lane</text><text x="746.3" y="488" font-family="Inter, Arial" font-size="24" fill="#A94B14">A change goes back only as far as it needs to</text><text x="1558.0" y="338" font-family="Inter, Arial" font-size="24" fill="#14213D" text-anchor="end">event</text><text x="1572.0" y="540" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#4A5568">or retire it</text></g>
+<circle r="11" fill="#2C5291" stroke="#F7F5F0" stroke-width="3" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.5s"/><animateMotion dur="7s" begin="1.5s" repeatCount="4" fill="freeze" path="M92.0 210 H832.0 V120 H1043.4 V210 H1572.0"/></circle><circle r="11" fill="#1D6A61" stroke="#F7F5F0" stroke-width="3" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.5s"/><animateMotion dur="7s" begin="1.5s" repeatCount="4" fill="freeze" path="M92.0 210 H832.0 V300 H1043.4 V210 H1572.0"/></circle><circle r="11" fill="#8A5A12" stroke="#F7F5F0" stroke-width="3" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.2s"/><animateMotion dur="3.5s" begin="2.2s" repeatCount="4" fill="freeze" path="M62.0 210 V375 H686.3 V210"/></circle><circle r="11" fill="#A94B14" stroke="#F7F5F0" stroke-width="3" visibility="hidden"><set attributeName="visibility" to="visible" begin="3s"/><animateMotion dur="7s" begin="3s" repeatCount="4" fill="freeze" path="M1572.0 450 H726.3 V210 H832.0 V120 H1043.4 V210 H1572.0"/></circle>
 </svg>
-<div class="phase a" style="left:0px; --i:0">
-<h3>1 · Ideate</h3>
-<p class="q">Worth building? What exactly, and how?</p>
-<p class="tpill p1">T0 Intake</p>
-<p class="tpill p1">T1 Requirements</p>
-<p class="tpill p1">T2 Design</p>
 </div>
-<div class="phase a" style="left:342px; --i:1">
-<h3>2 · Build</h3>
-<p class="q">Does it work, and is it safe?</p>
-<p class="tpill p2">T3 Build</p>
-<p class="tpill p2">T4 Evaluation</p>
-<p class="tpill p2">T5 Assurance</p>
+<div class="legend3">
+<div class="lg a" style="--i:13"><p class="lk" style="color:#2C5291">Sequential</p><p>When one terminal's output feeds the next, as design feeds build</p></div>
+<div class="lg a" style="--i:14"><p class="lk" style="color:#1D6A61">Parallel</p><p>Independent work runs side by side, such as evaluation alongside assurance</p></div>
+<div class="lg a" style="--i:15"><p class="lk" style="color:#A94B14">Routed</p><p>T0 sets the route by risk and type; T9 sends a change back only as far as needed</p></div>
 </div>
-<div class="phase a" style="left:684px; --i:2">
-<h3>3 · Release</h3>
-<p class="q">Ready, and live without risk?</p>
-<p class="tpill p3">T6 Readiness</p>
-<p class="tpill p3">T7 Deployment</p>
-</div>
-<div class="phase a" style="left:1026px; --i:3">
-<h3>4 · Operate</h3>
-<p class="q">Healthy, and still paying off?</p>
-<p class="tpill p4">T8 Operate</p>
-</div>
-<div class="phase a" style="left:1368px; --i:4">
-<h3>5 · Evolve</h3>
-<p class="q">Improve it, or retire it?</p>
-<p class="tpill p5">T9 Evolve</p>
-</div>
-<x-connector class="fwd af" style="--i:1" x1="296" y1="190" x2="342" y2="190"></x-connector>
-<x-connector class="fwd af" style="--i:2" x1="638" y1="190" x2="684" y2="190"></x-connector>
-<x-connector class="fwd af" style="--i:3" x1="980" y1="190" x2="1026" y2="190"></x-connector>
-<x-connector class="fwd af" style="--i:4" x1="1322" y1="190" x2="1368" y2="190"></x-connector>
-<x-connector class="loop af" style="--i:6" x1="1174" y1="380" x2="1174" y2="440" head="none"></x-connector>
-<x-connector class="loop af" style="--i:6" x1="1174" y1="440" x2="490" y2="440" head="none"></x-connector>
-<x-connector class="loop af" style="--i:6" x1="490" y1="440" x2="490" y2="380"></x-connector>
-<x-connector class="loop af" style="--i:7" x1="1516" y1="380" x2="1516" y2="540" head="none"></x-connector>
-<x-connector class="loop af" style="--i:7" x1="1516" y1="540" x2="148" y2="540" head="none"></x-connector>
-<x-connector class="loop af" style="--i:7" x1="148" y1="540" x2="148" y2="380"></x-connector>
-<p class="looplabel af" style="left:520px; top:452px; width:900px; --i:6">Live events: safety breach → T5 · sev1 → rollback in T7 · drift → T9</p>
-<p class="looplabel af" style="left:180px; top:552px; width:1200px; --i:7">Re-entry: a change goes back to T0, T1, T2 or T3 by its class, or the agent is retired</p>
-<div class="rule a" style="left:0px; --i:8"><p>Agents work; rules and an AI reviewer check; a person decides</p></div>
-<div class="rule a" style="left:568px; --i:9"><p>One build fingerprint from T3 to production</p></div>
-<div class="rule a" style="left:1136px; --i:10"><p>Rework returns to the terminal that caused it</p></div>
-</div>
-<aside>The whole lifecycle on one page. Five phases, ten terminals. Ideate decides whether to build and what. Build constructs, evaluates and assures the agent. Release prepares and deploys it. Operate watches health and value. Evolve improves or retires it. The orange lines are the loops, and the moving markers trace them: live events from operations go back to assurance for a safety breach, to a rollback for a serious incident, or to evolution for drift; and evolution sends a change back to the terminal its class requires, or retires the agent. Three rules hold everywhere: agents do the work, fixed rules and an independent AI reviewer check it, and a person decides; one build fingerprint from build to production; and rework goes back to where the problem started.</aside>
+<aside>The lifecycle has ten terminals, named here as they are in the platform. A use case does not have to walk every step in a fixed order. T0 qualifies it and sets its route by risk and type. Work runs in sequence where one output feeds the next, and in parallel where it is independent: the blue and green dots show evaluation and assurance running side by side and joining again at release readiness. A low-risk change on a known pattern can take the fast lane, the gold dot, straight to build. Once live, events from operations go to T9, which classifies each change and sends it back only as far as it needs to go, the orange dot, or retires the agent.</aside>
 </section>
 
-<section id="engine" data-transition="fade">
+<section id="engine" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">HOW CONTROL WORKS</p>
-<h2 class="title">One engine runs every terminal, timeboxed at three levels</h2>
+<p class="eyebrow">THE ENGINE</p>
+<h2 class="title">One engine, configured per terminal, inside enterprise control</h2>
 </div>
-<div class="flow">
-<div class="step s-agent a" style="--i:0"><p class="k">1 · Agents do the work</p><p class="d">Draft, build, test and compile evidence from the context pack</p></div>
-<x-connector class="af" style="--i:1"></x-connector>
-<div class="step s-plat a" style="--i:1"><p class="k">2 · Rules check</p><p class="d">Deterministic: facts checked on the record; up to 3 retries</p></div>
-<x-connector class="af" style="--i:2"></x-connector>
-<div class="step s-agent a" style="--i:2"><p class="k">3 · AI reviewer advises</p><p class="d">AI judgement: an independent agent scores the checklist</p></div>
-<x-connector class="af" style="--i:3"></x-connector>
-<div class="step s-human a" style="--i:3"><p class="k">4 · Person decides</p><p class="d">Pass, rework, exception or terminate</p></div>
-<x-connector class="af" style="--i:4"></x-connector>
-<div class="step s-plat a" style="--i:4"><p class="k">5 · Evidence sealed</p><p class="d">Hashed and signed; the next terminal opens</p></div>
+<div class="eng">
+<div class="estack">
+<p class="slabel a" style="--i:0">Workstreams adopt it by adding a spec pack</p>
+<div class="packs">
+<p class="pack a" style="--i:1">Service desk</p><p class="pack p-b a" style="--i:2">IT operations</p><p class="pack p-c a" style="--i:3">Finance</p><p class="pack p-d a" style="--i:4">HR and people</p>
 </div>
-<svg class="af" style="--i:5" width="1664" height="40" viewBox="0 0 1664 40" aria-label="A marker travels through the five steps, from the agents' work to sealed evidence">
-<line x1="134" y1="20" x2="1530" y2="20" stroke="#CFC8BA" stroke-width="4"/>
-<circle cx="134" cy="20" r="12" fill="#1D6A61"/>
-<circle cx="483" cy="20" r="12" fill="#2C5291"/>
-<circle cx="832" cy="20" r="12" fill="#1D6A61"/>
-<circle cx="1181" cy="20" r="12" fill="#A94B14"/>
-<circle cx="1530" cy="20" r="12" fill="#2C5291"/>
-<circle cx="134" cy="20" r="8" fill="#14213D"><animateMotion dur="5s" begin="1.2s" repeatCount="3" path="M0 0 L1396 0"/></circle>
+<div class="down af" style="--i:5"><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg></div>
+<div class="engine a" style="--i:6">
+<h3>Agentic ADLC engine: the same core for all ten terminals</h3>
+<div>
+<p class="sub">Configured per terminal in a versioned spec</p>
+<div class="knobs">
+<p class="knob">Entry rules</p><p class="knob">Must-pass controls</p>
+<p class="knob">Reviewer checklist</p><p class="knob">Who approves</p>
+<p class="knob">Time limits and escalation</p><p class="knob">Tool and data access</p>
+<p class="knob">Agent team and skills</p><p class="knob">Evidence to seal</p>
+</div>
+</div>
+<div>
+<p class="sub">Runs the same cycle every time</p>
+<div class="cycle"><span class="rail"></span><span class="bead"></span>
+<p>Check entry</p><p class="ag">Agents do the work</p><p>Rules check facts</p><p>AI reviewer judges</p><p class="hu">Person decides</p><p>Evidence sealed</p>
+</div>
+</div>
+</div>
+<div class="down af" style="--i:7"><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg></div>
+<div class="entband a" style="--i:8">
+<p class="slabel">Enterprise control layer, shared by every workstream</p>
+<div class="ents"><p>Identity and access</p><p>Policy and control library</p><p>Model and tool registry</p><p>Evidence ledger</p><p>Observability</p><p>ITSM and change</p></div>
+</div>
+</div>
+<div class="whys">
+<div class="wcard a" style="--i:9"><h3>Configure, don't code</h3><p>A new rule, approver or time limit is a reviewed change to a spec, not a software release.</p></div>
+<div class="wcard w2 a" style="--i:10"><h3>Inside enterprise control</h3><p>Specs are versioned, approved and audited. The engine uses only enterprise identity, policy and registries, and cannot change its own rules.</p></div>
+<div class="wcard w3 a" style="--i:11"><h3>Easy to adopt</h3><p>A new workstream brings its own spec pack and gets the same engine, controls and evidence from day one.</p></div>
+</div>
+</div>
+<aside>The engine is the heart of the platform, and it is configurable. Each terminal is described in a versioned spec: its entry rules, the controls that must pass, the reviewer's checklist, who approves, the time limits and escalation, which tools and data the agents may use, the agent team and the evidence to seal. The engine runs the same cycle for every terminal: check entry, agents work, rules check the facts, an AI reviewer judges quality, a person decides, and the evidence is sealed. It sits on the enterprise control layer: identity, policy, registries, the evidence ledger, observability and ITSM. That makes it easy to adopt: a new workstream brings a spec pack, not new software, and changing a rule is a reviewed change, not a release.</aside>
+</section>
+
+<section id="topology" class="tight" data-transition="fade">
+<div class="head">
+<p class="eyebrow">LIFECYCLE TOPOLOGY</p>
+<h2 class="title">Work flows at two levels: across terminals, and within each one</h2>
+</div>
+<div>
+<p class="capl af" style="--i:0"><b>Across terminals:</b> each gate <span style="color:#A94B14">◆</span> is a named person's sign-off, sealed as evidence</p>
+<div class="tchain" style="margin-top:10px"><p class="tc a" style="--i:0">T0</p><span class="gate af" style="--i:0"><i></i></span><p class="tc a" style="--i:0">T1</p><span class="gate af" style="--i:0"><i></i></span><p class="tc a" style="--i:1">T2</p><span class="gate af" style="--i:1"><i></i></span><p class="tc on a" style="--i:1">T3</p><span class="gate af" style="--i:1"><i></i></span><p class="tc a" style="--i:2">T4</p><span class="gate af" style="--i:2"><i></i></span><p class="tc a" style="--i:2">T5</p><span class="gate af" style="--i:2"><i></i></span><p class="tc a" style="--i:3">T6</p><span class="gate af" style="--i:3"><i></i></span><p class="tc a" style="--i:3">T7</p><span class="gate af" style="--i:3"><i></i></span><p class="tc a" style="--i:4">T8</p><span class="gate af" style="--i:4"><i></i></span><p class="tc a" style="--i:4">T9</p></div>
+<svg width="1664" height="44" viewBox="0 0 1664 44" class="af" style="display:block; --i:2"><path d="M509.4 0 L0 44 M645.4 0 L1664 44" stroke="#14213D" stroke-width="2" stroke-dasharray="6 6" fill="none"/></svg>
+<p class="capl af" style="--i:2"><b>Within a terminal</b> (T3 Build &amp; Integration as the example)</p>
+</div>
+<div class="dhost" style="height:460px">
+<svg width="1664" height="460" viewBox="0 0 1664 460" aria-label="Within a terminal: entry check, agents work, rules check, AI review, person decides, sealed. Agents ask people clarifying questions in a loop; rework returns to the agents. A moving dot traces a run, including a clarification.">
+<defs><marker id="topology-ah" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#14213D"/></marker><marker id="topology-al" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94B14"/></marker><marker id="topology-af" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A5A12"/></marker></defs>
+<g class="af" style="--i:9"><path d="M1258.0 70 V24 H406.0 V66" fill="none" stroke="#A94B14" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#topology-al)"/><text x="832.0" y="16" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#A94B14">Send back: rework returns to the agents, at most 3 times</text></g>
+<g class="af" style="--i:3"><rect x="0.0" y="70" width="244" height="140" rx="12" fill="#E0E8F5"/><text x="14.0" y="106" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#2C5291">Entry check</text><text x="14.0" y="136.0" font-family="Inter, Arial" font-size="24" fill="#14213D">Inputs approved</text><text x="14.0" y="163.0" font-family="Inter, Arial" font-size="24" fill="#14213D">and complete?</text></g><g class="af" style="--i:4"><rect x="284.0" y="70" width="244" height="140" rx="12" fill="#DAEEE8"/><text x="298.0" y="106" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#1D6A61">Agents work</text><text x="298.0" y="136.0" font-family="Inter, Arial" font-size="24" fill="#14213D">Lead forms a team;</text><text x="298.0" y="163.0" font-family="Inter, Arial" font-size="24" fill="#14213D">drafts, builds, tests</text></g><g class="af" style="--i:5"><rect x="568.0" y="70" width="244" height="140" rx="12" fill="#E0E8F5"/><text x="582.0" y="106" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#2C5291">Rules check</text><text x="582.0" y="136.0" font-family="Inter, Arial" font-size="24" fill="#14213D">Must-pass controls</text><text x="582.0" y="163.0" font-family="Inter, Arial" font-size="24" fill="#14213D">on the facts</text></g><g class="af" style="--i:6"><rect x="852.0" y="70" width="244" height="140" rx="12" fill="#E0E8F5"/><text x="866.0" y="106" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#2C5291">AI review</text><text x="866.0" y="136.0" font-family="Inter, Arial" font-size="24" fill="#14213D">Independent agent</text><text x="866.0" y="163.0" font-family="Inter, Arial" font-size="24" fill="#14213D">judges quality</text></g><g class="af" style="--i:7"><rect x="1136.0" y="70" width="244" height="140" rx="12" fill="#F6E2D2"/><text x="1150.0" y="106" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#A94B14">Person decides</text><text x="1150.0" y="136.0" font-family="Inter, Arial" font-size="24" fill="#14213D">Approve, send</text><text x="1150.0" y="163.0" font-family="Inter, Arial" font-size="24" fill="#14213D">back or stop</text></g><g class="af" style="--i:8"><rect x="1420.0" y="70" width="244" height="140" rx="12" fill="#14213D"/><text x="1434.0" y="106" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#E8B84A">Sealed</text><text x="1434.0" y="136.0" font-family="Inter, Arial" font-size="24" fill="#F7F5F0">Evidence</text><text x="1434.0" y="163.0" font-family="Inter, Arial" font-size="24" fill="#F7F5F0">fingerprinted</text><text x="1434.0" y="190.0" font-family="Inter, Arial" font-size="24" fill="#F7F5F0">in the ledger</text></g><g class="af" style="--i:4"><path d="M244.0 135 H280.0" stroke="#14213D" stroke-width="3" marker-end="url(#topology-ah)"/><path d="M528.0 135 H564.0" stroke="#14213D" stroke-width="3" marker-end="url(#topology-ah)"/><path d="M812.0 135 H848.0" stroke="#14213D" stroke-width="3" marker-end="url(#topology-ah)"/><path d="M1096.0 135 H1132.0" stroke="#14213D" stroke-width="3" marker-end="url(#topology-ah)"/><path d="M1380.0 135 H1416.0" stroke="#14213D" stroke-width="3" marker-end="url(#topology-ah)"/></g>
+<g class="af" style="--i:10"><rect class="pulse" x="264.0" y="300" width="568.0" height="150" rx="14" fill="#F6E2D2" stroke="#A94B14" stroke-width="3"/><text x="284.0" y="336" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#A94B14">Human in the loop: clarifications</text><text x="284.0" y="370.0" font-family="Inter, Arial" font-size="24" fill="#14213D">An agent pauses only the blocked task and</text><text x="284.0" y="398.0" font-family="Inter, Arial" font-size="24" fill="#14213D">asks one precise question; the named</text><text x="284.0" y="426.0" font-family="Inter, Arial" font-size="24" fill="#14213D">person answers, and the agent carries on</text><path d="M356.0 210 V300" stroke="#A94B14" stroke-width="3" marker-end="url(#topology-al)"/><path d="M456.0 300 V210" stroke="#A94B14" stroke-width="3" marker-end="url(#topology-al)"/><text x="346.0" y="250" text-anchor="end" font-family="Inter, Arial" font-size="24" fill="#A94B14">asks</text><text x="466.0" y="250" font-family="Inter, Arial" font-size="24" fill="#A94B14">answers</text></g>
+<g class="af" style="--i:11"><rect x="852.0" y="300" width="812.0" height="150" rx="14" fill="#ECE8DF"/><text x="872.0" y="336" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#14213D">⏱ Every step has a clock</text><text x="872.0" y="370.0" font-family="Inter, Arial" font-size="24" fill="#14213D">Answers are due within the terminal's limit, such as 2 days;</text><text x="872.0" y="398.0" font-family="Inter, Arial" font-size="24" fill="#14213D">then a reminder, then escalation.</text><text x="872.0" y="426.0" font-family="Inter, Arial" font-size="24" fill="#14213D">Failed steps retry up to 3 times; rework is capped at 3.</text></g>
+<circle r="11" fill="#E8B84A" stroke="#14213D" stroke-width="2" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.6s"/><animateMotion dur="8s" begin="1.6s" repeatCount="3" fill="freeze" path="M122.0 135 H356.0 V375 H456.0 V135 H1542.0"/></circle>
 </svg>
-<div class="levels">
-<div class="level a" style="--i:6">
-<h3>Within each step</h3>
-<p class="tag">⏱ Seconds to minutes</p>
-<ul>
-<li>Tools scoped by the spec; deny by default</li>
-<li>The build fingerprint is bound by the platform, not chosen by the agent</li>
-<li>Automatic retries, up to 3, then a person</li>
-</ul>
 </div>
-<div class="level a" style="--i:7">
-<h3>Within each terminal</h3>
-<p class="tag">⏱ Days, by risk tier</p>
-<ul>
-<li>Entry rules block a run that isn’t ready</li>
-<li>Questions go to a named person: 2 rounds, 1–5 days each</li>
-<li>Reminder, then escalation at day 7–20</li>
-<li>Rework capped at 3 cycles</li>
-</ul>
-</div>
-<div class="level a" style="--i:8">
-<h3>Across the lifecycle</h3>
-<p class="tag">⏱ Months to years</p>
-<ul>
-<li>Rework sent back to its cause</li>
-<li>Live monitors raise events to T5, T7 or T9</li>
-<li>Waivers carry an owner and an expiry</li>
-<li>An append-only, hashed ledger for audit</li>
-</ul>
-</div>
-</div>
-<aside>Every terminal runs the same five steps. Agents do the bulk of the work. Then two kinds of check: deterministic rules test the facts against the recorded results, such as CI and harness figures, and always give the same answer; and an independent AI reviewer judges the quality of the content against a checklist, which rules cannot do. A named person then decides, and the evidence is sealed. The moving marker traces one pass through the five steps; green dots are agents, blue the platform, orange the person. Control works at three levels, each with its own clock. Within a step, tools are scoped and the agent cannot choose which build it works on; failures retry automatically up to three times. Within a terminal, entry rules block unready runs, questions to people have deadlines, overdue work is escalated, and rework is capped. Across the lifecycle, rework returns to its cause, live monitors raise events, every waiver has an owner and an expiry, and the ledger cannot be changed.</aside>
+<aside>Work flows at two levels. Across the lifecycle, terminals hand over at gates, and every gate is a named person's sign-off, sealed as evidence. Within each terminal, here T3 Build and Integration, the same cycle runs: an entry check, the agents work, rules check the facts, an independent AI reviewer judges quality, a person decides, and the evidence is sealed. Highlighted in orange is the human in the loop while the agents work: when an agent needs a fact or a decision, it pauses only the blocked task, asks the named person one precise question, and carries on with the answer. The moving dot shows one run, including a clarification. Every step has a clock: answers are due within the terminal's limit, then a reminder, then escalation; failed steps retry up to three times, and rework is capped at three cycles.</aside>
 </section>
 
-<section id="ideate" data-transition="fade">
+<section id="holonic" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">PHASE 1 · IDEATE</p>
-<h2 class="title">Ideate: decide whether to build, what, and how</h2>
+<p class="eyebrow">HOLONIC AGENTS</p>
+<h2 class="title">Agent teams form, merge and dissolve at runtime to fit the work</h2>
+</div>
+<div class="holo">
+<div class="hpanel a" style="--i:0"><svg viewBox="0 0 488 300"><defs><marker id="holonic-ah" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#14213D"/></marker><marker id="holonic-al" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94B14"/></marker><marker id="holonic-af" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A5A12"/></marker></defs><g class="af" style="--i:3"><path d="M244 150 L244 58" stroke="#1D6A61" stroke-width="3"/><circle cx="244" cy="58" r="28" fill="#1D6A61" stroke="none" stroke-width="3" ></circle><text x="244" y="20" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#14213D">infra</text></g><g class="af" style="--i:4"><path d="M244 150 L380 100" stroke="#1D6A61" stroke-width="3"/><circle cx="380" cy="100" r="28" fill="#1D6A61" stroke="none" stroke-width="3" ></circle><text x="380" y="62" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#14213D">AI dev</text></g><g class="af" style="--i:5"><path d="M244 150 L380 230" stroke="#1D6A61" stroke-width="3"/><circle cx="380" cy="230" r="28" fill="#1D6A61" stroke="none" stroke-width="3" ></circle><text x="380" y="282" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#14213D">platform</text></g><g class="af" style="--i:6"><path d="M244 150 L108 230" stroke="#1D6A61" stroke-width="3"/><circle cx="108" cy="230" r="28" fill="#1D6A61" stroke="none" stroke-width="3" ></circle><text x="108" y="282" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#14213D">security</text></g><g class="af" style="--i:7"><path d="M244 150 L108 100" stroke="#1D6A61" stroke-width="3"/><circle cx="108" cy="100" r="28" fill="#1D6A61" stroke="none" stroke-width="3" ></circle><text x="108" y="62" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#14213D">quality</text></g><circle cx="244" cy="150" r="46" fill="#14213D"/><text x="244" y="158" text-anchor="middle" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#E8B84A">Lead</text></svg><h3>1 · Form</h3><p>The terminal's lead agent assembles the specialists this use case needs, such as five for a typical build</p></div>
+<div class="hpanel a" style="--i:1"><svg viewBox="0 0 488 300"><defs><marker id="holonic-ah" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#14213D"/></marker><marker id="holonic-al" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94B14"/></marker><marker id="holonic-af" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A5A12"/></marker></defs><path d="M244 150 L108 100" stroke="#1D6A61" stroke-width="3"/><path d="M244 150 L108 230" stroke="#1D6A61" stroke-width="3"/><circle cx="380" cy="80" r="28" fill="#1D6A61"><animate attributeName="cy" values="80;80;150;150" keyTimes="0;0.3;0.6;1" dur="5s" begin="1s" repeatCount="3" fill="freeze"/></circle><circle cx="380" cy="220" r="28" fill="#1D6A61"><animate attributeName="cy" values="220;220;150;150" keyTimes="0;0.3;0.6;1" dur="5s" begin="1s" repeatCount="3" fill="freeze"/><animate attributeName="r" values="28;28;28;38" keyTimes="0;0.3;0.6;1" dur="5s" begin="1s" repeatCount="3" fill="freeze"/></circle><path d="M244 150 L342 150" stroke="#1D6A61" stroke-width="3"/><text x="452" y="158" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#14213D">merge</text><circle cx="108" cy="100" r="28" fill="#1D6A61" stroke="none" stroke-width="3" ></circle><circle cx="108" cy="230" r="28" fill="#1D6A61" stroke="none" stroke-width="3" ></circle><g><circle cx="244" cy="40" r="28" fill="#F7F5F0" stroke="#8A5A12" stroke-width="3" stroke-dasharray="6 5"><animate attributeName="r" values="0;0;28" keyTimes="0;0.5;1" dur="3s" begin="1s" fill="freeze"/></circle><path d="M244 104 L244 70" stroke="#8A5A12" stroke-width="3" stroke-dasharray="6 5"/><text x="290" y="34" font-family="Inter, Arial" font-size="24" fill="#8A5A12">spawn: spike</text></g><circle cx="244" cy="150" r="46" fill="#14213D"/><text x="244" y="158" text-anchor="middle" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#E8B84A">Lead</text></svg><h3>2 · Adapt</h3><p>Two light tasks merge into one agent; a new need, such as a spike, spawns a specialist</p></div>
+<div class="hpanel a" style="--i:2"><svg viewBox="0 0 488 300"><defs><marker id="holonic-ah" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#14213D"/></marker><marker id="holonic-al" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#A94B14"/></marker><marker id="holonic-af" orient="auto-start-reverse" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#8A5A12"/></marker></defs><g><path d="M244 150 L244 58" stroke="#1D6A61" stroke-width="3" stroke-dasharray="6 6"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="1.0s" fill="freeze"/></path><circle cx="244" cy="58" r="28" fill="#1D6A61"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="1.0s" fill="freeze"/></circle></g><g><path d="M244 150 L380 100" stroke="#1D6A61" stroke-width="3" stroke-dasharray="6 6"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="1.4s" fill="freeze"/></path><circle cx="380" cy="100" r="28" fill="#1D6A61"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="1.4s" fill="freeze"/></circle></g><g><path d="M244 150 L380 230" stroke="#1D6A61" stroke-width="3" stroke-dasharray="6 6"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="1.8s" fill="freeze"/></path><circle cx="380" cy="230" r="28" fill="#1D6A61"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="1.8s" fill="freeze"/></circle></g><g><path d="M244 150 L108 230" stroke="#1D6A61" stroke-width="3" stroke-dasharray="6 6"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="2.2s" fill="freeze"/></path><circle cx="108" cy="230" r="28" fill="#1D6A61"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="2.2s" fill="freeze"/></circle></g><g><path d="M244 150 L108 100" stroke="#1D6A61" stroke-width="3" stroke-dasharray="6 6"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="2.6s" fill="freeze"/></path><circle cx="108" cy="100" r="28" fill="#1D6A61"><animate attributeName="opacity" values="1;0.15" dur="2s" begin="2.6s" fill="freeze"/></circle></g><circle cx="244" cy="150" r="46" fill="#14213D"/><text x="244" y="158" text-anchor="middle" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#E8B84A">Lead</text><rect x="198" y="244" width="92" height="50" rx="8" fill="#E8B84A"/><text x="244" y="277" text-anchor="middle" font-family="Inter, Arial" font-size="24" font-weight="700" fill="#14213D">ledger</text><path d="M244 196 V236" stroke="#8A5A12" stroke-width="3" marker-end="url(#holonic-af)"/></svg><h3>3 · Dissolve</h3><p>When the task is done, agents are released and their access revoked; the evidence stays in the ledger</p></div>
+</div>
+<div class="hprin">
+<div class="hp a" style="--i:4"><p class="hk">Whole and part</p><p>Each agent completes its own task and serves the terminal's goal</p></div>
+<div class="hp a" style="--i:5"><p class="hk">Right-sized</p><p>Team size follows the work: two agents for a small change, eight for a new high-risk agent</p></div>
+<div class="hp a" style="--i:6"><p class="hk">Scoped</p><p>Each agent gets only the tools and data its task needs, only while it runs</p></div>
+<div class="hp a" style="--i:7"><p class="hk">Accountable</p><p>The lead answers to the terminal's named decider; every action is traced</p></div>
+</div>
+<aside>Agents on the platform are holonic: each is whole in itself and part of a larger team. Instead of a fixed headcount per terminal, the terminal's lead agent forms the team the work needs. Here a build forms five specialists. As the work changes, the team adapts: two light tasks merge into one agent, and a new need, such as a technical spike, spawns a specialist. When the task is done, the team dissolves: agents are released, their access is revoked, and the evidence stays in the ledger. Four principles hold: each agent serves the terminal's goal, the team is right-sized, each agent's access is scoped to its task and its lifetime, and the lead answers to the terminal's named human decider.</aside>
+</section>
+
+<section id="t0-t2" class="tight" data-transition="fade">
+<div class="head">
+<p class="eyebrow">TERMINALS T0 · T1 · T2</p>
+<h2 class="title">Decide whether to build, what it must achieve, and how</h2>
 </div>
 <div class="fhead af" style="--i:0">
 <div class="c-lab"><p class="muted">Terminal</p></div>
 <div class="c-in"><p class="h-in">In</p></div><div class="c-gap"></div>
-<div class="c-ag"><p class="h-ag">Agents do the work</p></div><div class="c-gap"></div>
-<div class="c-ck"><p class="h-ck">Automated checks</p></div><div class="c-gap"></div>
+<div class="c-ag"><p class="h-ag">Agent team, per need</p></div><div class="c-gap"></div>
+<div class="c-ck"><p class="h-ck">Automated checks + AI reviewer</p></div><div class="c-gap"></div>
 <div class="c-pe"><p class="h-pe">People decide</p></div><div class="c-gap"></div>
 <div class="c-out"><p class="h-out">Out</p></div>
 </div>
 <div class="lanes">
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p1 a" style="--i:0"><p class="tid">T0</p><p class="tnm">Intake</p><p class="tqq">Should we build this agent?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:0"><p class="tid">T0</p><p class="tnm">Intake &amp; Qualification</p><p class="tqq">Should we build this agent?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:1">An idea and its business context</p></div>
 <x-connector class="af" style="--i:2"></x-connector>
-<div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Intake lead</b> + problem, value, suitability, risk, RACI</p><p class="fnote a" style="--i:3"><b>Tools:</b> SharePoint · Confluence · portfolio</p></div>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Intake lead</b> + problem, value, fit, risk, RACI</p><p class="fnote a" style="--i:3"><b>Tools:</b> SharePoint · Confluence · portfolio</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:3">2 entry · 2 blocking · AI review, 6 items</p><p class="fnote a" style="--i:4">⏱ 2–5 days · escalate day 7</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:3"><b>Start:</b> full idea, known sponsor<br><b>Must pass:</b> all deliverables, risk tier set<br><b>Flag:</b> weak fit, duplicate agent</p><p class="fnote a" style="--i:4">⏱ 2–5 days · escalate day 7</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:4"><b>Decide:</b> business owner, with PO</p><p class="fnote ask a" style="--i:5">“Which teams own P1 tickets out of hours?” → PO</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:5">Problem, value case, risk tier, feasibility, spikes</p><p class="fnote ben a" style="--i:6">Benefit: 30–40% less effort</p></div>
 </div>
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p1 a" style="--i:1"><p class="tid">T1</p><p class="tnm">Requirements</p><p class="tqq">What exactly must it achieve?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:1"><p class="tid">T1</p><p class="tnm">Requirements &amp; Outcome</p><p class="tqq">What exactly must it achieve?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:2">T0 pack and risk tier</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Requirements lead</b> + functional, NFR, autonomy, metrics</p><p class="fnote a" style="--i:4"><b>Tools:</b> Confluence · ADO or Jira · SharePoint</p></div>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Requirements lead</b> + functional, NFR, autonomy, metrics, acceptance</p><p class="fnote a" style="--i:4"><b>Tools:</b> Confluence · ADO or Jira · SharePoint</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:4">3 entry · 6 blocking · AI review, 5 items</p><p class="fnote a" style="--i:5">⏱ 3–8 days · escalate day 10</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:4"><b>Start:</b> T0 approved<br><b>Must pass:</b> testable requirements, numeric KPIs, autonomy within tier limit</p><p class="fnote a" style="--i:5">⏱ 3–8 days · escalate day 10</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:5"><b>Decide:</b> PO + business owner</p><p class="fnote ask a" style="--i:6">“Is a 1% P1 under-call acceptable?” → BO</p></div>
 <x-connector class="af" style="--i:6"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:6">Requirements, KPIs, eval and RAI thresholds, Stories</p><p class="fnote ben a" style="--i:7">Benefit: 30–40% less drafting</p></div>
 </div>
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p1 a" style="--i:2"><p class="tid">T2</p><p class="tnm">Design</p><p class="tqq">How should it operate?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:2"><p class="tid">T2</p><p class="tnm">Architecture &amp; Design</p><p class="tqq">How should it operate?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:3">T1 pack, NFRs, autonomy level</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
 <div class="col c-ag"><p class="fbox f-ag a" style="--i:4"><b>Design lead</b> + architecture, model, contracts, data, security</p><p class="fnote a" style="--i:5"><b>Tools:</b> Architecture repo · MCP registry · Confluence</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:5">3 entry · 5 blocking · AI review, 6 items</p><p class="fnote a" style="--i:6">⏱ 4–12 days · escalate day 15</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:5"><b>Start:</b> T1 approved<br><b>Must pass:</b> every requirement designed, approved tools, cost in budget, data use cleared</p><p class="fnote a" style="--i:6">⏱ 4–12 days · escalate day 15</p></div>
 <x-connector class="af" style="--i:6"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:6"><b>Decide:</b> AI architect + security officer</p><p class="fnote ask a" style="--i:7">“How long may tickets be kept?” → data owner</p></div>
 <x-connector class="af" style="--i:7"></x-connector>
@@ -485,175 +656,174 @@ td.op { background: var(--platform-bg); color: var(--platform); font-weight: 600
 </div>
 </div>
 
-<aside>Phase one decides whether to build, what, and how. Read each lane left to right: what comes in, the agent team doing the work with the tools its spec allows, the automated checks with their timebox (entry rules, blocking rule checks and the AI reviewer’s checklist), the people who decide, with a typical question an agent puts to them, and what comes out, with the expected benefit. Sample questions are from the TriageBot pilot. Benefits are targets to prove in the pilot.</aside>
+<aside>T0 to T2 decide whether to build, what the agent must achieve and how it should work. Read each lane left to right: what comes in, the agent team the lead forms for this terminal with the tools it may use, the automated checks in plain words, the person who decides with a typical question an agent puts to them, and what comes out with the expected benefit. Start means the rules checked before a terminal may begin; must pass means the checks that block sign-off; flag means checks that warn but do not block. Every terminal also has an independent AI reviewer and a clock. Sample questions are from the TriageBot pilot.</aside>
 </section>
 
-<section id="build" data-transition="fade">
+<section id="t3-t5" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">PHASE 2 · BUILD</p>
-<h2 class="title">Build: construct, evaluate and assure one candidate</h2>
+<p class="eyebrow">TERMINALS T3 · T4 · T5</p>
+<h2 class="title">Build it, prove it works, and prove it is safe</h2>
 </div>
 <div class="fhead af" style="--i:0">
 <div class="c-lab"><p class="muted">Terminal</p></div>
 <div class="c-in"><p class="h-in">In</p></div><div class="c-gap"></div>
-<div class="c-ag"><p class="h-ag">Agents do the work</p></div><div class="c-gap"></div>
-<div class="c-ck"><p class="h-ck">Automated checks</p></div><div class="c-gap"></div>
+<div class="c-ag"><p class="h-ag">Agent team, per need</p></div><div class="c-gap"></div>
+<div class="c-ck"><p class="h-ck">Automated checks + AI reviewer</p></div><div class="c-gap"></div>
 <div class="c-pe"><p class="h-pe">People decide</p></div><div class="c-gap"></div>
 <div class="c-out"><p class="h-out">Out</p></div>
 </div>
 <div class="lanes">
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p2 a" style="--i:0"><p class="tid">T3</p><p class="tnm">Build</p><p class="tqq">Can we build it reproducibly?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:0"><p class="tid">T3</p><p class="tnm">Build &amp; Integration</p><p class="tqq">Build it to the design</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:1">Design, contracts, landing zone</p></div>
 <x-connector class="af" style="--i:2"></x-connector>
 <div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Build lead</b> + infra, AI developer, platform, security, quality</p><p class="fnote a" style="--i:3"><b>Tools:</b> Git · CI · coding sandbox · prompt registry</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:3">4 entry · 12 blocking on CI’s record · AI review</p><p class="fnote a" style="--i:4">⏱ 5–15 days · escalate day 20</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:3"><b>Start:</b> design approved, zone ready<br><b>Must pass:</b> CI green, 80% coverage, no critical flaws or secrets, CI's fingerprint</p><p class="fnote a" style="--i:4">⏱ 5–15 days · escalate day 20</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:4"><b>Decide:</b> AI Eng lead; SRE approves infra</p><p class="fnote ask a" style="--i:5">Waits on a person: “Create the ITSM service account”</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
-<div class="col c-out"><p class="fbox f-out a" style="--i:5">Candidate package, fingerprint, 9 build artefacts</p><p class="fnote ben a" style="--i:6">Benefit: 15–25% faster build</p></div>
+<div class="col c-out"><p class="fbox f-out a" style="--i:5">Candidate package, fingerprint, build artefacts</p><p class="fnote ben a" style="--i:6">Benefit: 15–25% faster build</p></div>
 </div>
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p2 a" style="--i:1"><p class="tid">T4</p><p class="tnm">Evaluation</p><p class="tqq">Does it behave as designed?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:1"><p class="tid">T4</p><p class="tnm">Evaluation</p><p class="tqq">Does it work well enough?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:2">Candidate, thresholds, golden set</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>QA lead agent</b> + infra, functional, red-team, quality</p><p class="fnote a" style="--i:4"><b>Tools:</b> Eval harness · dataset registry · test env</p></div>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>QA lead</b> + dataset, test runs, judging, failure modes, cost and speed</p><p class="fnote a" style="--i:4"><b>Tools:</b> Eval harness · dataset registry · test env</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:4">4 entry · 15 blocking on the harness · AI review</p><p class="fnote a" style="--i:5">⏱ 4–12 days · escalate day 15</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:4"><b>Start:</b> build ready, golden set approved<br><b>Must pass:</b> quality, RAI, cost and speed thresholds; fails safely</p><p class="fnote a" style="--i:5">⏱ 4–12 days · escalate day 15</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:5"><b>Decide:</b> QA lead + PO; data owner approves golden set</p><p class="fnote ask a" style="--i:6">“Does a reroute within 5 minutes count?” → QA lead</p></div>
 <x-connector class="af" style="--i:6"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:6">Results vs thresholds, Bugs, regression pack</p><p class="fnote ben a" style="--i:7">Benefit: 20–30% less effort</p></div>
 </div>
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p2 a" style="--i:2"><p class="tid">T5</p><p class="tnm">Assurance</p><p class="tqq">Is it safe to release?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:2"><p class="tid">T5</p><p class="tnm">Trust, Risk &amp; Assurance</p><p class="tqq">Is it safe and compliant?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:3">T4 results, security design</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
-<div class="col c-ag"><p class="fbox f-ag a" style="--i:4"><b>Assurance lead</b> + security, RAI, privacy, compliance</p><p class="fnote a" style="--i:5"><b>Tools:</b> Red team · DLP · IAM · control library · GRC</p></div>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:4"><b>Assurance lead</b> + security, access, privacy, RAI, compliance</p><p class="fnote a" style="--i:5"><b>Tools:</b> Red team · DLP · IAM · control library · GRC</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:5">5 entry · 8 blocking · AI review, 5 items</p><p class="fnote a" style="--i:6">⏱ 3–15 days · escalate day 20</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:5"><b>Start:</b> T4 passed, build deployed<br><b>Must pass:</b> attacks held off, no data leaks, least privilege, kill switch works, risks owned</p><p class="fnote a" style="--i:6">⏱ 3–15 days · escalate day 20</p></div>
 <x-connector class="af" style="--i:6"></x-connector>
-<div class="col c-pe"><p class="fbox f-pe a" style="--i:6"><b>Decide:</b> security officer, more by tier; risk owner accepts risk</p><p class="fnote ask a" style="--i:7">“Can the kill switch be tested in test?” → SRE lead</p></div>
+<div class="col c-pe"><p class="fbox f-pe a" style="--i:6"><b>Decide:</b> security officer, more by tier; risk owner accepts</p><p class="fnote ask a" style="--i:7">“Can the kill switch be tested in test?” → SRE lead</p></div>
 <x-connector class="af" style="--i:7"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:7">Threat model, privacy, RAI, risk register, attestation</p><p class="fnote ben a" style="--i:8">Benefit: 30–40% less evidence work</p></div>
 </div>
 </div>
 
-<aside>Phase two builds one candidate and proves it. In T3, coding agents build the agent task by task in disposable sandboxes, and the SRE approves infrastructure changes; twelve blocking checks run on CI’s own record, not on what the agent reports. T4 evaluates exactly that build fingerprint on a golden dataset the data owner has approved, with fifteen blocking checks on the harness record; the evaluators cannot change the code or the thresholds. T5 attacks the same build, checks privacy, access and regulation, and only the risk owner can accept a remaining risk; sign-off grows with the risk tier. Benefits are targets to prove in the pilot.</aside>
+<aside>T3 to T5 build the agent, prove it works and prove it is safe. In T3 the build team writes the code, prompts and infrastructure, and the checks compare the package with what CI actually built, so the fingerprint is fixed from here on. T4 tests that exact build against the thresholds set in T1, including cost, speed and failing safely. T5 attacks it, checks privacy and permissions, proves the kill switch works and makes sure every remaining risk has an owner who accepts it.</aside>
 </section>
 
-<section id="release" data-transition="fade">
+<section id="t6-t7" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">PHASE 3 · RELEASE</p>
-<h2 class="title">Release: ready, then live in stages, inside the window</h2>
+<p class="eyebrow">TERMINALS T6 · T7</p>
+<h2 class="title">Get ready, then go live with only the authorised build</h2>
 </div>
 <div class="fhead af" style="--i:0">
 <div class="c-lab"><p class="muted">Terminal</p></div>
 <div class="c-in"><p class="h-in">In</p></div><div class="c-gap"></div>
-<div class="c-ag"><p class="h-ag">Agents do the work</p></div><div class="c-gap"></div>
-<div class="c-ck"><p class="h-ck">Automated checks</p></div><div class="c-gap"></div>
+<div class="c-ag"><p class="h-ag">Agent team, per need</p></div><div class="c-gap"></div>
+<div class="c-ck"><p class="h-ck">Automated checks + AI reviewer</p></div><div class="c-gap"></div>
 <div class="c-pe"><p class="h-pe">People decide</p></div><div class="c-gap"></div>
 <div class="c-out"><p class="h-out">Out</p></div>
 </div>
 <div class="lanes">
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p3 a" style="--i:0"><p class="tid">T6</p><p class="tnm">Readiness</p><p class="tqq">Is everything ready for production?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:0"><p class="tid">T6</p><p class="tnm">Release Readiness</p><p class="tqq">Ready to go live?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:1">T0–T5 passed, attestation</p></div>
 <x-connector class="af" style="--i:2"></x-connector>
 <div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Readiness lead</b> + evidence, runbook, rollout, ops, change</p><p class="fnote a" style="--i:3"><b>Tools:</b> ServiceNow change · CMDB · monitoring · Confluence</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:3">3 entry · 7 blocking, incl. change approved · AI review</p><p class="fnote a" style="--i:4">⏱ 2–5 days · escalate day 7</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:3"><b>Start:</b> T0–T5 passed<br><b>Must pass:</b> same fingerprint, rollback tested, on-call named, alerts set, change approved</p><p class="fnote a" style="--i:4">⏱ 2–5 days · escalate day 7</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:4"><b>Decide:</b> release manager, service owner, BO; CAB by tier</p><p class="fnote ask a" style="--i:5">“Who is on call out of hours?” → service owner</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:5">Runbook, rollout and rollback plan, release authorisation</p><p class="fnote ben a" style="--i:6">Benefit: 30–50% less release preparation</p></div>
 </div>
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p3 a" style="--i:1"><p class="tid">T7</p><p class="tnm">Deployment</p><p class="tqq">Can we put it live safely?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:1"><p class="tid">T7</p><p class="tnm">Deployment &amp; Transition</p><p class="tqq">Go live safely</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:2">Go, change window, same fingerprint</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Deployment lead</b> + verifier, rollout, smoke, hypercare, registrar</p><p class="fnote a" style="--i:4"><b>Tools:</b> CD pipeline · traffic manager · observability · registry</p></div>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Deployment lead</b> + verify, rollout, smoke, hypercare, registry</p><p class="fnote a" style="--i:4"><b>Tools:</b> CD pipeline · traffic manager · observability · registry</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:4">3 entry · 9 blocking · automatic rollback on breach</p><p class="fnote a" style="--i:5">⏱ 1–5 days · inside the change window</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:4"><b>Start:</b> release signed, in window<br><b>Must pass:</b> authorised build only, canary in baseline, smoke 100%, registered</p><p class="fnote a" style="--i:5">⏱ 1–5 days · auto-rollback on breach</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:5"><b>Decide:</b> release manager + service owner; SRE operates</p><p class="fnote ask a" style="--i:6">“Is a misrouted VPN ticket a sev3?” → service owner</p></div>
 <x-connector class="af" style="--i:6"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:6">Live agent, stage metrics, registry entry, handover</p><p class="fnote ben a" style="--i:7">Benefit: Only the authorised build goes live</p></div>
 </div>
 </div>
-<div class="spacer"></div>
 <div class="band a" style="--i:9"><p class="bk">Guardrails</p><p class="bt">The agent raises the change but cannot approve it · it deploys only the authorised fingerprint, only inside the change window · it rolls back on its own at any breach · full traffic needs the service owner</p></div>
-<aside>Phase three releases the assured build. In T6 the agents audit the whole evidence chain, write the runbook and the rollout and rollback plan, configure the alerts operations will rely on, and raise the change request; they cannot approve it. The release manager, service owner and business owner give the go, with the change advisory board for medium and high risk. In T7 the deployment agent can deploy only the authorised fingerprint, only inside the change window, and rolls back on its own at any breach; going to full traffic needs the service owner. After hypercare, the service owner accepts the handover.</aside>
+<aside>T6 and T7 take the assured build live. In T6 the agents audit the whole evidence chain, write the runbook and the rollout and rollback plan, set up the alerts operations will rely on and raise the change request, which they cannot approve. In T7 the deployment agent can deploy only the authorised fingerprint, only inside the change window, and rolls back on its own at any breach. Going to full traffic needs the service owner.</aside>
 </section>
 
-<section id="run" data-transition="fade">
+<section id="t8-t9" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">PHASES 4 AND 5 · OPERATE AND EVOLVE</p>
-<h2 class="title">Operate and evolve: keep it healthy, then improve or retire</h2>
+<p class="eyebrow">TERMINALS T8 · T9</p>
+<h2 class="title">Watch it in production, then evolve or retire it</h2>
 </div>
 <div class="fhead af" style="--i:0">
 <div class="c-lab"><p class="muted">Terminal</p></div>
 <div class="c-in"><p class="h-in">In</p></div><div class="c-gap"></div>
-<div class="c-ag"><p class="h-ag">Agents do the work</p></div><div class="c-gap"></div>
-<div class="c-ck"><p class="h-ck">Automated checks</p></div><div class="c-gap"></div>
+<div class="c-ag"><p class="h-ag">Agent team, per need</p></div><div class="c-gap"></div>
+<div class="c-ck"><p class="h-ck">Automated checks + AI reviewer</p></div><div class="c-gap"></div>
 <div class="c-pe"><p class="h-pe">People decide</p></div><div class="c-gap"></div>
 <div class="c-out"><p class="h-out">Out</p></div>
 </div>
 <div class="lanes">
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p4 a" style="--i:0"><p class="tid">T8</p><p class="tnm">Operate</p><p class="tqq">Is it working, and worth it?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:0"><p class="tid">T8</p><p class="tnm">Operate &amp; Observe</p><p class="tqq">Healthy, and still paying off?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:1">Live agent, alerts, baseline</p></div>
 <x-connector class="af" style="--i:2"></x-connector>
-<div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Operations lead</b> + reliability, cost, drift, safety, KPI, feedback</p><p class="fnote a" style="--i:3"><b>Tools:</b> Observability · ServiceNow · feedback · kill switch</p></div>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Operations lead</b> + traces, tools, cost, reliability, drift, safety, KPIs</p><p class="fnote a" style="--i:3"><b>Tools:</b> Observability · ServiceNow · feedback · kill switch</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:3">9 monitors always on · 6 blocking · AI review</p><p class="fnote a" style="--i:4">⏱ Review weekly to monthly, by tier</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:3"><b>Start:</b> live, baseline frozen<br><b>Must pass:</b> no silent monitors, quality at baseline, no overdue sev1 or sev2</p><p class="fnote a" style="--i:4">⏱ review weekly to monthly, by tier</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:4"><b>Decide:</b> service owner signs each review</p><p class="fnote ask a" style="--i:5">“Are VPN overrides a routing error?” → PO</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:5">Health, drift, cost, KPIs; events to T5, T7 or T9</p><p class="fnote ben a" style="--i:6">Benefit: Incidents resolved 30–40% faster</p></div>
 </div>
 <div class="lane">
-<div class="col c-lab"><div class="lab2 p5 a" style="--i:1"><p class="tid">T9</p><p class="tnm">Evolve</p><p class="tqq">Improve it, or retire it?</p></div></div>
+<div class="col c-lab"><div class="lab2 tl a" style="--i:1"><p class="tid">T9</p><p class="tnm">Evolve / Retire</p><p class="tqq">Improve it, or retire it?</p></div></div>
 <div class="col c-in"><p class="fbox f-in a" style="--i:2">T8 event, change request, yearly review</p></div>
 <x-connector class="af" style="--i:3"></x-connector>
-<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Evolution lead</b> + impact, revalidation, version, knowledge, retirement</p><p class="fnote a" style="--i:4"><b>Tools:</b> Agent registry · CMDB · IAM · ServiceNow change</p></div>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Evolution lead</b> + impact, revalidation, versions, knowledge, retirement</p><p class="fnote a" style="--i:4"><b>Tools:</b> Agent registry · CMDB · IAM · ServiceNow change</p></div>
 <x-connector class="af" style="--i:4"></x-connector>
-<div class="col c-ck"><p class="fbox f-ck a" style="--i:4">Class rules: model or tool change ≥ moderate · AI review</p><p class="fnote a" style="--i:5">⏱ 2 days; retirement 5–20 days</p></div>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:4"><b>Start:</b> an event or change request<br><b>Must pass:</b> change class sets re-entry; to retire: access revoked, data disposed, no orphans</p><p class="fnote a" style="--i:5">⏱ 2 days · retirement 5–20 days</p></div>
 <x-connector class="af" style="--i:5"></x-connector>
 <div class="col c-pe"><p class="fbox f-pe a" style="--i:5"><b>Decide:</b> PO to evolve; BO, service and data owners to retire</p><p class="fnote ask a" style="--i:6">“Did the teams change, or the agent?” → service owner</p></div>
 <x-connector class="af" style="--i:6"></x-connector>
 <div class="col c-out"><p class="fbox f-out a" style="--i:6">Change class and re-entry terminal, or retirement record</p><p class="fnote ben a" style="--i:7">Benefit: Impact assessed in hours, not days</p></div>
 </div>
 </div>
-<div class="spacer"></div>
 <div class="band a" style="--i:9"><p class="bk">Event routes</p><p class="bt">Safety breach → T5, with autonomy cut at once · sev1 incident → rollback in T7 · drift, cost or value shortfall → T9 · waiver about to expire → its owner · a model or tool change re-enters at T2 or earlier</p></div>
-<aside>Once live, T8 never stops. Nine monitors watch safety, reliability, quality drift, cost, value and expiring waivers, and each raises an event to the right place: a safety breach goes back to assurance, a serious incident to rollback, drift or a value shortfall to T9. On a schedule set by risk tier, the agents write a review and the service owner signs it. The agent can cut autonomy or pull the kill switch only on a critical safety breach, and people are told at once. T9 classifies each change, and rules stop under-classification: any model or tool change is at least moderate, so it goes back through design. Retirement needs three owners and proves that access is revoked and data disposed of.</aside>
+<aside>Once live, T8 never stops. Monitors watch safety, reliability, quality drift, cost and value, and each raises an event to the right place. The service owner signs each periodic review. T9 classifies every change, and the rules stop a change being under-classified, so it goes back only as far as it must. Retirement needs the owners' sign-off and proves that access is revoked, data disposed of and no dependent agent is left without an owner.</aside>
 </section>
 
-<section id="roles" class="foot">
+<section id="tower" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">WHO DOES WHAT</p>
-<h2 class="title">Agents prepare in every terminal; named people own every gate</h2>
+<p class="eyebrow">CONTROL TOWER</p>
+<h2 class="title">One control tower holds every agent in production</h2>
 </div>
-<table class="raci">
-<tr><th style="width:304px; text-align:left">Role</th><th>T0</th><th>T1</th><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>T8</th><th>T9</th></tr>
-<tr><td class="r">Agent team</td><td class="agt">Lead +5</td><td class="agt">Lead +5</td><td class="agt">Lead +7</td><td class="agt">Lead +7</td><td class="agt">Lead +5</td><td class="agt">Lead +6</td><td class="agt">Lead +5</td><td class="agt">Lead +5</td><td class="agt">Lead +8</td><td class="agt">Lead +5</td></tr>
-<tr><td class="r">Business owner</td><td class="dec">Decides</td><td class="dec">Decides</td><td></td><td></td><td></td><td></td><td class="dec">Decides</td><td></td><td></td><td class="dec">Decides</td></tr>
-<tr><td class="r">Product owner</td><td class="con">Consulted</td><td class="dec">Decides</td><td class="con">Consulted</td><td></td><td class="dec">Decides</td><td></td><td></td><td></td><td class="con">Consulted</td><td class="dec">Decides</td></tr>
-<tr><td class="r">AI architect</td><td class="con">Consulted</td><td class="con">Consulted</td><td class="dec">Decides</td><td class="apr">Approves</td><td></td><td></td><td></td><td></td><td></td><td class="con">Consulted</td></tr>
-<tr><td class="r">Security officer</td><td class="con">Consulted</td><td></td><td class="dec">Decides</td><td class="con">Consulted</td><td></td><td class="dec">Decides</td><td class="con">Consulted</td><td></td><td></td><td></td></tr>
-<tr><td class="r">Data owner</td><td></td><td></td><td class="con">Consulted</td><td></td><td class="apr">Approves</td><td class="con">Consulted</td><td></td><td></td><td></td><td class="apr">Approves</td></tr>
-<tr><td class="r">AI Eng lead</td><td></td><td></td><td class="con">Consulted</td><td class="dec">Decides</td><td class="con">Consulted</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td class="r">QA and eval lead</td><td></td><td class="con">Consulted</td><td></td><td class="con">Consulted</td><td class="dec">Decides</td><td></td><td></td><td></td><td></td><td></td></tr>
-<tr><td class="r">SRE</td><td></td><td></td><td></td><td class="apr">Approves</td><td></td><td></td><td class="con">Consulted</td><td class="op">Operates</td><td class="op">Operates</td><td></td></tr>
-<tr><td class="r">Privacy, RAI, compliance</td><td class="con">Consulted</td><td class="con">Consulted</td><td></td><td></td><td></td><td class="dec">Decides</td><td></td><td></td><td class="con">Consulted</td><td></td></tr>
-<tr><td class="r">Risk owner</td><td></td><td></td><td></td><td></td><td></td><td class="apr">Approves</td><td></td><td></td><td></td><td></td></tr>
-<tr><td class="r">Release manager</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="dec">Decides</td><td class="dec">Decides</td><td></td><td></td></tr>
-<tr><td class="r">Service owner</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="dec">Decides</td><td class="dec">Decides</td><td class="dec">Decides</td><td class="apr">Approves</td></tr>
-</table>
-<p class="footnote">Decides = signs the gate. Approves = one item: design deviation, infra change, golden set, residual risk, retirement. Officers decide T5 from medium tier.</p>
-<aside>One grid for the whole lifecycle. The top row is the agent team in each terminal: a lead agent plus its specialist personas, from five to eight. Below are the people. Orange cells are the people who sign the gate; gold cells approve one specific item, such as the SRE approving infrastructure changes in T3, the data owner approving the golden dataset in T4, the risk owner accepting residual risk in T5, or the data owner signing off a retirement in T9. No agent ever signs a gate. For low-risk use cases the security officer signs T5 alone; from medium tier the privacy, RAI and compliance officers sign too.</aside>
+<div class="dhost" style="height:444px">
+<svg width="1664" height="444" viewBox="0 0 1664 444" class="af" style="--i:1" aria-label="Eight views of every agent connected to a central control tower">
+<g fill="none" stroke="#2C5291" stroke-width="3" stroke-dasharray="8 7"><path d="M500 48 L682 222" /><path d="M500 164 L682 222" /><path d="M500 280 L682 222" /><path d="M500 396 L682 222" /><path d="M1164 48 L982 222" /><path d="M1164 164 L982 222" /><path d="M1164 280 L982 222" /><path d="M1164 396 L982 222" /><animate attributeName="stroke-dashoffset" from="30" to="0" dur="1.2s" repeatCount="indefinite"/></g>
+<circle cx="832" cy="222" r="170" fill="#14213D"/>
+<circle cx="832" cy="222" r="186" fill="none" stroke="#E8B84A" stroke-width="3" opacity="0.6"><animate attributeName="r" values="174;196;174" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0.1;0.7" dur="3s" repeatCount="indefinite"/></circle>
+<text x="832" y="200" text-anchor="middle" font-family="Space Grotesk, Arial" font-size="40" font-weight="700" fill="#E8B84A">Control tower</text>
+<text x="832" y="242" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#F7F5F0">Every agent, live,</text>
+<text x="832" y="272" text-anchor="middle" font-family="Inter, Arial" font-size="24" fill="#F7F5F0">from intake to retirement</text>
+</svg>
+<div class="lens a" style="left:0px; top:0px; --i:2"><p class="lt">Performance</p><p class="ld">Quality, speed and SLAs, live</p></div><div class="lens a" style="left:0px; top:116px; --i:3"><p class="lt">Cost</p><p class="ld">Spend per agent against budget</p></div><div class="lens a" style="left:0px; top:232px; --i:4"><p class="lt">Value</p><p class="ld">Gain projected against realised</p></div><div class="lens a" style="left:0px; top:348px; --i:5"><p class="lt">Safety</p><p class="ld">Risks foreseen, and how to avoid them</p></div><div class="lens a r" style="left:1164px; top:0px; --i:6"><p class="lt">Cascade</p><p class="ld">Knock-on impact on dependent agents</p></div><div class="lens a r" style="left:1164px; top:116px; --i:7"><p class="lt">Lineage</p><p class="ld">Every version, from intake to today</p></div><div class="lens a r" style="left:1164px; top:232px; --i:8"><p class="lt">Evidence</p><p class="ld">Every decision sealed, audit-ready</p></div><div class="lens a r" style="left:1164px; top:348px; --i:9"><p class="lt">Ontology</p><p class="ld">What each agent is, does and uses</p></div>
+</div>
+<div class="alertflow">
+<p class="afk af" style="--i:10">Proactive, not reactive</p>
+<p class="afs a" style="--i:11">Spot the signal</p><x-connector class="af" style="--i:12"></x-connector>
+<p class="afs a" style="--i:12">Alert the owner</p><x-connector class="af" style="--i:13"></x-connector>
+<p class="afs a" style="--i:13">Open its terminal</p><x-connector class="af" style="--i:14"></x-connector>
+<p class="afs end a" style="--i:14">Seal the outcome</p>
+</div>
+<aside>The end state of the platform is a control tower: one place that holds every agent in production, whatever the use case. For each agent it shows eight things: how it performs, what it costs, the value projected against the value realised, the safety risks we foresee and how to avoid them, the knock-on impact on agents that depend on it, its lineage from intake to today, the sealed evidence behind every decision, and its ontology, meaning what the agent is, what it does and what it uses. And it is proactive: it spots the signal, alerts the owner, opens the right terminal and seals the outcome, all the way to retirement.</aside>
 </section>
 
 <section id="value" class="foot">
@@ -669,116 +839,49 @@ td.op { background: var(--platform-bg); color: var(--platform); font-weight: 600
 <div class="claim caution"><h3>The caution</h3><p class="muted">Speed without control raises instability (DORA 2025), and people overestimate their gains (METR 2025). Hence gates, rules and measurement.</p></div>
 </div>
 <div class="bars">
-<div class="scalehead"><p>Terminal</p><p>Target: less effort or time, 0–50%</p><p style="padding-left:16px">Target · evidence</p></div>
-<div class="brow"><p class="n">T0 Intake</p><div class="track"><div class="bar" style="left:300px; width:100px"></div></div><p class="v">30–40% · medium</p></div>
-<div class="brow"><p class="n">T1 Requirements</p><div class="track"><div class="bar" style="left:300px; width:100px"></div></div><p class="v">30–40% · medium</p></div>
-<div class="brow"><p class="n">T2 Design</p><div class="track"><div class="bar" style="left:200px; width:100px"></div></div><p class="v">20–30% · low</p></div>
-<div class="brow"><p class="n">T3 Build</p><div class="track"><div class="bar" style="left:150px; width:100px"></div></div><p class="v">15–25% · strong</p></div>
-<div class="brow"><p class="n">T4 Evaluation</p><div class="track"><div class="bar" style="left:200px; width:100px"></div></div><p class="v">20–30% · medium</p></div>
-<div class="brow"><p class="n">T5 Assurance</p><div class="track"><div class="bar" style="left:300px; width:100px"></div></div><p class="v">30–40% · low</p></div>
-<div class="brow"><p class="n">T6 Readiness</p><div class="track"><div class="bar" style="left:300px; width:200px"></div></div><p class="v">30–50% · low</p></div>
-<div class="brow"><p class="n">T7 Deployment</p><p class="muted">Control gain: only the authorised build, rollback in minutes</p><p class="v">not a time target</p></div>
-<div class="brow"><p class="n">T8 Operate</p><div class="track"><div class="bar" style="left:300px; width:100px"></div></div><p class="v">30–40% · low</p></div>
-<div class="brow"><p class="n">T9 Evolve</p><p class="muted">Change impact assessed in hours, not days</p><p class="v">low</p></div>
-<div class="brow total"><p class="n">End to end</p><div class="track"><div class="bar total" style="left:200px; width:100px"></div></div><p class="v"><b>20–30% · strong</b></p></div>
+<div class="scalehead"><p>Terminal</p><p>Less effort or time</p><p style="padding-left:16px">Target · evidence</p></div>
+<div class="brow"><p class="n">T0 Intake &amp; Qualification</p><div class="track"><div class="bar" style="left:180px; width:60px"></div></div><p class="v">30–40% · medium</p></div>
+<div class="brow"><p class="n">T1 Requirements &amp; Outcome</p><div class="track"><div class="bar" style="left:180px; width:60px"></div></div><p class="v">30–40% · medium</p></div>
+<div class="brow"><p class="n">T2 Architecture &amp; Design</p><div class="track"><div class="bar" style="left:120px; width:60px"></div></div><p class="v">20–30% · low</p></div>
+<div class="brow"><p class="n">T3 Build &amp; Integration</p><div class="track"><div class="bar" style="left:90px; width:60px"></div></div><p class="v">15–25% · strong</p></div>
+<div class="brow"><p class="n">T4 Evaluation</p><div class="track"><div class="bar" style="left:120px; width:60px"></div></div><p class="v">20–30% · medium</p></div>
+<div class="brow"><p class="n">T5 Trust, Risk &amp; Assurance</p><div class="track"><div class="bar" style="left:180px; width:60px"></div></div><p class="v">30–40% · low</p></div>
+<div class="brow"><p class="n">T6 Release Readiness</p><div class="track"><div class="bar" style="left:180px; width:120px"></div></div><p class="v">30–50% · low</p></div>
+<div class="brow"><p class="n">T7 Deployment &amp; Transition</p><p class="muted">Only the authorised build goes live</p><p class="v">not a time target</p></div>
+<div class="brow"><p class="n">T8 Operate &amp; Observe</p><div class="track"><div class="bar" style="left:180px; width:60px"></div></div><p class="v">30–40% · low</p></div>
+<div class="brow"><p class="n">T9 Evolve / Retire</p><p class="muted">Impact assessed in hours, not days</p><p class="v">low</p></div>
+<div class="brow total"><p class="n">End to end</p><div class="track"><div class="bar total" style="left:120px; width:60px"></div></div><p class="v"><b>20–30% · strong</b></p></div>
 </div>
 </div>
 <p class="footnote">Targets to prove in the pilot against a baseline of hand-built agents. Sources: Bain, McKinsey, Gartner, DORA, METR, World Quality Report; AIOps and GRC figures are vendor-reported.</p>
-<aside>Industry evidence is consistent: coding assistants alone give ten to fifteen percent, because coding is only a quarter to a third of the time from idea to launch. Companies that redesign the whole lifecycle see twenty-five to thirty percent, and top performers report sixteen to thirty percent faster time to market with much better quality. The caution matters as much: DORA finds speed without control raises instability, and a controlled trial found experienced developers were slower with AI while believing they were faster. So our targets, on the right, are ranges with an honest evidence rating, and we will measure them in the pilot against hand-built agents. T7's benefit is control, not speed. The end-to-end target is twenty to thirty percent shorter idea-to-live, with assurance equal or better.</aside>
+<aside>Industry evidence is consistent: coding assistants alone give ten to fifteen percent, because coding is only a quarter to a third of the time from idea to launch. Companies that redesign the whole lifecycle see twenty-five to thirty percent, and top performers report sixteen to thirty percent faster time to market with much better quality. The caution matters as much: speed without control raises instability, and people overestimate their gains. So our targets per terminal, on the right, are ranges with an honest evidence rating, which we will measure against hand-built agents. T7's benefit is control, not speed. End to end, the target is twenty to thirty percent shorter idea-to-live, with assurance equal or better, rising as autonomy rises.</aside>
 </section>
 
-<section id="tech">
-<div class="head">
-<p class="eyebrow">THE TECHNOLOGY</p>
-<h2 class="title">Decide in one place, do the work in another, run the untrusted apart</h2>
-</div>
-<div class="zones">
-<div class="zone z0">
-<h3>People</h3>
-<p class="sub">Where people act</p>
-<ul>
-<li>Inbox: approve, answer, sign</li>
-<li>Board in ADO or Jira</li>
-<li>Portfolio and KPI dashboards</li>
-</ul>
-</div>
-<x-connector head="both"></x-connector>
-<div class="zone za">
-<h3>Zone A · Platform</h3>
-<p class="sub">Decides and records</p>
-<ul>
-<li>Orchestrator and rules</li>
-<li>Policy and run identity</li>
-<li>Model gateway</li>
-<li>Hashed evidence ledger</li>
-</ul>
-</div>
-<x-connector head="both"></x-connector>
-<div class="zone zb">
-<h3>Zone B · Delivery</h3>
-<p class="sub">Does the work</p>
-<ul>
-<li>Coding agents on Claude Agent SDK</li>
-<li>CI and evaluation harness</li>
-<li>Infra runner and registries</li>
-</ul>
-</div>
-<x-connector></x-connector>
-<div class="zone zc">
-<h3>Zone C · Run</h3>
-<p class="sub">Untrusted, kept apart</p>
-<ul>
-<li>Disposable coding sandboxes</li>
-<li>Test and prod-sim</li>
-<li>The live agent, in its landing zone</li>
-</ul>
-</div>
-</div>
-<div class="ent">
-<p class="muted">Enterprise systems, reached only through governed tools</p>
-<div class="chips">
-<p class="tchip">ServiceNow</p><p class="tchip">ADO or Jira</p><p class="tchip">SharePoint</p><p class="tchip">Confluence</p><p class="tchip">Entra ID</p><p class="tchip">Azure Monitor</p><p class="tchip">GRC</p><p class="tchip">Agent registry</p>
-</div>
-</div>
-<div class="principles">
-<div class="pr"><x-icon name="Lock"></x-icon><p>Deny by default: each agent gets only the tools its terminal’s spec allows</p></div>
-<div class="pr"><x-icon name="Settings"></x-icon><p>Rules as configuration: a new use case is specs and values, not new code</p></div>
-<div class="pr"><x-icon name="Verified"></x-icon><p>Every decision sealed in an append-only, hashed record for audit</p></div>
-</div>
-<aside>The architecture in one picture. People act only through the experience layer: an inbox, the work board and dashboards. Zone A, the platform, decides and records: it runs the lifecycle, enforces policy, routes every model call and seals the evidence; it never runs generated code. Zone B does the work: coding agents built on the Claude Agent SDK, CI, the evaluation harness, the infrastructure runner and registries. Zone C is where untrusted things run, kept apart: disposable coding sandboxes, test environments and, in the end, the live agent in its own landing zone. The bridge between A and B is the only path, and every call over it is checked by policy. Enterprise systems are reached only through governed tools. Three principles: deny by default, rules as configuration, and every decision sealed.</aside>
-</section>
-
-<section id="ask" data-transition="fade">
+<section id="ask" class="tight" data-transition="fade">
 <div class="head">
 <p class="eyebrow">THE PATH AND THE ASK</p>
-<h2 class="title">Agents earn autonomy step by step; people stay accountable</h2>
+<h2 class="title">From a governed pilot to an autonomous, fully observed agent estate</h2>
 </div>
-<div class="ask-grid">
-<div class="stages">
-<h3>Each agent persona is promoted on its own KPIs</h3>
-<div class="stage"><p class="num">1</p><p><b>Drafts</b> · people vet every row</p></div>
-<div class="stage"><p class="num">2</p><p><b>Proposes</b> · people vet edits and exceptions</p></div>
-<div class="stage"><p class="num">3</p><p><b>Runs routine work</b> · people approve at sign-off</p></div>
-<div class="stage"><p class="num">4</p><p><b>Runs within bounds</b> · people supervise by KPIs</p></div>
-<h3>Roadmap</h3>
-<div class="road">
-<div class="rcard"><p class="when">Now</p><p>MVP: one pilot agent, T0 to T9, synthetic data</p></div>
-<div class="rcard"><p class="when">Next · [date]</p><p>3–5 use cases from two or more teams</p></div>
-<div class="rcard"><p class="when">Then · [date]</p><p>Scale review on measured KPIs</p></div>
+<div class="road4">
+<div class="rc a" style="--i:0"><p class="rn">1 · Now</p><p class="rw">MVP</p><ul><li>One pilot agent through T0–T9, synthetic data</li><li>Engine and evidence ledger</li></ul><p class="lvl">People check each step</p></div>
+<x-connector class="af" style="--i:1"></x-connector>
+<div class="rc a" style="--i:1"><p class="rn">2 · Next</p><p class="rw">[date]</p><ul><li>3–5 use cases, two workstreams</li><li>Control tower, first release</li></ul><p class="lvl">People approve at the gates</p></div>
+<x-connector class="af" style="--i:2"></x-connector>
+<div class="rc a" style="--i:2"><p class="rn">3 · Then</p><p class="rw">[date]</p><ul><li>Routing and parallel terminals</li><li>Holonic agent teams</li></ul><p class="lvl">Agents run routine work end to end</p></div>
+<x-connector class="af" style="--i:3"></x-connector>
+<div class="rc end a" style="--i:3"><p class="rn">4 · End state</p><p class="rw">Enterprise-wide</p><ul><li>Every agent held in the control tower</li><li>Intake to retirement</li></ul><p class="lvl">Agents run within policy; people oversee</p></div>
 </div>
-</div>
-<div class="asks">
+<div class="asks a" style="--i:5">
 <h3>Decisions we need</h3>
-<ol>
-<li>Endorse Agentic ADLC as the standard path for building AI agents</li>
-<li>Nominate two pilot teams and their role holders</li>
-<li>Approve the hosting model: platform, delivery and run zones</li>
-<li>Fund a baseline of one hand-built agent to measure against</li>
-<li>Confirm the model provider and data policy for agent work</li>
+<ol class="two">
+<li>Endorse the platform as the standard path for building and running AI agents</li>
+<li>Nominate two pilot workstreams and their role holders</li>
+<li>Approve hosting and the enterprise integrations: identity, ITSM, registries</li>
+<li>Fund the control tower and a baseline of one hand-built agent to measure against</li>
+<li>Confirm the model provider and the data policy for agent work</li>
 </ol>
 </div>
-</div>
-<aside>Autonomy is earned, not assumed. Each agent persona starts by drafting, with people vetting every row. As its measured KPIs hold up, such as acceptance without edits, rules passed first time and agreement with the reviewer, the CoE can promote it a stage by a reviewed change to the spec. Sign-off always stays with a named person. The roadmap: the MVP runs one pilot agent end to end today; next, three to five use cases from at least two teams, with no platform code change; then a scale review on measured results. To get there we need five decisions: endorse the framework, nominate pilot teams, approve the hosting model, fund a baseline to measure against, and confirm the model provider and data policy.</aside>
+<aside>The path has four stages. Today the MVP runs one pilot agent through all ten terminals on synthetic data, with the engine and the evidence ledger; people check each step. Next, three to five use cases from two workstreams, the first release of the control tower; people approve at the gates. Then intelligent routing and parallel terminals, holonic agent teams, with agents running routine work end to end. The end state is enterprise-wide: agents run within policy while people oversee, and a control tower that holds every agent from intake to retirement. To start we need five decisions: endorse the platform, nominate pilot workstreams, approve hosting and enterprise integrations, fund the control tower and a baseline, and confirm the model provider and data policy.</aside>
 </section>
 
 </div></div>

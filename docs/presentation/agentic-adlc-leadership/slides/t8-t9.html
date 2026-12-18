@@ -1,0 +1,42 @@
+<section id="t8-t9" class="tight" data-transition="fade">
+<div class="head">
+<p class="eyebrow">TERMINALS T8 · T9</p>
+<h2 class="title">Watch it in production, then evolve or retire it</h2>
+</div>
+<div class="fhead af" style="--i:0">
+<div class="c-lab"><p class="muted">Terminal</p></div>
+<div class="c-in"><p class="h-in">In</p></div><div class="c-gap"></div>
+<div class="c-ag"><p class="h-ag">Agent team, per need</p></div><div class="c-gap"></div>
+<div class="c-ck"><p class="h-ck">Automated checks + AI reviewer</p></div><div class="c-gap"></div>
+<div class="c-pe"><p class="h-pe">People decide</p></div><div class="c-gap"></div>
+<div class="c-out"><p class="h-out">Out</p></div>
+</div>
+<div class="lanes">
+<div class="lane">
+<div class="col c-lab"><div class="lab2 tl a" style="--i:0"><p class="tid">T8</p><p class="tnm">Operate &amp; Observe</p><p class="tqq">Healthy, and still paying off?</p></div></div>
+<div class="col c-in"><p class="fbox f-in a" style="--i:1">Live agent, alerts, baseline</p></div>
+<x-connector class="af" style="--i:2"></x-connector>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Operations lead</b> + traces, tools, cost, reliability, drift, safety, KPIs</p><p class="fnote a" style="--i:3"><b>Tools:</b> Observability · ServiceNow · feedback · kill switch</p></div>
+<x-connector class="af" style="--i:3"></x-connector>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:3"><b>Start:</b> live, baseline frozen<br><b>Must pass:</b> no silent monitors, quality at baseline, no overdue sev1 or sev2</p><p class="fnote a" style="--i:4">⏱ review weekly to monthly, by tier</p></div>
+<x-connector class="af" style="--i:4"></x-connector>
+<div class="col c-pe"><p class="fbox f-pe a" style="--i:4"><b>Decide:</b> service owner signs each review</p><p class="fnote ask a" style="--i:5">“Are VPN overrides a routing error?” → PO</p></div>
+<x-connector class="af" style="--i:5"></x-connector>
+<div class="col c-out"><p class="fbox f-out a" style="--i:5">Health, drift, cost, KPIs; events to T5, T7 or T9</p><p class="fnote ben a" style="--i:6">Benefit: Incidents resolved 30–40% faster</p></div>
+</div>
+<div class="lane">
+<div class="col c-lab"><div class="lab2 tl a" style="--i:1"><p class="tid">T9</p><p class="tnm">Evolve / Retire</p><p class="tqq">Improve it, or retire it?</p></div></div>
+<div class="col c-in"><p class="fbox f-in a" style="--i:2">T8 event, change request, yearly review</p></div>
+<x-connector class="af" style="--i:3"></x-connector>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>Evolution lead</b> + impact, revalidation, versions, knowledge, retirement</p><p class="fnote a" style="--i:4"><b>Tools:</b> Agent registry · CMDB · IAM · ServiceNow change</p></div>
+<x-connector class="af" style="--i:4"></x-connector>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:4"><b>Start:</b> an event or change request<br><b>Must pass:</b> change class sets re-entry; to retire: access revoked, data disposed, no orphans</p><p class="fnote a" style="--i:5">⏱ 2 days · retirement 5–20 days</p></div>
+<x-connector class="af" style="--i:5"></x-connector>
+<div class="col c-pe"><p class="fbox f-pe a" style="--i:5"><b>Decide:</b> PO to evolve; BO, service and data owners to retire</p><p class="fnote ask a" style="--i:6">“Did the teams change, or the agent?” → service owner</p></div>
+<x-connector class="af" style="--i:6"></x-connector>
+<div class="col c-out"><p class="fbox f-out a" style="--i:6">Change class and re-entry terminal, or retirement record</p><p class="fnote ben a" style="--i:7">Benefit: Impact assessed in hours, not days</p></div>
+</div>
+</div>
+<div class="band a" style="--i:9"><p class="bk">Event routes</p><p class="bt">Safety breach → T5, with autonomy cut at once · sev1 incident → rollback in T7 · drift, cost or value shortfall → T9 · waiver about to expire → its owner · a model or tool change re-enters at T2 or earlier</p></div>
+<aside>Once live, T8 never stops. Monitors watch safety, reliability, quality drift, cost and value, and each raises an event to the right place. The service owner signs each periodic review. T9 classifies every change, and the rules stop a change being under-classified, so it goes back only as far as it must. Retirement needs the owners' sign-off and proves that access is revoked, data disposed of and no dependent agent is left without an owner.</aside>
+</section>

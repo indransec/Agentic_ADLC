@@ -1,58 +1,44 @@
-<section id="engine" data-transition="fade">
+<section id="engine" class="tight" data-transition="fade">
 <div class="head">
-<p class="eyebrow">HOW CONTROL WORKS</p>
-<h2 class="title">One engine runs every terminal, timeboxed at three levels</h2>
+<p class="eyebrow">THE ENGINE</p>
+<h2 class="title">One engine, configured per terminal, inside enterprise control</h2>
 </div>
-<div class="flow">
-<div class="step s-agent a" style="--i:0"><p class="k">1 · Agents do the work</p><p class="d">Draft, build, test and compile evidence from the context pack</p></div>
-<x-connector class="af" style="--i:1"></x-connector>
-<div class="step s-plat a" style="--i:1"><p class="k">2 · Rules check</p><p class="d">Deterministic: facts checked on the record; up to 3 retries</p></div>
-<x-connector class="af" style="--i:2"></x-connector>
-<div class="step s-agent a" style="--i:2"><p class="k">3 · AI reviewer advises</p><p class="d">AI judgement: an independent agent scores the checklist</p></div>
-<x-connector class="af" style="--i:3"></x-connector>
-<div class="step s-human a" style="--i:3"><p class="k">4 · Person decides</p><p class="d">Pass, rework, exception or terminate</p></div>
-<x-connector class="af" style="--i:4"></x-connector>
-<div class="step s-plat a" style="--i:4"><p class="k">5 · Evidence sealed</p><p class="d">Hashed and signed; the next terminal opens</p></div>
+<div class="eng">
+<div class="estack">
+<p class="slabel a" style="--i:0">Workstreams adopt it by adding a spec pack</p>
+<div class="packs">
+<p class="pack a" style="--i:1">Service desk</p><p class="pack p-b a" style="--i:2">IT operations</p><p class="pack p-c a" style="--i:3">Finance</p><p class="pack p-d a" style="--i:4">HR and people</p>
 </div>
-<svg class="af" style="--i:5" width="1664" height="40" viewBox="0 0 1664 40" aria-label="A marker travels through the five steps, from the agents' work to sealed evidence">
-<line x1="134" y1="20" x2="1530" y2="20" stroke="#CFC8BA" stroke-width="4"/>
-<circle cx="134" cy="20" r="12" fill="#1D6A61"/>
-<circle cx="483" cy="20" r="12" fill="#2C5291"/>
-<circle cx="832" cy="20" r="12" fill="#1D6A61"/>
-<circle cx="1181" cy="20" r="12" fill="#A94B14"/>
-<circle cx="1530" cy="20" r="12" fill="#2C5291"/>
-<circle cx="134" cy="20" r="8" fill="#14213D"><animateMotion dur="5s" begin="1.2s" repeatCount="3" path="M0 0 L1396 0"/></circle>
-</svg>
-<div class="levels">
-<div class="level a" style="--i:6">
-<h3>Within each step</h3>
-<p class="tag">⏱ Seconds to minutes</p>
-<ul>
-<li>Tools scoped by the spec; deny by default</li>
-<li>The build fingerprint is bound by the platform, not chosen by the agent</li>
-<li>Automatic retries, up to 3, then a person</li>
-</ul>
-</div>
-<div class="level a" style="--i:7">
-<h3>Within each terminal</h3>
-<p class="tag">⏱ Days, by risk tier</p>
-<ul>
-<li>Entry rules block a run that isn’t ready</li>
-<li>Questions go to a named person: 2 rounds, 1–5 days each</li>
-<li>Reminder, then escalation at day 7–20</li>
-<li>Rework capped at 3 cycles</li>
-</ul>
-</div>
-<div class="level a" style="--i:8">
-<h3>Across the lifecycle</h3>
-<p class="tag">⏱ Months to years</p>
-<ul>
-<li>Rework sent back to its cause</li>
-<li>Live monitors raise events to T5, T7 or T9</li>
-<li>Waivers carry an owner and an expiry</li>
-<li>An append-only, hashed ledger for audit</li>
-</ul>
+<div class="down af" style="--i:5"><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg></div>
+<div class="engine a" style="--i:6">
+<h3>Agentic ADLC engine: the same core for all ten terminals</h3>
+<div>
+<p class="sub">Configured per terminal in a versioned spec</p>
+<div class="knobs">
+<p class="knob">Entry rules</p><p class="knob">Must-pass controls</p>
+<p class="knob">Reviewer checklist</p><p class="knob">Who approves</p>
+<p class="knob">Time limits and escalation</p><p class="knob">Tool and data access</p>
+<p class="knob">Agent team and skills</p><p class="knob">Evidence to seal</p>
 </div>
 </div>
-<aside>Every terminal runs the same five steps. Agents do the bulk of the work. Then two kinds of check: deterministic rules test the facts against the recorded results, such as CI and harness figures, and always give the same answer; and an independent AI reviewer judges the quality of the content against a checklist, which rules cannot do. A named person then decides, and the evidence is sealed. The moving marker traces one pass through the five steps; green dots are agents, blue the platform, orange the person. Control works at three levels, each with its own clock. Within a step, tools are scoped and the agent cannot choose which build it works on; failures retry automatically up to three times. Within a terminal, entry rules block unready runs, questions to people have deadlines, overdue work is escalated, and rework is capped. Across the lifecycle, rework returns to its cause, live monitors raise events, every waiver has an owner and an expiry, and the ledger cannot be changed.</aside>
+<div>
+<p class="sub">Runs the same cycle every time</p>
+<div class="cycle"><span class="rail"></span><span class="bead"></span>
+<p>Check entry</p><p class="ag">Agents do the work</p><p>Rules check facts</p><p>AI reviewer judges</p><p class="hu">Person decides</p><p>Evidence sealed</p>
+</div>
+</div>
+</div>
+<div class="down af" style="--i:7"><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg><svg viewBox="0 0 28 40"><path d="M14 2 V30" stroke="#14213D" stroke-width="3" stroke-linecap="round"/><path d="M5 26 L14 38 L23 26 Z" fill="#14213D"/></svg></div>
+<div class="entband a" style="--i:8">
+<p class="slabel">Enterprise control layer, shared by every workstream</p>
+<div class="ents"><p>Identity and access</p><p>Policy and control library</p><p>Model and tool registry</p><p>Evidence ledger</p><p>Observability</p><p>ITSM and change</p></div>
+</div>
+</div>
+<div class="whys">
+<div class="wcard a" style="--i:9"><h3>Configure, don't code</h3><p>A new rule, approver or time limit is a reviewed change to a spec, not a software release.</p></div>
+<div class="wcard w2 a" style="--i:10"><h3>Inside enterprise control</h3><p>Specs are versioned, approved and audited. The engine uses only enterprise identity, policy and registries, and cannot change its own rules.</p></div>
+<div class="wcard w3 a" style="--i:11"><h3>Easy to adopt</h3><p>A new workstream brings its own spec pack and gets the same engine, controls and evidence from day one.</p></div>
+</div>
+</div>
+<aside>The engine is the heart of the platform, and it is configurable. Each terminal is described in a versioned spec: its entry rules, the controls that must pass, the reviewer's checklist, who approves, the time limits and escalation, which tools and data the agents may use, the agent team and the evidence to seal. The engine runs the same cycle for every terminal: check entry, agents work, rules check the facts, an AI reviewer judges quality, a person decides, and the evidence is sealed. It sits on the enterprise control layer: identity, policy, registries, the evidence ledger, observability and ITSM. That makes it easy to adopt: a new workstream brings a spec pack, not new software, and changing a rule is a reviewed change, not a release.</aside>
 </section>

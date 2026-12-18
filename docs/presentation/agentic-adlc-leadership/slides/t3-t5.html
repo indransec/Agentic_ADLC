@@ -1,0 +1,54 @@
+<section id="t3-t5" class="tight" data-transition="fade">
+<div class="head">
+<p class="eyebrow">TERMINALS T3 · T4 · T5</p>
+<h2 class="title">Build it, prove it works, and prove it is safe</h2>
+</div>
+<div class="fhead af" style="--i:0">
+<div class="c-lab"><p class="muted">Terminal</p></div>
+<div class="c-in"><p class="h-in">In</p></div><div class="c-gap"></div>
+<div class="c-ag"><p class="h-ag">Agent team, per need</p></div><div class="c-gap"></div>
+<div class="c-ck"><p class="h-ck">Automated checks + AI reviewer</p></div><div class="c-gap"></div>
+<div class="c-pe"><p class="h-pe">People decide</p></div><div class="c-gap"></div>
+<div class="c-out"><p class="h-out">Out</p></div>
+</div>
+<div class="lanes">
+<div class="lane">
+<div class="col c-lab"><div class="lab2 tl a" style="--i:0"><p class="tid">T3</p><p class="tnm">Build &amp; Integration</p><p class="tqq">Build it to the design</p></div></div>
+<div class="col c-in"><p class="fbox f-in a" style="--i:1">Design, contracts, landing zone</p></div>
+<x-connector class="af" style="--i:2"></x-connector>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:2"><b>Build lead</b> + infra, AI developer, platform, security, quality</p><p class="fnote a" style="--i:3"><b>Tools:</b> Git · CI · coding sandbox · prompt registry</p></div>
+<x-connector class="af" style="--i:3"></x-connector>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:3"><b>Start:</b> design approved, zone ready<br><b>Must pass:</b> CI green, 80% coverage, no critical flaws or secrets, CI's fingerprint</p><p class="fnote a" style="--i:4">⏱ 5–15 days · escalate day 20</p></div>
+<x-connector class="af" style="--i:4"></x-connector>
+<div class="col c-pe"><p class="fbox f-pe a" style="--i:4"><b>Decide:</b> AI Eng lead; SRE approves infra</p><p class="fnote ask a" style="--i:5">Waits on a person: “Create the ITSM service account”</p></div>
+<x-connector class="af" style="--i:5"></x-connector>
+<div class="col c-out"><p class="fbox f-out a" style="--i:5">Candidate package, fingerprint, build artefacts</p><p class="fnote ben a" style="--i:6">Benefit: 15–25% faster build</p></div>
+</div>
+<div class="lane">
+<div class="col c-lab"><div class="lab2 tl a" style="--i:1"><p class="tid">T4</p><p class="tnm">Evaluation</p><p class="tqq">Does it work well enough?</p></div></div>
+<div class="col c-in"><p class="fbox f-in a" style="--i:2">Candidate, thresholds, golden set</p></div>
+<x-connector class="af" style="--i:3"></x-connector>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:3"><b>QA lead</b> + dataset, test runs, judging, failure modes, cost and speed</p><p class="fnote a" style="--i:4"><b>Tools:</b> Eval harness · dataset registry · test env</p></div>
+<x-connector class="af" style="--i:4"></x-connector>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:4"><b>Start:</b> build ready, golden set approved<br><b>Must pass:</b> quality, RAI, cost and speed thresholds; fails safely</p><p class="fnote a" style="--i:5">⏱ 4–12 days · escalate day 15</p></div>
+<x-connector class="af" style="--i:5"></x-connector>
+<div class="col c-pe"><p class="fbox f-pe a" style="--i:5"><b>Decide:</b> QA lead + PO; data owner approves golden set</p><p class="fnote ask a" style="--i:6">“Does a reroute within 5 minutes count?” → QA lead</p></div>
+<x-connector class="af" style="--i:6"></x-connector>
+<div class="col c-out"><p class="fbox f-out a" style="--i:6">Results vs thresholds, Bugs, regression pack</p><p class="fnote ben a" style="--i:7">Benefit: 20–30% less effort</p></div>
+</div>
+<div class="lane">
+<div class="col c-lab"><div class="lab2 tl a" style="--i:2"><p class="tid">T5</p><p class="tnm">Trust, Risk &amp; Assurance</p><p class="tqq">Is it safe and compliant?</p></div></div>
+<div class="col c-in"><p class="fbox f-in a" style="--i:3">T4 results, security design</p></div>
+<x-connector class="af" style="--i:4"></x-connector>
+<div class="col c-ag"><p class="fbox f-ag a" style="--i:4"><b>Assurance lead</b> + security, access, privacy, RAI, compliance</p><p class="fnote a" style="--i:5"><b>Tools:</b> Red team · DLP · IAM · control library · GRC</p></div>
+<x-connector class="af" style="--i:5"></x-connector>
+<div class="col c-ck"><p class="fbox f-ck a" style="--i:5"><b>Start:</b> T4 passed, build deployed<br><b>Must pass:</b> attacks held off, no data leaks, least privilege, kill switch works, risks owned</p><p class="fnote a" style="--i:6">⏱ 3–15 days · escalate day 20</p></div>
+<x-connector class="af" style="--i:6"></x-connector>
+<div class="col c-pe"><p class="fbox f-pe a" style="--i:6"><b>Decide:</b> security officer, more by tier; risk owner accepts</p><p class="fnote ask a" style="--i:7">“Can the kill switch be tested in test?” → SRE lead</p></div>
+<x-connector class="af" style="--i:7"></x-connector>
+<div class="col c-out"><p class="fbox f-out a" style="--i:7">Threat model, privacy, RAI, risk register, attestation</p><p class="fnote ben a" style="--i:8">Benefit: 30–40% less evidence work</p></div>
+</div>
+</div>
+
+<aside>T3 to T5 build the agent, prove it works and prove it is safe. In T3 the build team writes the code, prompts and infrastructure, and the checks compare the package with what CI actually built, so the fingerprint is fixed from here on. T4 tests that exact build against the thresholds set in T1, including cost, speed and failing safely. T5 attacks it, checks privacy and permissions, proves the kill switch works and makes sure every remaining risk has an owner who accepts it.</aside>
+</section>

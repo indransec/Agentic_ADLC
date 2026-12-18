@@ -1,20 +1,19 @@
-# Agentic ADLC: one governed path from idea to retirement
+# Agentic ADLC platform: governed AI agents, from first idea to full autonomy
 
-A 12-slide deck for senior leadership, balancing process and technology. Generic across use
-cases, with short TriageBot examples.
+A 13-slide deck for senior leadership that presents the platform we intend to build, as a target
+state. Terminals are named as in the specs, with no phase grouping.
 
-1. **Cover**
-2. **Why change**: hand-built agents today against the governed lifecycle
-3. **The framework**: ten terminals in five phases, with the loops back (animated)
-4. **How control works**: the five-step engine and control at three levels, each timeboxed (animated)
-5. **Ideate (T0–T2)**, 6. **Build (T3–T5)**, 7. **Release (T6–T7)**, 8. **Operate and evolve (T8–T9)**:
-   one animated flow lane per terminal, from inputs to the agent team (with tools), to the automated
-   checks (with timebox), to the people who decide (with a sample question), to the outputs (with
-   the benefit)
-9. **Who does what**: roles against T0–T9
-10. **The value**: industry benchmarks and per-terminal target ranges with an evidence rating
-11. **The technology**: people, zones A, B and C, enterprise systems, three principles
-12. **The path and the ask**: autonomy stages, roadmap, decisions needed
+1. **Cover**: the ten terminals by name
+2. **What we intend**: uniform, standard, flowing (no bottlenecks), proactive
+3. **The lifecycle**: routing per use case, with sequential, parallel and fast-lane routes and changes sent back from T9 (animated)
+4. **The engine**: one engine configured per terminal by a versioned spec, on the enterprise control layer; workstreams adopt it with a spec pack
+5. **Lifecycle topology**: flow across terminals and within one, with the human-in-the-loop clarification loop and the clocks (animated)
+6. **Holonic agents**: agent teams form, adapt and dissolve at runtime (animated)
+7. **T0–T2**, 8. **T3–T5**, 9. **T6–T7**, 10. **T8–T9**: one flow lane per terminal covering inputs, the agent
+   team with its tools, the automated checks in plain words with their timebox, who decides (with a sample question), and the outputs with the benefit
+11. **Control tower**: one view of every agent in production, with eight views and the proactive alert flow
+12. **The value**: industry benchmarks and per-terminal target ranges, each with an evidence rating
+13. **The path and the ask**: a four-stage roadmap to the end state, and the decisions needed
 
 ## Files
 
@@ -28,10 +27,10 @@ cases, with short TriageBot examples.
 
 ## Notes on accuracy
 
-- Actors, sign-off roles, control counts and timeboxes follow the terminal specs in `adlc-specs/`.
-  The persona grouping of subagents is proposed, as in the architecture deck.
+- Sign-off roles, checks and timeboxes follow the terminal specs in `adlc-specs/`. Routing, parallel
+  terminals, holonic agent teams and the control tower describe the target state, not the current MVP.
 - Benefit figures are targets to prove in the pilot, from industry evidence (Bain 2025, McKinsey,
   Gartner 2026, DORA 2025, METR 2025, World Quality Report 2025–26; AIOps and GRC figures are
   vendor-reported).
 - Placeholders to fill before presenting: the presenter's name on the cover and the roadmap dates
-  on slide 12.
+  on slide 13.
