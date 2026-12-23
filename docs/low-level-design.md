@@ -160,6 +160,9 @@ squash of the earlier PostgreSQL migrations). Types: `timestamptz` (ISO 8601 UTC
 
 ### 4.2 Tables
 
+Every column, allowed value and view is explained in [`data-dictionary.md`](data-dictionary.md); the ER diagram is
+[`diagrams/adlc-database-er.drawio`](diagrams/adlc-database-er.drawio).
+
 `!` = NOT NULL. **A** = append-only (triggers refuse UPDATE and DELETE).
 
 **Specs** (written by `adlc-spec register`)
@@ -179,7 +182,7 @@ squash of the earlier PostgreSQL migrations). Types: `timestamptz` (ISO 8601 UTC
 
 | Table | Key | Columns | Notes |
 |---|---|---|---|
-| `usecase` | `usecase_id` | name!, intake_text!, submitted_by!, risk_tier (low/medium/high), status! (active/closed), created_at!, closed_at | Only tier, status and closing time may change |
+| `usecase` | `usecase_id` | name!, intake_text!, submitted_by!, risk_tier (low/medium/high), status! (active/terminated/closed), created_at!, closed_at | Only tier, status and closing time may change |
 | `usecase_spec_pin` | (usecase_id, terminal_id) | version!, pinned_at!, pinned_reason! | Written at submission |
 | `profile_version` | (usecase_id, version) | profile_values!, source_run_id!, created_at! | Merged emitted values. A |
 | `sequence_counter` | `name` | value!, max_value! | Numbering |
@@ -188,11 +191,11 @@ squash of the earlier PostgreSQL migrations). Types: `timestamptz` (ISO 8601 UTC
 
 | Table | Key | Columns | Notes |
 |---|---|---|---|
-| `terminal_run` | `run_id` | usecase_id!, terminal_id!, run_number!, spec_version!, state!, return_state, mode! (normal/evolve/retire), trigger_event_id, trigger_event_type!, trigger_context!, rework_count!, auto_retries!, clarification_rounds!, artifacts! (latest content), control_results!, recommendation, received_events!, pending_waiver_id, escalation_trigger, escalation_destination, final_status, **version!**, **lease_until**, opened_at!, due_at, closed_at, profile_version!, approvals_after_sign_off_id, controls_pending!, model_unavailable_since | A closed run is frozen; identity columns never change; never deleted |
+| `terminal_run` | `run_id` | usecase_id!, terminal_id!, run_number!, spec_version!, state!, return_state, mode! (evolve/retire), trigger_event_id, trigger_event_type!, trigger_context!, rework_count!, auto_retries!, clarification_rounds!, artifacts! (latest content), control_results!, recommendation, received_events!, pending_waiver_id, escalation_trigger, escalation_destination, final_status, **version!**, **lease_until**, opened_at!, due_at, closed_at, profile_version!, approvals_after_sign_off_id, controls_pending!, model_unavailable_since | A closed run is frozen; identity columns never change; never deleted |
 | `run_transition` | id | run_id!, from_state, to_state!, signal_kind!, actor_type!, actor_id!, reason, at! | Every transition. A |
 | `run_activity` | id | run_id!, step!, actor_type!, actor_id!, started_at!, ended_at!, outcome!, detail! | Timeline (route, build, controls, review, sign_off…). A |
 | `sign_off` | id | run_id!, role!, person!, decision!, comment, root_cause, reason_differs, target_terminal, fields!, signed_at! | A |
-| `waiver` | `waiver_id` | run_id!, waiver_owner, compensating_control, expiry (date), recheck_at!, requires!, status! (pending/approved/rejected), proposed_by!, decided_by, decision_comment, proposed_at!, decided_at | Decided once; never deleted |
+| `waiver` | `waiver_id` | run_id!, waiver_owner, compensating_control, expiry (date), recheck_at!, requires!, status! (proposed/approved/rejected/expired), proposed_by!, decided_by, decision_comment, proposed_at!, decided_at | Decided once; never deleted |
 | `clarification_round` | `clarification_id` | run_id!, asked_by!, addressed_role!, questions!, looked_in!, asked_at! | A |
 | `clarification_answer` | `clarification_id` | answered_by!, answers!, answered_at! | A |
 | `timer` | id | run_id!, kind! (escalate_after/clarification_sla/review_due), due_at!, fired_at, cancelled_at, created_at! | |

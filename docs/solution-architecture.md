@@ -329,28 +329,31 @@ Every rule that can be computed is enforced by a deterministic policy engine, ou
 
 ## 10. Data architecture
 
-All platform state lives in one Postgres database plus an object store for large artifacts. The database has four schemas so that ownership and access stay clear as the platform grows.
+All platform state lives in one SQLite file, plus a folder for uploaded files. The 42 tables fall into six areas. SQLite has no schemas, so the areas are only a way to read the model.
 
-| Schema | Tables (MVP) | Written by | Read by |
-| --- | --- | --- | --- |
-| `spec` | spec\_registry, spec projection tables (trigger, outcome route, timeline first), playbook\_registry, usecase\_spec\_pin | Release job; orchestrator (pins) | Orchestrator, router, policy engine |
-| `run` | usecase, terminal\_run, run\_activity, prerequisite\_result, control\_result, checklist\_result, run\_artifact (versioned), sign\_off, waiver, clarification | Orchestrator, policy engine, agents (via orchestrator), approval API | Orchestrator, dashboard |
-| `ledger` | ledger\_record (append-only), usecase\_profile (versioned ledger artifact) | Orchestrator only | All terminals, auditors |
-| `events` | outbox\_event, processed\_event (idempotency) | Orchestrator | Router |
-| (object store) | Artifact files, packages, datasets, reports, keyed by content hash | Agents via orchestrator | Agents, dashboard |
+| Area | Tables | Written by |
+| --- | --- | --- |
+| Specs | `spec_registry`, `spec_catalogue`, `spec_trigger`, `spec_outcome_route`, `spec_event_route`, `spec_change_class`, `spec_timeline`, `playbook_registry`, `prompt_registry`, `usecase_spec_pin` | Spec registration; orchestrator (pins) |
+| Use cases | `usecase`, `profile_version`, `sequence_counter` | Orchestrator |
+| Runs and decisions | `terminal_run`, `run_transition`, `run_activity`, `sign_off`, `waiver`, `clarification_round`, `clarification_answer`, `timer` | Orchestrator; inbox, for people's decisions |
+| Events and health | `outbox_event`, `processed_event`, `dead_letter_action`, `orchestrator_heartbeat` | Orchestrator |
+| Policy, agents and tools | `run_parameter_set`, `policy_decision`, `agent_attempt`, `model_call`, `cost_alert`, `knowledge_retrieval`, `tool_call`, `tool_result`, `enterprise_record` | Policy engine, agent runtime, mock enterprise servers |
+| Evidence and ledger | `artifact_version`, `content_blob`, `artifact_attachment`, `file_object`, `artifact_citation`, `checklist_result`, `ledger_record`, `verification_run` | Orchestrator |
+
+Every column and allowed value is in [`data-dictionary.md`](data-dictionary.md). The ER diagram is [`diagrams/adlc-database-er.drawio`](diagrams/adlc-database-er.drawio).
 
 **Key data rules**
 
-- **Immutability.** Ledger records and registered spec versions are never updated. Corrections are new records; database roles enforce this.
+- **Immutability.** Ledger records and registered spec versions are never updated. Corrections are new records; database triggers enforce this.
 - **Atomic close.** A terminal's ledger record and its outcome event are written in one transaction (outbox pattern), so an outcome never exists without its event.
 - **Hash chain.** Each ledger record stores the content hashes of its artifacts, the spec version hash and the hash of the previous ledger record for the same use case, making tampering detectable.
-- **Artifact versions.** `run_artifact` keeps the agent-produced version and every human-edited version, so the dashboard can measure human edits.
-- **Use-case profile.** Stored as a versioned ledger artifact (FR-07); runs read the version current at run open and record it.
+- **Artifact versions.** `artifact_version` keeps the agent-produced version and every human-edited version, so the dashboard can measure human edits.
+- **Use-case profile.** Stored as numbered versions in `profile_version` (FR-07); runs read the version current at run open and record it.
 - **Activity.** `run_activity` holds one row per step per run (actor type, actor id, step, start, end, outcome); it is the source for the activity feed and time KPIs. Clarifications are stored per round (questions, addressee, answers, timestamps) and included in the run's ledger record, because they shaped the artifacts.
 - **Classification.** MVP data is synthetic; the schema still labels every dataset and artifact with a data class so access ceilings work unchanged when real data arrives.
 - **Retention.** Defaults per risk tier, applied by a nightly archival job; values to be confirmed (section 20).
 
-The spec model and the runtime entity details are defined in Annex B and Annex C of the Terminal Design Specification; this architecture adds `run_activity`, artifact versioning, `usecase_profile` and the guardrail and metric catalogues.
+The spec model and the runtime entity details are defined in Annex B and Annex C of the Terminal Design Specification; the tables as built are in the data dictionary.
 
 ## 11. Security architecture
 

@@ -1369,7 +1369,7 @@ Req: Y = required · N = optional · C = conditional (the condition is in the de
 
 ## Annex C – Terminal data model
 
-The model has two layers: the **spec model** (design time: what a terminal YAML contains, stored in the spec registry) and the **runtime model** (run time: what each terminal run records). Entity names are logical; for the MVP both layers map to Postgres tables.
+The model has two layers: the **spec model** (design time: what a terminal YAML contains, stored in the spec registry) and the **runtime model** (run time: what each terminal run records). Entity names are logical. The tables as built are in [`data-dictionary.md`](data-dictionary.md) and [`diagrams/adlc-database-er.drawio`](diagrams/adlc-database-er.drawio).
 
 ### C.1 Spec model
 
@@ -1406,6 +1406,14 @@ Each container is one YAML block; entity names are in capitals, followed by card
 Shared catalogues (ROLE, RISK\_TIER, EVENT\_TYPE, MODEL\_TIER, DATA\_CLASS, MCP\_SERVER) are maintained in `adlc/shared/*.yaml` and referenced by key.
 
 ### C.2 Runtime model
+
+This is the early logical model. Most entities became a table of the same name in lower case. These three did not:
+
+| Entity | Where it is stored |
+| --- | --- |
+| PREREQUISITE\_RESULT | `policy_decision`, with a `check_id` starting `PRE-` |
+| CONTROL\_RESULT | `policy_decision`, with a `check_id` starting `CTL-`; the latest results are also in `terminal_run.control_results` |
+| RUN\_ARTIFACT | `artifact_version`, with the content in `content_blob` |
 
 &#91;embedded content: runtime model · TERMINAL\_RUN and the records it produces\]
 
